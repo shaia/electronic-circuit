@@ -1,0 +1,7 @@
+---
+/** A source network driving a load, its Thévenin equivalent and the load's operating point (lesson 2.1): <Spread figure={TheveninLoad} figureProps={{ view: 'iv', RL: 10e3 }}>. */
+import TheveninLoad, { type TheveninLoadProps } from './TheveninLoad';
+type Props = TheveninLoadProps;
+---
+
+<TheveninLoad client:visible {...Astro.props} />

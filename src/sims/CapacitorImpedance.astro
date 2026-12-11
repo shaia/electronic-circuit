@@ -1,0 +1,7 @@
+---
+/** |Z| of real capacitors and of a decoupling bank against frequency (lesson 17.1): <Spread figure={CapacitorImpedance} figureProps={{ mode: 'single', part: '100n' }}>. */
+import CapacitorImpedance, { type CapacitorImpedanceProps } from './CapacitorImpedance';
+type Props = CapacitorImpedanceProps;
+---
+
+<CapacitorImpedance client:visible {...Astro.props} />

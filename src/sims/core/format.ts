@@ -70,6 +70,19 @@ export function decimalOf(m: number, e: number): string {
   return (m < 0 ? '−' : '') + (f ? `${grouped}.${f}` : grouped);
 }
 
+/**
+ * A value in engineering notation with an SI prefix, the way a schematic or datasheet writes it:
+ * (4.7e-6, 'F') → "4.7 μF", (3000, 'Ω') → "3 kΩ", (0.0125, 'Ω') → "12.5 mΩ". `sig` significant figures.
+ */
+export function eng(x: number, unit: string, sig = 3): string {
+  if (!Number.isFinite(x)) return `∞ ${unit}`;
+  if (x === 0) return `0 ${unit}`;
+  const r = Number(x.toPrecision(sig));
+  const e = Math.max(-12, Math.min(9, 3 * Math.floor(Math.log10(Math.abs(r)) / 3)));
+  const m = r / 10 ** e;
+  return `${trim(Number(m.toPrecision(sig)).toString())} ${PREFIXES[e]}${unit}`.replace('-', '−');
+}
+
 /** SI prefixes by power of ten. */
 export const PREFIXES: Record<number, string> = { [-12]: 'p', [-9]: 'n', [-6]: 'μ', [-3]: 'm', 0: '', 3: 'k', 6: 'M', 9: 'G' };
 
