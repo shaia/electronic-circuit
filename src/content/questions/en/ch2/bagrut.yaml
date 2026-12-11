@@ -1,0 +1,360 @@
+# Module 2 review problems (exam level). Every number recomputed with src/physics/circuits.ts.
+# Ids, points, objectives, answer keys, solution step kinds and rubric lengths match the Hebrew file.
+lang: en
+chapter: 2
+questions:
+  - id: Q-2-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      Node voltages and the Thévenin equivalent of a two-source network
+    prompt: >-
+      A $15\,\mathrm{V}$ ideal source (negative terminal at ground) feeds node 1 through $R_1 = 3\,\mathrm{k\Omega}$. Node 1 has $R_2 = 6\,\mathrm{k\Omega}$ to ground and $R_3 = 2\,\mathrm{k\Omega}$ to node 2. An ideal current source pushes $I_{\mathrm{s}} = 2\,\mathrm{mA}$ from ground into node 2. Node 2 is terminal a, ground is terminal b, and a load $\RL$ may be connected across a–b.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-2.1-1]
+        prompt: >-
+          With $\RL = 4\,\mathrm{k\Omega}$ connected, which is the nodal system $\mathbf{G}\mathbf{v} = \mathbf{i}$ (conductances in $\mathrm{mS}$, currents in $\mathrm{mA}$, unknowns $v_1, v_2$)?
+        choices:
+          - text: >-
+              $\begin{pmatrix} 1 & -0.5 \\ -0.5 & 0.75 \end{pmatrix}\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 5 \\ 2 \end{pmatrix}$
+            correct: true
+            feedback: >-
+              Right. Node 1 touches $1/3 + 1/6 + 1/2 = 1\,\mathrm{mS}$, node 2 touches $1/2 + 1/4 = 0.75\,\mathrm{mS}$, they share $0.5\,\mathrm{mS}$, and the sources inject $15/3 = 5\,\mathrm{mA}$ into node 1 and $2\,\mathrm{mA}$ into node 2.
+          - text: >-
+              $\begin{pmatrix} 1 & 0.5 \\ 0.5 & 0.75 \end{pmatrix}\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 5 \\ 2 \end{pmatrix}$
+            feedback: >-
+              The off-diagonal entries are **minus** the joining conductance: the current leaving node 1 through $R_3$ is $G_3(v_1 - v_2)$, so $v_2$ enters with $-G_3$.
+          - text: >-
+              $\begin{pmatrix} 1 & -0.5 \\ -0.5 & 0.75 \end{pmatrix}\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 15 \\ 2 \end{pmatrix}$
+            feedback: >-
+              The right-hand side holds currents. The $15\,\mathrm{V}$ source behind $3\,\mathrm{k\Omega}$ injects $15/3 = 5\,\mathrm{mA}$ into node 1.
+          - text: >-
+              $\begin{pmatrix} 0.5 & -0.5 \\ -0.5 & 0.75 \end{pmatrix}\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 5 \\ 2 \end{pmatrix}$
+            feedback: >-
+              The diagonal entry of node 1 must include every conductance touching it, $G_1 + G_2 + G_3 = 1\,\mathrm{mS}$; this one drops $G_1$ and $G_2$.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-2.1-2]
+        prompt: >-
+          With nothing connected across a–b, what is the open-circuit voltage $V_{\mathrm{oc}}$ (in $\mathrm{V}$)?
+        answer: 18
+        unit: V
+        tolerance: 0.02
+        correctFeedback: >-
+          With a–b open, the $2\,\mathrm{mA}$ has only one way out of node 2: through $R_3$ into node 1. Node 1: $(v_1 - 15)/3 + v_1/6 = 2$, so $v_1 = 14\,\mathrm{V}$, and $v_2 = v_1 + 2\,\mathrm{mA} \times 2\,\mathrm{k\Omega} = 18\,\mathrm{V}$.
+        wrongFeedback: >-
+          Write KCL at node 1, remembering that the current source's $2\,\mathrm{mA}$ must flow from node 2 through $R_3$ into node 1 when a–b is open.
+        commonWrong:
+          - value: 10
+            feedback: >-
+              $10\,\mathrm{V} = 15 \times 6/9$ is the divider without the current source. The $2\,\mathrm{mA}$ flows through $R_3$ and the divider and raises node 2 by $2 \times (2 + 3\,\|\,6) = 8\,\mathrm{V}$.
+          - value: 14
+            feedback: >-
+              $14\,\mathrm{V}$ is $v_1$. Node 2 is higher by the drop across $R_3$: $2\,\mathrm{mA} \times 2\,\mathrm{k\Omega} = 4\,\mathrm{V}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-1]
+        prompt: >-
+          Connect $\RL = 4\,\mathrm{k\Omega}$. (1) Write the two KCL equations in conductance form and solve them for $v_1$ and $v_2$. (2) Find the current in each of $R_1$, $R_2$, $R_3$ and $\RL$, and check KCL at both nodes.
+        solution:
+          - kind: law
+            text: >-
+              KCL at each non-reference node: the currents leaving through resistors equal the currents injected by sources. The source and $R_1$ inject $G_1 \cdot 15\,\mathrm{V}$ into node 1.
+          - kind: manipulation
+            text: >-
+              Node 1: $(G_1 + G_2 + G_3)v_1 - G_3 v_2 = 15\,G_1$, i.e. $v_1 - 0.5\,v_2 = 5$. Node 2: $-G_3 v_1 + (G_3 + G_{\mathrm{L}})v_2 = I_{\mathrm{s}}$, i.e. $-0.5\,v_1 + 0.75\,v_2 = 2$. From the first, $v_1 = 5 + 0.5\,v_2$; substituting, $-2.5 + 0.5\,v_2 = 2$.
+          - kind: substitution
+            text: >-
+              $v_2 = 9.0\,\mathrm{V}$, $v_1 = 9.5\,\mathrm{V}$. Currents: $R_1$: $(15 - 9.5)/3 = 1.83\,\mathrm{mA}$ into node 1; $R_2$: $9.5/6 = 1.58\,\mathrm{mA}$; $R_3$: $(9.5 - 9)/2 = 0.25\,\mathrm{mA}$ from node 1 to node 2; $\RL$: $9/4 = 2.25\,\mathrm{mA}$. Node 1: $1.83 = 1.58 + 0.25$. Node 2: $0.25 + 2 = 2.25$.
+          - kind: result
+            text: >-
+              $v_1 = 9.5\,\mathrm{V}$, $v_2 = 9.0\,\mathrm{V}$; $I_{R_1} = 1.83\,\mathrm{mA}$, $I_{R_2} = 1.58\,\mathrm{mA}$, $I_{R_3} = 0.25\,\mathrm{mA}$, $I_{\mathrm{L}} = 2.25\,\mathrm{mA}$, KCL satisfied at both nodes.
+        rubric:
+          - text: >-
+              Writes both KCL equations correctly, with the source converted to an injected current $15/3 = 5\,\mathrm{mA}$ and the correct signs.
+            weight: 3
+          - text: >-
+              Solves the system: $v_1 = 9.5\,\mathrm{V}$, $v_2 = 9.0\,\mathrm{V}$.
+            weight: 3
+          - text: >-
+              Finds all four branch currents and verifies KCL at both nodes.
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-2, OBJ-2.1-3]
+        prompt: >-
+          (1) Find $\Rth$ by deactivating the sources and give the Thévenin and Norton equivalents at a–b. (2) Use the equivalent to predict the load voltage for $\RL = 4\,\mathrm{k\Omega}$ and compare with part (c). (3) Check the equivalent in the two limits $\RL \to \infty$ and $\RL \to 0$ against a direct analysis of the network.
+        solution:
+          - kind: law
+            text: >-
+              $\Vth = V_{\mathrm{oc}}$; $\Rth$ is the resistance at a–b with the voltage source shorted and the current source opened; $\Ino = \Vth/\Rth$; a load receives $V = \Vth\,\RL/(\Rth + \RL)$.
+          - kind: manipulation
+            text: >-
+              Shorting the $15\,\mathrm{V}$ source puts $R_1$ in parallel with $R_2$ ($3\,\|\,6 = 2\,\mathrm{k\Omega}$); opening the current source leaves $R_3$ in series with that: $\Rth = 2 + 2 = 4\,\mathrm{k\Omega}$. With $\Vth = 18\,\mathrm{V}$ from part (b), $\Ino = 18/4 = 4.5\,\mathrm{mA}$.
+          - kind: substitution
+            text: >-
+              $\RL = 4\,\mathrm{k\Omega}$: $V = 18 \times 4/(4 + 4) = 9.0\,\mathrm{V}$, the same as $v_2$ in part (c).
+          - kind: limit
+            text: >-
+              $\RL \to \infty$: the equivalent gives $V \to \Vth = 18\,\mathrm{V}$, which is part (b). $\RL \to 0$: the equivalent gives $I \to \Ino = 4.5\,\mathrm{mA}$. Directly: with a–b shorted, node 1 obeys $(v_1 - 15)/3 + v_1/6 + v_1/2 = 0$, so $v_1 = 5\,\mathrm{V}$; the short carries $v_1/R_3 + I_{\mathrm{s}} = 2.5 + 2 = 4.5\,\mathrm{mA}$.
+          - kind: result
+            text: >-
+              Thévenin: $18\,\mathrm{V}$ behind $4\,\mathrm{k\Omega}$; Norton: $4.5\,\mathrm{mA}$ in parallel with $4\,\mathrm{k\Omega}$. It predicts $9.0\,\mathrm{V}$ for $\RL = 4\,\mathrm{k\Omega}$ (matches part (c)), $18\,\mathrm{V}$ open and $4.5\,\mathrm{mA}$ shorted (match the direct analysis).
+        rubric:
+          - text: >-
+              Deactivates correctly (voltage source shorted, current source opened) and finds $\Rth = 4\,\mathrm{k\Omega}$, $\Ino = 4.5\,\mathrm{mA}$.
+            weight: 3
+          - text: >-
+              Predicts $9.0\,\mathrm{V}$ for the $4\,\mathrm{k\Omega}$ load and notes the agreement with part (c).
+            weight: 2
+          - text: >-
+              Checks both limits, including a direct short-circuit analysis giving $4.5\,\mathrm{mA}$.
+            weight: 3
+
+  - id: Q-2-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      The battery-sense divider: loading, the ADC and a trade-off you cannot escape
+    prompt: >-
+      The running product measures its Li-ion cell ($3.0$ to $4.2\,\mathrm{V}$) through a divider of $R_{\mathrm{top}} = 1\,\mathrm{M\Omega}$ from the cell to the sense node and $R_{\mathrm{bot}} = 330\,\mathrm{k\Omega}$ from the node to ground. The node goes to a $12$-bit ADC with a $0$–$3.3\,\mathrm{V}$ range (one step, $1\,\mathrm{LSB}$, is $3.3/4096 = 0.806\,\mathrm{mV}$). The whole board must sleep on $15\,\mu\mathrm{A}$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-2.1-3]
+        prompt: >-
+          With a full cell, a technician measures the sense node with a $10\,\mathrm{M\Omega}$ multimeter and reads $1.017\,\mathrm{V}$, while the divider formula gives $1.042\,\mathrm{V}$. What is the right conclusion?
+        choices:
+          - text: >-
+              The meter loads a divider whose Thévenin resistance is about $248\,\mathrm{k\Omega}$; $1.017\,\mathrm{V}$ is the correct voltage under that load.
+            correct: true
+            feedback: >-
+              Right. $1.042 \times 10/(10 + 0.248) = 1.017\,\mathrm{V}$, a $2.4\,\%$ loading error. Nothing is faulty.
+          - text: >-
+              One of the resistors is out of tolerance, since an unloaded divider always gives its ratio.
+            feedback: >-
+              The meter is a load. The divider gives its ratio only into an infinite resistance; into $10\,\mathrm{M\Omega}$ it gives $2.4\,\%$ less.
+            misconception: MC-th-unloaded-reading
+          - text: >-
+              The meter is faulty: a $10\,\mathrm{M\Omega}$ meter cannot disturb any circuit measurably.
+            feedback: >-
+              $10\,\mathrm{M\Omega}$ is large next to $1\,\mathrm{k\Omega}$, but only $40$ times $248\,\mathrm{k\Omega}$: the loading error is $\Rth/(\Rth + \RL) = 2.4\,\%$.
+            misconception: MC-th-unloaded-reading
+          - text: >-
+              The cell is not full: the meter shows the true node voltage, and the cell is at $4.10\,\mathrm{V}$.
+            feedback: >-
+              $4.10\,\mathrm{V}$ is what you get by applying the unloaded ratio to a loaded reading. The cell is at $4.20\,\mathrm{V}$; the meter pulled the node down.
+            misconception: MC-th-unloaded-reading
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-2.1-2]
+        prompt: >-
+          What is the Thévenin resistance of the divider at the sense node (in $\mathrm{k\Omega}$)? Treat the cell as an ideal source.
+        answer: 248
+        unit: kΩ
+        tolerance: 0.02
+        correctFeedback: >-
+          Shorting the cell puts the two resistors in parallel: $\Rth = (1000 \times 330)/(1000 + 330) = 248.1\,\mathrm{k\Omega}$.
+        wrongFeedback: >-
+          Deactivate the cell (a short) and find the resistance from the node to ground.
+        commonWrong:
+          - value: 1330
+            feedback: >-
+              $1330\,\mathrm{k\Omega}$ is the series sum, the resistance the cell sees. From the node, with the cell shorted, the resistors are in parallel.
+          - value: 330
+            feedback: >-
+              $330\,\mathrm{k\Omega}$ is $R_{\mathrm{bot}}$ alone, what remains if the cell is **removed** instead of shorted. A zeroed voltage source is a short.
+            misconception: MC-th-deactivate-open-voltage
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-3]
+        prompt: >-
+          (1) Derive the relative loading error $(\Vth - V)/\Vth$ for a load $\RL$ on a source $(\Vth, \Rth)$ and show what the "ten times" rule $\RL = 10\,\Rth$ costs. (2) For a full cell, find the smallest DC input resistance that keeps the error at the sense node below half an ADC step ($0.5\,\mathrm{LSB}$).
+        solution:
+          - kind: law
+            text: >-
+              The load and $\Rth$ form one series loop: $I = \Vth/(\Rth + \RL)$, $V = I\RL$.
+          - kind: manipulation
+            text: >-
+              $\dfrac{\Vth - V}{\Vth} = 1 - \dfrac{\RL}{\Rth + \RL} = \dfrac{\Rth}{\Rth + \RL}$. For $\RL = 10\,\Rth$ this is $1/11 = 9.1\,\%$, not $10\,\%$ and far above any measurement tolerance. Requiring the error below $\varepsilon$: $\RL \ge \Rth(1/\varepsilon - 1)$.
+          - kind: substitution
+            text: >-
+              Full cell: $\Vth = 4.2 \times 330/1330 = 1.042\,\mathrm{V}$. Half a step is $0.403\,\mathrm{mV}$, so $\varepsilon = 0.403/1042 = 3.87 \times 10^{-4}$. Then $\RL \ge 248.1\,\mathrm{k\Omega} \times (2587 - 1) = 642\,\mathrm{M\Omega}$.
+          - kind: units
+            text: >-
+              $\varepsilon$ is a ratio of voltages (dimensionless), so $\RL$ carries the unit of $\Rth$: $\mathrm{k\Omega} \times 2586 \approx 642\,\mathrm{M\Omega}$.
+          - kind: result
+            text: >-
+              Loading error $= \Rth/(\Rth + \RL)$; the ten-times rule costs $1/11 \approx 9.1\,\%$; half an LSB at full cell needs a DC input resistance of at least about $640\,\mathrm{M\Omega}$.
+        rubric:
+          - text: >-
+              Derives $\Rth/(\Rth + \RL)$ and evaluates the ten-times rule as $1/11 \approx 9.1\,\%$.
+            weight: 3
+          - text: >-
+              Converts half an LSB into a relative error ($\approx 3.9 \times 10^{-4}$) at the full-cell node voltage.
+            weight: 2
+          - text: >-
+              Obtains $\RL \gtrsim 640\,\mathrm{M\Omega}$ with correct units.
+            weight: 3
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-3, OBJ-2.1-2]
+        prompt: >-
+          A colleague proposes $R_{\mathrm{top}} = 10\,\mathrm{k\Omega}$ and $R_{\mathrm{bot}} = 3.3\,\mathrm{k\Omega}$ "so the ADC sees a low source resistance". (1) Compare the two dividers: $\Rth$, the current drawn from a full cell, and whether each meets the ADC's source-resistance guideline (below $10\,\mathrm{k\Omega}$) and the sleep budget. (2) Show that for a fixed ratio $k = R_{\mathrm{bot}}/(R_{\mathrm{top}} + R_{\mathrm{bot}})$ the product $\Rth \cdot I_{\mathrm{div}}$ does not depend on the resistor values, and check the limits of scaling both resistors toward $0$ and toward $\infty$. (3) State how the product resolves the conflict.
+        solution:
+          - kind: law
+            text: >-
+              $\Rth = R_{\mathrm{top}} \,\|\, R_{\mathrm{bot}}$, $I_{\mathrm{div}} = V_{\mathrm{cell}}/(R_{\mathrm{top}} + R_{\mathrm{bot}})$, $k = R_{\mathrm{bot}}/(R_{\mathrm{top}} + R_{\mathrm{bot}})$.
+          - kind: substitution
+            text: >-
+              Product divider: $\Rth = 248\,\mathrm{k\Omega}$ (fails the $10\,\mathrm{k\Omega}$ guideline), $I_{\mathrm{div}} = 4.2/1.33\,\mathrm{M\Omega} = 3.16\,\mu\mathrm{A}$ (fits the $15\,\mu\mathrm{A}$ budget). Proposed divider: $\Rth = 2.48\,\mathrm{k\Omega}$ (meets the guideline), $I_{\mathrm{div}} = 4.2/13.3\,\mathrm{k\Omega} = 316\,\mu\mathrm{A}$, twenty times the whole sleep budget.
+          - kind: manipulation
+            text: >-
+              $\Rth = R_{\mathrm{bot}}(1 - k)$ and $I_{\mathrm{div}} = V_{\mathrm{cell}}\,k/R_{\mathrm{bot}}$, so $\Rth \cdot I_{\mathrm{div}} = V_{\mathrm{cell}}\,k(1 - k)$. For $k = 0.248$ and $4.2\,\mathrm{V}$: $4.2 \times 0.248 \times 0.752 = 0.78\,\mathrm{V}$ for both dividers ($248\,\mathrm{k\Omega} \times 3.16\,\mu\mathrm{A} = 2.48\,\mathrm{k\Omega} \times 316\,\mu\mathrm{A} = 0.78\,\mathrm{V}$).
+          - kind: limit
+            text: >-
+              Scaling both resistors by $s$: $\Rth \propto s$ and $I_{\mathrm{div}} \propto 1/s$. As $s \to 0$, $\Rth \to 0$ (an ideal source for the ADC) but $I_{\mathrm{div}} \to \infty$ (the cell is drained); as $s \to \infty$, $I_{\mathrm{div}} \to 0$ but $\Rth \to \infty$ (any load, even the ADC's leakage, dominates). No choice of resistors makes both small.
+          - kind: result
+            text: >-
+              The low-value divider meets the ADC guideline but draws $316\,\mu\mathrm{A}$; the product's divider draws $3.16\,\mu\mathrm{A}$ but has $\Rth = 248\,\mathrm{k\Omega}$. Since $\Rth I_{\mathrm{div}} = V_{\mathrm{cell}}k(1 - k)$ is fixed, the product keeps the high-value divider and adds a capacitor at the ADC pin (which supplies the sampling charge and recharges slowly through $\Rth$) or a buffer amplifier.
+        rubric:
+          - text: >-
+              Computes $\Rth$ and divider current for both designs and judges each against the guideline and the sleep budget.
+            weight: 3
+          - text: >-
+              Shows $\Rth \cdot I_{\mathrm{div}} = V_{\mathrm{cell}}k(1 - k)$ and evaluates both scaling limits.
+            weight: 3
+          - text: >-
+              States the resolution: keep the high-value divider and add a capacitor or a buffer at the ADC.
+            weight: 2
+
+  - id: Q-2-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      Maximum power transfer, efficiency, and choosing where to operate
+    prompt: >-
+      A small generator is modelled as a Thévenin source of $\Vth = 12\,\mathrm{V}$ behind $\Rth = 2\,\Omega$, feeding a resistive load $\RL$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-2.1-4]
+        prompt: >-
+          A student sets $\RL = 2\,\Omega$ "to run the generator at its best". What happens to the power produced by the equivalent source?
+        choices:
+          - text: >-
+              Half of it reaches the load and half heats the generator's internal resistance.
+            correct: true
+            feedback: >-
+              Right. The same $3\,\mathrm{A}$ flows through $\Rth$ and $\RL$, which are equal: $18\,\mathrm{W}$ each.
+          - text: >-
+              Nearly all of it reaches the load, since the match is the best operating point.
+            feedback: >-
+              The match gives the most load power, not the highest efficiency: $\eta = \RL/(\Rth + \RL) = 50\,\%$.
+            misconception: MC-th-max-power-max-efficiency
+          - text: >-
+              A quarter reaches the load, because $P_{\max} = \Vth^2/(4\Rth)$.
+            feedback: >-
+              The source produces $\Vth I = 12 \times 3 = 36\,\mathrm{W}$; the load takes $18\,\mathrm{W}$ of it, half.
+          - text: >-
+              None of it is lost, because an ideal source has no losses.
+            feedback: >-
+              The equivalent's $\Rth$ is where the losses are: at the match it dissipates as much as the load.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-2.1-4]
+        prompt: >-
+          What is the largest power (in $\mathrm{W}$) the generator can deliver to any resistive load?
+        answer: 18
+        unit: W
+        tolerance: 0.02
+        correctFeedback: >-
+          $P_{\max} = \Vth^2/(4\Rth) = 144/8 = 18\,\mathrm{W}$, at $\RL = 2\,\Omega$, $V = 6\,\mathrm{V}$, $I = 3\,\mathrm{A}$.
+        wrongFeedback: >-
+          The maximum is at $\RL = \Rth$, where the load has half of $\Vth$ and the current is $\Vth/(2\Rth)$.
+        commonWrong:
+          - value: 72
+            feedback: >-
+              $72\,\mathrm{W} = \Vth^2/\Rth$ would need the full $12\,\mathrm{V}$ across the load at the short-circuit current; those never happen together.
+          - value: 36
+            feedback: >-
+              $36\,\mathrm{W}$ is what the source produces at the match; half of it is lost in $\Rth$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-4]
+        prompt: >-
+          (1) Write $P(\RL)$, the power delivered to the load, and show by differentiation that it is largest at $\RL = \Rth$. (2) Find $P_{\max}$ and the efficiency $\eta(\RL)$, and evaluate $\eta$ at the maximum.
+        solution:
+          - kind: law
+            text: >-
+              $I = \Vth/(\Rth + \RL)$, $P = I^2\RL$; the source produces $\Vth I$ and $\Rth$ dissipates $I^2\Rth$.
+          - kind: manipulation
+            text: >-
+              $P(\RL) = \dfrac{\Vth^2\RL}{(\Rth + \RL)^2}$. $\dfrac{\mathrm{d}P}{\mathrm{d}\RL} = \Vth^2\,\dfrac{(\Rth + \RL)^2 - 2\RL(\Rth + \RL)}{(\Rth + \RL)^4} = \Vth^2\,\dfrac{\Rth - \RL}{(\Rth + \RL)^3}$, positive for $\RL < \Rth$, negative for $\RL > \Rth$, zero only at $\RL = \Rth$: a maximum. Then $P_{\max} = \Vth^2\Rth/(2\Rth)^2 = \Vth^2/(4\Rth)$ and $\eta = I^2\RL/(\Vth I) = \RL/(\Rth + \RL)$.
+          - kind: substitution
+            text: >-
+              $P_{\max} = 144/8 = 18\,\mathrm{W}$; $\eta(\Rth) = 2/4 = 50\,\%$.
+          - kind: result
+            text: >-
+              $P$ is largest at $\RL = \Rth = 2\,\Omega$, $P_{\max} = \Vth^2/(4\Rth) = 18\,\mathrm{W}$, with $\eta = \RL/(\Rth + \RL) = 50\,\%$ there.
+        rubric:
+          - text: >-
+              Writes $P(\RL)$ correctly and differentiates to $\Vth^2(\Rth - \RL)/(\Rth + \RL)^3$.
+            weight: 3
+          - text: >-
+              Argues from the sign of the derivative that $\RL = \Rth$ is a maximum and finds $P_{\max} = 18\,\mathrm{W}$.
+            weight: 3
+          - text: >-
+              Derives $\eta = \RL/(\Rth + \RL)$ and evaluates $50\,\%$ at the maximum.
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-4]
+        prompt: >-
+          (1) The generator must run at an efficiency of at least $90\,\%$. Find the smallest allowed $\RL$, the power it receives, and that power as a fraction of $P_{\max}$. (2) Check $P$ and $\eta$ in the limits $\RL \to 0$ and $\RL \to \infty$, and show that $P/P_{\max}$ is unchanged when $\RL/\Rth$ is replaced by its reciprocal. (3) Explain in two sentences why power and signal electronics operate far from $\RL = \Rth$, and name the situation where matching is chosen on purpose.
+        solution:
+          - kind: law
+            text: >-
+              With $x = \RL/\Rth$: $\eta = x/(1 + x)$ and $P/P_{\max} = 4x/(1 + x)^2$.
+          - kind: substitution
+            text: >-
+              $\eta \ge 0.9 \Rightarrow x \ge 9 \Rightarrow \RL \ge 18\,\Omega$. At $18\,\Omega$: $I = 12/20 = 0.6\,\mathrm{A}$, $P = 0.36 \times 18 = 6.48\,\mathrm{W}$, which is $4 \times 9/100 = 0.36$ of $P_{\max} = 18\,\mathrm{W}$; the generator loses only $0.72\,\mathrm{W}$ internally instead of $18\,\mathrm{W}$.
+          - kind: limit
+            text: >-
+              $\RL \to 0$: $P \to 0$ (current $6\,\mathrm{A}$ but no voltage) and $\eta \to 0$ (all $72\,\mathrm{W}$ heats $\Rth$). $\RL \to \infty$: $P \approx 4P_{\max}/x \to 0$ and $\eta \to 1$. Replacing $x$ by $1/x$: $4(1/x)/(1 + 1/x)^2 = 4x/(x + 1)^2$, the same, so $P/P_{\max}$ is symmetric on a logarithmic axis while $\eta$ is not.
+          - kind: result
+            text: >-
+              $\RL \ge 18\,\Omega$ gives $6.48\,\mathrm{W}$ ($36\,\%$ of $P_{\max}$) at $90\,\%$ efficiency. Power systems work at $\RL \gg \Rth$ because losses scale with $\Rth/(\Rth + \RL)$, and signal stages because the voltage, not the power, carries the information; matching is chosen deliberately at radio frequency, where a mismatched line reflects and the received power is tiny.
+        rubric:
+          - text: >-
+              Finds $\RL \ge 18\,\Omega$, $P = 6.48\,\mathrm{W}$ and $P/P_{\max} = 0.36$.
+            weight: 3
+          - text: >-
+              Checks both limits and proves the $x \leftrightarrow 1/x$ symmetry of $P/P_{\max}$.
+            weight: 3
+          - text: >-
+              Explains why designs avoid the match (efficiency, voltage transfer) and names radio-frequency matching as the exception.
+            weight: 2

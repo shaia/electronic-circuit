@@ -1,0 +1,51 @@
+---
+lang: en
+chapter: 17
+title: 'Module 17 in one page: real passives and decoupling'
+---
+
+## The big idea
+
+A real capacitor is a capacitance, a resistance and an inductance in series: below its self-resonance it is a capacitor, at it a resistor equal to its ESR, above it an inductor whose value is set by the package and, on a board, mostly by the pads, traces and vias that connect it. Decoupling a rail means keeping the impedance the load sees below a target, $Z_{\mathrm{target}} = \Delta V/\Delta I$, over the band where the regulator's loop is too slow to help. A bank does that only if its parts are counted at their effective capacitance under DC bias, its mounting inductance is small, and the anti-resonances between different values stay below the target. For the sensor node's 3V3 rail ($0.25\,\Omega$ from $100\,\mathrm{kHz}$ to $30\,\mathrm{MHz}$) that means three $10\,\mu\mathrm{F}$ bulk parts and six tightly mounted $100\,\mathrm{nF}$ parts, not the one plus four on the first schematic.
+
+## What to remember
+
+<Formula tex="Z(f) = \ESR + \jj\left(2\pi f\,\ESL - \frac{1}{2\pi f\,C}\right)" label="A real capacitor: C, ESR and ESL in series" />
+
+<Formula tex="\fsr = \frac{1}{2\pi\sqrt{\ESL\cdot C}}, \qquad |Z(\fsr)| = \ESR" label="Self-resonant frequency" />
+
+<Formula tex="L_{\mathrm{total}} = \ESL_{\mathrm{part}} + L_{\mathrm{mount}}" label="Mounting inductance adds in series (rule of thumb: about 1 nH per mm of loop)" />
+
+<Formula tex="Z_{\mathrm{target}} = \frac{\Delta V}{\Delta I}" label="Target impedance of a rail" />
+
+<Formula tex="f_{\mathrm{AR}} = \frac{1}{2\pi}\sqrt{\frac{1/C_1 + 1/C_2}{L_1 + L_2}}, \qquad |Z|_{\mathrm{peak}} \approx \frac{X^2}{\ESR_1 + \ESR_2}" label="Anti-resonance of two different capacitors in parallel" />
+
+<Formula tex="C_{\mathrm{eff}} = C_0 \cdot \frac{C}{C_0}\Big|_{V} \cdot (1 - \mathrm{tol}) \cdot (1 - \mathrm{temp})" label="Worst-case effective capacitance of a class II ceramic" />
+
+- **Three regions on one log–log curve:** slope $-1$ set by $C$, a notch or floor at the ESR, slope $+1$ set by the total inductance; the notch is sharp when $\ESR \ll \sqrt{\ESL/C}$. See <LessonLink id="17.1" anchor="real-capacitor">the series model</LessonLink>.
+- **$N$ identical parts divide $|Z|$ by $N$** and leave $\fsr$ where it was; the two bounds $C \ge 1/(2\pi f_{\mathrm{low}} Z_{\mathrm{target}})$ and $L \le Z_{\mathrm{target}}/(2\pi f_{\mathrm{high}})$ are necessary, not sufficient. See <LessonLink id="17.1" anchor="decoupling">what decoupling does</LessonLink>.
+- **The layout is a component:** four $100\,\mathrm{nF}$ parts fail at $1\,\mathrm{nH}$ of mounting each and pass at $0.2\,\mathrm{nH}$. See <LessonLink id="17.1" anchor="mounting">mounting inductance in the bank</LessonLink>.
+
+## Common mistakes
+
+- **"A bigger capacitor is always better."** Above its self-resonance a capacitor is an inductor; a $10\,\mu\mathrm{F}$ part with $0.8\,\mathrm{nH}$ has $0.50\,\Omega$ at $100\,\mathrm{MHz}$, more than a $100\,\mathrm{nF}$ part with $0.5\,\mathrm{nH}$. See <LessonLink id="17.1" anchor="bigger-c">bigger is not better</LessonLink>.
+- **"The datasheet ESL is what the board sees."** Pads, traces and vias add roughly $1\,\mathrm{nH}$ per millimetre of loop, often more than the part itself. See <LessonLink id="17.1" anchor="mounting">mounting inductance</LessonLink>.
+- **"More values cover more decades."** Different values anti-resonate between their self-resonances; four $1\,\mathrm{nF}$ parts with $10\,\mu\mathrm{F}$ peak at about $12\,\Omega$ near $54\,\mathrm{MHz}$, and low ESR makes the peak taller. See <LessonLink id="17.1" anchor="anti-resonance">anti-resonance</LessonLink>.
+- **"A 10 μF ceramic is 10 μF on a 3.3 V rail, and X7R guarantees it."** Class II parts lose capacitance under DC bias well below their rating, and the X5R/X7R code describes temperature only. See <LessonLink id="17.1" anchor="dc-bias">DC-bias derating</LessonLink> and <LessonLink id="17.1" anchor="class-ii-codes">what the codes say</LessonLink>.
+- **"The regulator holds the rail, so capacitors only filter noise."** A loop with a crossover of tens of kHz cannot follow edges of tens of nanoseconds; local charge must. See <LessonLink id="17.1" anchor="decoupling">the local charge reservoir</LessonLink>.
+
+## How to solve
+
+1. **Set the target:** $\Delta V$ from the rail tolerance at the load, $\Delta I$ from the load step, $Z_{\mathrm{target}} = \Delta V/\Delta I$, and the band from the regulator's loop up to where board capacitors stop helping.
+2. **Use effective values:** read each ceramic's capacitance at the working DC bias from the manufacturer's data, then take off tolerance, temperature (and ageing); add the mounting inductance to each part's ESL.
+3. **Bound the bank:** $C_{\mathrm{eff}} \ge 1/(2\pi f_{\mathrm{low}} Z_{\mathrm{target}})$ at the bottom, $L_{\mathrm{total}}/N \le Z_{\mathrm{target}}/(2\pi f_{\mathrm{high}})$ at the top, and $\ESR/N \le Z_{\mathrm{target}}$ at the floor.
+4. **Check the whole curve:** compute $|Z(f)|$ of the parallel bank across the band, find every anti-resonance with $f_{\mathrm{AR}}$ and $X^2/(\ESR_1 + \ESR_2)$, and fix peaks with closer values, tighter mounting or damping (<LessonLink id="17.1" anchor="bank-pitfalls">anti-resonance and derating</LessonLink>).
+5. **Run limit and unit checks:** $\ESL \to 0$ gives an ideal capacitor plus ESR; $L_{\mathrm{mount}} \to 0$ gives the datasheet part; $V \to 0$ gives the nominal capacitance; $\mathrm{s} = \sqrt{\mathrm{H}\cdot\mathrm{F}}$ and $\Omega = \sqrt{\mathrm{H}/\mathrm{F}}$.
+
+## Checklist before an exam
+
+- I can write the series C–ESR–ESL model, compute $|Z(f)|$ and $\fsr$, and name the capacitive, resistive and inductive regions on a log–log plot.
+- I can explain why a larger capacitor is not better above its self-resonance, and estimate mounting inductance with the $1\,\mathrm{nH/mm}$ rule of thumb, knowing it is only a rule of thumb.
+- I can derive a target impedance from a rail tolerance and a load step, explain why the regulator's loop cannot hold the rail at high frequency, and bound a bank's capacitance and inductance.
+- I can predict the frequency and height of an anti-resonance between two different capacitors, and say how ESR and mounting change it.
+- I can compute a class II ceramic's worst-case effective capacitance from DC bias, tolerance and temperature, and apply it to the sensor node's bulk and buck output capacitors.

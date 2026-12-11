@@ -1,0 +1,360 @@
+# שאלות החזרה של מודול 2 (רמת מבחן). כל מספר חושב מחדש בעזרת src/physics/circuits.ts.
+# המזהים, הניקוד, היעדים, מפתחות התשובה, סוגי שלבי הפתרון ואורכי המחוונים זהים לקובץ באנגלית.
+lang: he
+chapter: 2
+questions:
+  - id: Q-2-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      מתחי צמתים ושקול תבנן של רשת בעלת שני מקורות
+    prompt: >-
+      מקור אידאלי של $15\,\mathrm{V}$ (ההדק השלילי באדמה) מזין את צומת 1 דרך $R_1 = 3\,\mathrm{k\Omega}$. מצומת 1 יוצאים $R_2 = 6\,\mathrm{k\Omega}$ לאדמה ו-$R_3 = 2\,\mathrm{k\Omega}$ אל צומת 2. מקור זרם אידאלי דוחף $I_{\mathrm{s}} = 2\,\mathrm{mA}$ מהאדמה אל צומת 2. צומת 2 הוא ההדק a, האדמה היא ההדק b, ובין a ל-b אפשר לחבר עומס $\RL$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-2.1-1]
+        prompt: >-
+          כאשר מחובר $\RL = 4\,\mathrm{k\Omega}$, מהי מערכת הצמתים $\mathbf{G}\mathbf{v} = \mathbf{i}$ (מוליכויות ב-$\mathrm{mS}$, זרמים ב-$\mathrm{mA}$, נעלמים $v_1, v_2$)?
+        choices:
+          - text: >-
+              $\begin{pmatrix} 1 & -0.5 \\ -0.5 & 0.75 \end{pmatrix}\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 5 \\ 2 \end{pmatrix}$
+            correct: true
+            feedback: >-
+              נכון. בצומת 1 נוגעות $1/3 + 1/6 + 1/2 = 1\,\mathrm{mS}$, בצומת 2 נוגעות $1/2 + 1/4 = 0.75\,\mathrm{mS}$, הם חולקים $0.5\,\mathrm{mS}$, והמקורות מזריקים $15/3 = 5\,\mathrm{mA}$ לצומת 1 ו-$2\,\mathrm{mA}$ לצומת 2.
+          - text: >-
+              $\begin{pmatrix} 1 & 0.5 \\ 0.5 & 0.75 \end{pmatrix}\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 5 \\ 2 \end{pmatrix}$
+            feedback: >-
+              האיברים שמחוץ לאלכסון הם **מינוס** המוליכות המחברת: הזרם היוצא מצומת 1 דרך $R_3$ הוא $G_3(v_1 - v_2)$, ולכן $v_2$ נכנס עם $-G_3$.
+          - text: >-
+              $\begin{pmatrix} 1 & -0.5 \\ -0.5 & 0.75 \end{pmatrix}\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 15 \\ 2 \end{pmatrix}$
+            feedback: >-
+              באגף ימין יש זרמים. מקור ה-$15\,\mathrm{V}$ שמאחורי $3\,\mathrm{k\Omega}$ מזריק $15/3 = 5\,\mathrm{mA}$ לצומת 1.
+          - text: >-
+              $\begin{pmatrix} 0.5 & -0.5 \\ -0.5 & 0.75 \end{pmatrix}\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 5 \\ 2 \end{pmatrix}$
+            feedback: >-
+              האיבר האלכסוני של צומת 1 חייב לכלול כל מוליכות הנוגעת בו, $G_1 + G_2 + G_3 = 1\,\mathrm{mS}$; כאן הושמטו $G_1$ ו-$G_2$.
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-2.1-2]
+        prompt: >-
+          כאשר דבר אינו מחובר בין a ל-b, מהו מתח ההדקים הפתוחים $V_{\mathrm{oc}}$ (ב-$\mathrm{V}$)?
+        answer: 18
+        unit: V
+        tolerance: 0.02
+        correctFeedback: >-
+          כש-a–b פתוחים, ל-$2\,\mathrm{mA}$ יש דרך יציאה אחת בלבד מצומת 2: דרך $R_3$ אל צומת 1. צומת 1: $(v_1 - 15)/3 + v_1/6 = 2$, ולכן $v_1 = 14\,\mathrm{V}$, ו-$v_2 = v_1 + 2\,\mathrm{mA} \times 2\,\mathrm{k\Omega} = 18\,\mathrm{V}$.
+        wrongFeedback: >-
+          כתבו את חוק קירכהוף בצומת 1, וזכרו שה-$2\,\mathrm{mA}$ של מקור הזרם חייבים לזרום מצומת 2 דרך $R_3$ אל צומת 1 כש-a–b פתוחים.
+        commonWrong:
+          - value: 10
+            feedback: >-
+              $10\,\mathrm{V} = 15 \times 6/9$ הוא המחלק ללא מקור הזרם. ה-$2\,\mathrm{mA}$ זורמים דרך $R_3$ ודרך המחלק ומעלים את צומת 2 ב-$2 \times (2 + 3\,\|\,6) = 8\,\mathrm{V}$.
+          - value: 14
+            feedback: >-
+              $14\,\mathrm{V}$ הוא $v_1$. צומת 2 גבוה ממנו במפל על $R_3$: $2\,\mathrm{mA} \times 2\,\mathrm{k\Omega} = 4\,\mathrm{V}$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-1]
+        prompt: >-
+          חברו $\RL = 4\,\mathrm{k\Omega}$. (1) כתבו את שתי משוואות קירכהוף בצורת מוליכויות ופתרו אותן עבור $v_1$ ו-$v_2$. (2) מצאו את הזרם בכל אחד מ-$R_1$, $R_2$, $R_3$ ו-$\RL$, ובדקו את חוק קירכהוף בשני הצמתים.
+        solution:
+          - kind: law
+            text: >-
+              חוק קירכהוף בכל צומת שאינו הייחוס: הזרמים היוצאים דרך נגדים שווים לזרמים שמקורות מזריקים. המקור ו-$R_1$ מזריקים $G_1 \cdot 15\,\mathrm{V}$ לצומת 1.
+          - kind: manipulation
+            text: >-
+              צומת 1: $(G_1 + G_2 + G_3)v_1 - G_3 v_2 = 15\,G_1$, כלומר $v_1 - 0.5\,v_2 = 5$. צומת 2: $-G_3 v_1 + (G_3 + G_{\mathrm{L}})v_2 = I_{\mathrm{s}}$, כלומר $-0.5\,v_1 + 0.75\,v_2 = 2$. מהראשונה, $v_1 = 5 + 0.5\,v_2$; בהצבה, $-2.5 + 0.5\,v_2 = 2$.
+          - kind: substitution
+            text: >-
+              $v_2 = 9.0\,\mathrm{V}$, $v_1 = 9.5\,\mathrm{V}$. זרמים: $R_1$: $(15 - 9.5)/3 = 1.83\,\mathrm{mA}$ אל צומת 1; $R_2$: $9.5/6 = 1.58\,\mathrm{mA}$; $R_3$: $(9.5 - 9)/2 = 0.25\,\mathrm{mA}$ מצומת 1 אל צומת 2; $\RL$: $9/4 = 2.25\,\mathrm{mA}$. צומת 1: $1.83 = 1.58 + 0.25$. צומת 2: $0.25 + 2 = 2.25$.
+          - kind: result
+            text: >-
+              $v_1 = 9.5\,\mathrm{V}$, $v_2 = 9.0\,\mathrm{V}$; $I_{R_1} = 1.83\,\mathrm{mA}$, $I_{R_2} = 1.58\,\mathrm{mA}$, $I_{R_3} = 0.25\,\mathrm{mA}$, $I_{\mathrm{L}} = 2.25\,\mathrm{mA}$, וחוק קירכהוף מתקיים בשני הצמתים.
+        rubric:
+          - text: >-
+              כותב את שתי משוואות קירכהוף נכון, עם המקור מומר לזרם מוזרק $15/3 = 5\,\mathrm{mA}$ ועם הסימנים הנכונים.
+            weight: 3
+          - text: >-
+              פותר את המערכת: $v_1 = 9.5\,\mathrm{V}$, $v_2 = 9.0\,\mathrm{V}$.
+            weight: 3
+          - text: >-
+              מוצא את כל ארבעת זרמי הענפים ובודק את חוק קירכהוף בשני הצמתים.
+            weight: 2
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-2, OBJ-2.1-3]
+        prompt: >-
+          (1) מצאו את $\Rth$ באיפוס המקורות ותנו את שקולי תבנן ונורטון ב-a–b. (2) השתמשו בשקול כדי לחזות את מתח העומס עבור $\RL = 4\,\mathrm{k\Omega}$ והשוו לסעיף ג. (3) בדקו את השקול בשני הגבולות $\RL \to \infty$ ו-$\RL \to 0$ מול ניתוח ישיר של הרשת.
+        solution:
+          - kind: law
+            text: >-
+              $\Vth = V_{\mathrm{oc}}$; $\Rth$ היא ההתנגדות ב-a–b כשמקור המתח מקוצר ומקור הזרם מנותק; $\Ino = \Vth/\Rth$; עומס מקבל $V = \Vth\,\RL/(\Rth + \RL)$.
+          - kind: manipulation
+            text: >-
+              קיצור מקור ה-$15\,\mathrm{V}$ שם את $R_1$ במקביל ל-$R_2$ ($3\,\|\,6 = 2\,\mathrm{k\Omega}$); ניתוק מקור הזרם משאיר את $R_3$ בטור לזה: $\Rth = 2 + 2 = 4\,\mathrm{k\Omega}$. עם $\Vth = 18\,\mathrm{V}$ מסעיף ב, $\Ino = 18/4 = 4.5\,\mathrm{mA}$.
+          - kind: substitution
+            text: >-
+              $\RL = 4\,\mathrm{k\Omega}$: $V = 18 \times 4/(4 + 4) = 9.0\,\mathrm{V}$, כמו $v_2$ בסעיף ג.
+          - kind: limit
+            text: >-
+              $\RL \to \infty$: השקול נותן $V \to \Vth = 18\,\mathrm{V}$, וזהו סעיף ב. $\RL \to 0$: השקול נותן $I \to \Ino = 4.5\,\mathrm{mA}$. ישירות: כש-a–b מקוצרים, צומת 1 מקיים $(v_1 - 15)/3 + v_1/6 + v_1/2 = 0$, ולכן $v_1 = 5\,\mathrm{V}$; הקצר מוליך $v_1/R_3 + I_{\mathrm{s}} = 2.5 + 2 = 4.5\,\mathrm{mA}$.
+          - kind: result
+            text: >-
+              תבנן: $18\,\mathrm{V}$ מאחורי $4\,\mathrm{k\Omega}$; נורטון: $4.5\,\mathrm{mA}$ במקביל ל-$4\,\mathrm{k\Omega}$. השקול חוזה $9.0\,\mathrm{V}$ עבור $\RL = 4\,\mathrm{k\Omega}$ (תואם לסעיף ג), $18\,\mathrm{V}$ בהדקים פתוחים ו-$4.5\,\mathrm{mA}$ בקצר (תואם לניתוח הישיר).
+        rubric:
+          - text: >-
+              מאפס נכון (מקור מתח מקוצר, מקור זרם מנותק) ומוצא $\Rth = 4\,\mathrm{k\Omega}$, $\Ino = 4.5\,\mathrm{mA}$.
+            weight: 3
+          - text: >-
+              חוזה $9.0\,\mathrm{V}$ עבור העומס של $4\,\mathrm{k\Omega}$ ומציין את ההתאמה לסעיף ג.
+            weight: 2
+          - text: >-
+              בודק את שני הגבולות, כולל ניתוח קצר ישיר הנותן $4.5\,\mathrm{mA}$.
+            weight: 3
+
+  - id: Q-2-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      מחלק חישת הסוללה: העמסה, ממיר ה-ADC ופשרה שאי אפשר להימלט ממנה
+    prompt: >-
+      המוצר המלווה מודד את תא הליתיום-יון שלו ($3.0$ עד $4.2\,\mathrm{V}$) דרך מחלק של $R_{\mathrm{top}} = 1\,\mathrm{M\Omega}$ מהתא אל צומת החישה ו-$R_{\mathrm{bot}} = 330\,\mathrm{k\Omega}$ מהצומת לאדמה. הצומת מחובר לממיר ADC של $12$ סיביות בתחום $0$–$3.3\,\mathrm{V}$ (מדרגה אחת, $1\,\mathrm{LSB}$, היא $3.3/4096 = 0.806\,\mathrm{mV}$). הכרטיס כולו חייב לישון על $15\,\mu\mathrm{A}$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-2.1-3]
+        prompt: >-
+          כשהתא מלא, טכנאי מודד את צומת החישה במד-רב של $10\,\mathrm{M\Omega}$ וקורא $1.017\,\mathrm{V}$, בעוד נוסחת המחלק נותנת $1.042\,\mathrm{V}$. מהי המסקנה הנכונה?
+        choices:
+          - text: >-
+              המכשיר מעמיס מחלק שהתנגדות תבנן שלו היא כ-$248\,\mathrm{k\Omega}$; $1.017\,\mathrm{V}$ הוא המתח הנכון תחת העומס הזה.
+            correct: true
+            feedback: >-
+              נכון. $1.042 \times 10/(10 + 0.248) = 1.017\,\mathrm{V}$, שגיאת העמסה של $2.4\,\%$. שום דבר אינו תקול.
+          - text: >-
+              אחד הנגדים מחוץ לטולרנס, כי מחלק ללא עומס נותן תמיד את היחס שלו.
+            feedback: >-
+              המכשיר הוא עומס. המחלק נותן את היחס שלו רק לתוך התנגדות אינסופית; לתוך $10\,\mathrm{M\Omega}$ הוא נותן $2.4\,\%$ פחות.
+            misconception: MC-th-unloaded-reading
+          - text: >-
+              המכשיר תקול: מד-רב של $10\,\mathrm{M\Omega}$ אינו יכול להפריע באופן מדיד לשום מעגל.
+            feedback: >-
+              $10\,\mathrm{M\Omega}$ גדול לעומת $1\,\mathrm{k\Omega}$, אבל רק פי $40$ מ-$248\,\mathrm{k\Omega}$: שגיאת ההעמסה היא $\Rth/(\Rth + \RL) = 2.4\,\%$.
+            misconception: MC-th-unloaded-reading
+          - text: >-
+              התא אינו מלא: המכשיר מראה את מתח הצומת האמיתי, והתא ב-$4.10\,\mathrm{V}$.
+            feedback: >-
+              $4.10\,\mathrm{V}$ הוא מה שמתקבל מהחלת היחס ללא עומס על קריאה מועמסת. התא ב-$4.20\,\mathrm{V}$; המכשיר הוריד את הצומת.
+            misconception: MC-th-unloaded-reading
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-2.1-2]
+        prompt: >-
+          מהי התנגדות תבנן של המחלק בצומת החישה (ב-$\mathrm{k\Omega}$)? התייחסו לתא כמקור אידאלי.
+        answer: 248
+        unit: kΩ
+        tolerance: 0.02
+        correctFeedback: >-
+          קיצור התא שם את שני הנגדים במקביל: $\Rth = (1000 \times 330)/(1000 + 330) = 248.1\,\mathrm{k\Omega}$.
+        wrongFeedback: >-
+          אפסו את התא (קצר) ומצאו את ההתנגדות מהצומת לאדמה.
+        commonWrong:
+          - value: 1330
+            feedback: >-
+              $1330\,\mathrm{k\Omega}$ הוא הסכום הטורי, ההתנגדות שהתא רואה. מהצומת, כשהתא מקוצר, הנגדים במקביל.
+          - value: 330
+            feedback: >-
+              $330\,\mathrm{k\Omega}$ הוא $R_{\mathrm{bot}}$ לבדו, מה שנשאר אם **מסירים** את התא במקום לקצר אותו. מקור מתח מאופס הוא קצר.
+            misconception: MC-th-deactivate-open-voltage
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-3]
+        prompt: >-
+          (1) גזרו את שגיאת ההעמסה היחסית $(\Vth - V)/\Vth$ עבור עומס $\RL$ על מקור $(\Vth, \Rth)$, והראו מה עולה כלל ״פי עשרה״ $\RL = 10\,\Rth$. (2) עבור תא מלא, מצאו את התנגדות הכניסה הקטנה ביותר בזרם ישר השומרת על השגיאה בצומת החישה מתחת לחצי מדרגת ADC ($0.5\,\mathrm{LSB}$).
+        solution:
+          - kind: law
+            text: >-
+              העומס ו-$\Rth$ יוצרים לולאה טורית אחת: $I = \Vth/(\Rth + \RL)$, $V = I\RL$.
+          - kind: manipulation
+            text: >-
+              $\dfrac{\Vth - V}{\Vth} = 1 - \dfrac{\RL}{\Rth + \RL} = \dfrac{\Rth}{\Rth + \RL}$. עבור $\RL = 10\,\Rth$ זה $1/11 = 9.1\,\%$, לא $10\,\%$, והרבה מעל כל טולרנס מדידה. דרישה שהשגיאה תהיה מתחת ל-$\varepsilon$: $\RL \ge \Rth(1/\varepsilon - 1)$.
+          - kind: substitution
+            text: >-
+              תא מלא: $\Vth = 4.2 \times 330/1330 = 1.042\,\mathrm{V}$. חצי מדרגה הוא $0.403\,\mathrm{mV}$, ולכן $\varepsilon = 0.403/1042 = 3.87 \times 10^{-4}$. מכאן $\RL \ge 248.1\,\mathrm{k\Omega} \times (2587 - 1) = 642\,\mathrm{M\Omega}$.
+          - kind: units
+            text: >-
+              $\varepsilon$ הוא יחס מתחים (חסר ממד), ולכן ל-$\RL$ יש היחידה של $\Rth$: $\mathrm{k\Omega} \times 2586 \approx 642\,\mathrm{M\Omega}$.
+          - kind: result
+            text: >-
+              שגיאת העמסה $= \Rth/(\Rth + \RL)$; כלל פי עשרה עולה $1/11 \approx 9.1\,\%$; חצי LSB בתא מלא דורש התנגדות כניסה בזרם ישר של לפחות כ-$640\,\mathrm{M\Omega}$.
+        rubric:
+          - text: >-
+              גוזר את $\Rth/(\Rth + \RL)$ ומעריך את כלל פי עשרה כ-$1/11 \approx 9.1\,\%$.
+            weight: 3
+          - text: >-
+              ממיר חצי LSB לשגיאה יחסית ($\approx 3.9 \times 10^{-4}$) במתח הצומת של תא מלא.
+            weight: 2
+          - text: >-
+              מקבל $\RL \gtrsim 640\,\mathrm{M\Omega}$ עם יחידות נכונות.
+            weight: 3
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-3, OBJ-2.1-2]
+        prompt: >-
+          עמית מציע $R_{\mathrm{top}} = 10\,\mathrm{k\Omega}$ ו-$R_{\mathrm{bot}} = 3.3\,\mathrm{k\Omega}$ ״כדי שה-ADC יראה התנגדות מקור נמוכה״. (1) השוו בין שני המחלקים: $\Rth$, הזרם הנצרך מתא מלא, והאם כל אחד עומד בהנחיית התנגדות המקור של ה-ADC (מתחת ל-$10\,\mathrm{k\Omega}$) ובתקציב השינה. (2) הראו שעבור יחס קבוע $k = R_{\mathrm{bot}}/(R_{\mathrm{top}} + R_{\mathrm{bot}})$ המכפלה $\Rth \cdot I_{\mathrm{div}}$ אינה תלויה בערכי הנגדים, ובדקו את הגבולות של הקטנת שני הנגדים לעבר $0$ והגדלתם לעבר $\infty$. (3) הסבירו איך המוצר פותר את הקונפליקט.
+        solution:
+          - kind: law
+            text: >-
+              $\Rth = R_{\mathrm{top}} \,\|\, R_{\mathrm{bot}}$, $I_{\mathrm{div}} = V_{\mathrm{cell}}/(R_{\mathrm{top}} + R_{\mathrm{bot}})$, $k = R_{\mathrm{bot}}/(R_{\mathrm{top}} + R_{\mathrm{bot}})$.
+          - kind: substitution
+            text: >-
+              המחלק של המוצר: $\Rth = 248\,\mathrm{k\Omega}$ (נכשל בהנחיית $10\,\mathrm{k\Omega}$), $I_{\mathrm{div}} = 4.2/1.33\,\mathrm{M\Omega} = 3.16\,\mu\mathrm{A}$ (בתוך תקציב $15\,\mu\mathrm{A}$). המחלק המוצע: $\Rth = 2.48\,\mathrm{k\Omega}$ (עומד בהנחיה), $I_{\mathrm{div}} = 4.2/13.3\,\mathrm{k\Omega} = 316\,\mu\mathrm{A}$, פי עשרים מכל תקציב השינה.
+          - kind: manipulation
+            text: >-
+              $\Rth = R_{\mathrm{bot}}(1 - k)$ ו-$I_{\mathrm{div}} = V_{\mathrm{cell}}\,k/R_{\mathrm{bot}}$, ולכן $\Rth \cdot I_{\mathrm{div}} = V_{\mathrm{cell}}\,k(1 - k)$. עבור $k = 0.248$ ו-$4.2\,\mathrm{V}$: $4.2 \times 0.248 \times 0.752 = 0.78\,\mathrm{V}$ לשני המחלקים ($248\,\mathrm{k\Omega} \times 3.16\,\mu\mathrm{A} = 2.48\,\mathrm{k\Omega} \times 316\,\mu\mathrm{A} = 0.78\,\mathrm{V}$).
+          - kind: limit
+            text: >-
+              שינוי קנה המידה של שני הנגדים פי $s$: $\Rth \propto s$ ו-$I_{\mathrm{div}} \propto 1/s$. כאשר $s \to 0$, $\Rth \to 0$ (מקור אידאלי עבור ה-ADC) אבל $I_{\mathrm{div}} \to \infty$ (התא מתרוקן); כאשר $s \to \infty$, $I_{\mathrm{div}} \to 0$ אבל $\Rth \to \infty$ (כל עומס, אפילו זליגת ה-ADC, שולט). אין בחירת נגדים שמקטינה את שניהם.
+          - kind: result
+            text: >-
+              המחלק בעל הערכים הנמוכים עומד בהנחיית ה-ADC אבל צורך $316\,\mu\mathrm{A}$; המחלק של המוצר צורך $3.16\,\mu\mathrm{A}$ אבל יש לו $\Rth = 248\,\mathrm{k\Omega}$. מכיוון ש-$\Rth I_{\mathrm{div}} = V_{\mathrm{cell}}k(1 - k)$ קבוע, המוצר שומר על המחלק בעל הערכים הגבוהים ומוסיף קבל בהדק ה-ADC (המספק את מטען הדגימה ונטען מחדש לאט דרך $\Rth$) או מגבר חוצץ.
+        rubric:
+          - text: >-
+              מחשב את $\Rth$ ואת זרם המחלק בשני התכנונים ושופט כל אחד מול ההנחיה ותקציב השינה.
+            weight: 3
+          - text: >-
+              מראה $\Rth \cdot I_{\mathrm{div}} = V_{\mathrm{cell}}k(1 - k)$ ומעריך את שני גבולות קנה המידה.
+            weight: 3
+          - text: >-
+              מציין את הפתרון: לשמור על המחלק בעל הערכים הגבוהים ולהוסיף קבל או מגבר חוצץ ב-ADC.
+            weight: 2
+
+  - id: Q-2-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      העברת הספק מרבית, נצילות, והבחירה היכן לעבוד
+    prompt: >-
+      גנרטור קטן ממודל כמקור תבנן של $\Vth = 12\,\mathrm{V}$ מאחורי $\Rth = 2\,\Omega$, המזין עומס התנגדותי $\RL$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-2.1-4]
+        prompt: >-
+          סטודנט קובע $\RL = 2\,\Omega$ ״כדי להפעיל את הגנרטור במיטבו״. מה קורה להספק שהמקור השקול מייצר?
+        choices:
+          - text: >-
+              מחציתו מגיעה לעומס ומחציתו מחממת את ההתנגדות הפנימית של הגנרטור.
+            correct: true
+            feedback: >-
+              נכון. אותו זרם של $3\,\mathrm{A}$ עובר ב-$\Rth$ וב-$\RL$, והם שווים: $18\,\mathrm{W}$ בכל אחד.
+          - text: >-
+              כמעט כולו מגיע לעומס, כי ההתאמה היא נקודת העבודה הטובה ביותר.
+            feedback: >-
+              ההתאמה נותנת את מרב ההספק בעומס, לא את הנצילות הגבוהה ביותר: $\eta = \RL/(\Rth + \RL) = 50\,\%$.
+            misconception: MC-th-max-power-max-efficiency
+          - text: >-
+              רבע ממנו מגיע לעומס, כי $P_{\max} = \Vth^2/(4\Rth)$.
+            feedback: >-
+              המקור מייצר $\Vth I = 12 \times 3 = 36\,\mathrm{W}$; העומס לוקח ממנו $18\,\mathrm{W}$, חצי.
+          - text: >-
+              שום דבר ממנו אינו הולך לאיבוד, כי למקור אידאלי אין הפסדים.
+            feedback: >-
+              ה-$\Rth$ של השקול הוא מקום ההפסדים: בהתאמה הוא מפזר כמו העומס.
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-2.1-4]
+        prompt: >-
+          מהו ההספק הגדול ביותר (ב-$\mathrm{W}$) שהגנרטור יכול למסור לעומס התנגדותי כלשהו?
+        answer: 18
+        unit: W
+        tolerance: 0.02
+        correctFeedback: >-
+          $P_{\max} = \Vth^2/(4\Rth) = 144/8 = 18\,\mathrm{W}$, ב-$\RL = 2\,\Omega$, $V = 6\,\mathrm{V}$, $I = 3\,\mathrm{A}$.
+        wrongFeedback: >-
+          המקסימום הוא ב-$\RL = \Rth$, שם לעומס יש חצי מ-$\Vth$ והזרם הוא $\Vth/(2\Rth)$.
+        commonWrong:
+          - value: 72
+            feedback: >-
+              $72\,\mathrm{W} = \Vth^2/\Rth$ היה דורש את כל $12\,\mathrm{V}$ על העומס בזרם הקצר; שני אלה לעולם אינם קורים יחד.
+          - value: 36
+            feedback: >-
+              $36\,\mathrm{W}$ הוא מה שהמקור מייצר בהתאמה; מחציתו הולכת לאיבוד ב-$\Rth$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-4]
+        prompt: >-
+          (1) כתבו את $P(\RL)$, ההספק הנמסר לעומס, והראו בגזירה שהוא מרבי ב-$\RL = \Rth$. (2) מצאו את $P_{\max}$ ואת הנצילות $\eta(\RL)$, וחשבו את $\eta$ במקסימום.
+        solution:
+          - kind: law
+            text: >-
+              $I = \Vth/(\Rth + \RL)$, $P = I^2\RL$; המקור מייצר $\Vth I$ ו-$\Rth$ מפזר $I^2\Rth$.
+          - kind: manipulation
+            text: >-
+              $P(\RL) = \dfrac{\Vth^2\RL}{(\Rth + \RL)^2}$. $\dfrac{\mathrm{d}P}{\mathrm{d}\RL} = \Vth^2\,\dfrac{(\Rth + \RL)^2 - 2\RL(\Rth + \RL)}{(\Rth + \RL)^4} = \Vth^2\,\dfrac{\Rth - \RL}{(\Rth + \RL)^3}$, חיובית עבור $\RL < \Rth$, שלילית עבור $\RL > \Rth$, ואפס רק ב-$\RL = \Rth$: מקסימום. מכאן $P_{\max} = \Vth^2\Rth/(2\Rth)^2 = \Vth^2/(4\Rth)$ ו-$\eta = I^2\RL/(\Vth I) = \RL/(\Rth + \RL)$.
+          - kind: substitution
+            text: >-
+              $P_{\max} = 144/8 = 18\,\mathrm{W}$; $\eta(\Rth) = 2/4 = 50\,\%$.
+          - kind: result
+            text: >-
+              $P$ מרבי ב-$\RL = \Rth = 2\,\Omega$, $P_{\max} = \Vth^2/(4\Rth) = 18\,\mathrm{W}$, ושם $\eta = \RL/(\Rth + \RL) = 50\,\%$.
+        rubric:
+          - text: >-
+              כותב את $P(\RL)$ נכון וגוזר ל-$\Vth^2(\Rth - \RL)/(\Rth + \RL)^3$.
+            weight: 3
+          - text: >-
+              מסיק מסימן הנגזרת ש-$\RL = \Rth$ הוא מקסימום ומוצא $P_{\max} = 18\,\mathrm{W}$.
+            weight: 3
+          - text: >-
+              גוזר $\eta = \RL/(\Rth + \RL)$ ומחשב $50\,\%$ במקסימום.
+            weight: 2
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-4]
+        prompt: >-
+          (1) הגנרטור חייב לעבוד בנצילות של $90\,\%$ לפחות. מצאו את $\RL$ הקטן ביותר המותר, את ההספק שהוא מקבל, ואת ההספק הזה כחלק מ-$P_{\max}$. (2) בדקו את $P$ ואת $\eta$ בגבולות $\RL \to 0$ ו-$\RL \to \infty$, והראו ש-$P/P_{\max}$ אינו משתנה כשמחליפים את $\RL/\Rth$ בהופכי שלו. (3) הסבירו בשני משפטים מדוע אלקטרוניקת הספק ואלקטרוניקת אותות עובדות רחוק מ-$\RL = \Rth$, וציינו את המצב שבו בוחרים בהתאמה במכוון.
+        solution:
+          - kind: law
+            text: >-
+              עם $x = \RL/\Rth$: $\eta = x/(1 + x)$ ו-$P/P_{\max} = 4x/(1 + x)^2$.
+          - kind: substitution
+            text: >-
+              $\eta \ge 0.9 \Rightarrow x \ge 9 \Rightarrow \RL \ge 18\,\Omega$. ב-$18\,\Omega$: $I = 12/20 = 0.6\,\mathrm{A}$, $P = 0.36 \times 18 = 6.48\,\mathrm{W}$, שהם $4 \times 9/100 = 0.36$ מ-$P_{\max} = 18\,\mathrm{W}$; הגנרטור מאבד בפנים רק $0.72\,\mathrm{W}$ במקום $18\,\mathrm{W}$.
+          - kind: limit
+            text: >-
+              $\RL \to 0$: $P \to 0$ (זרם של $6\,\mathrm{A}$ אבל אין מתח) ו-$\eta \to 0$ (כל $72\,\mathrm{W}$ מחממים את $\Rth$). $\RL \to \infty$: $P \approx 4P_{\max}/x \to 0$ ו-$\eta \to 1$. החלפת $x$ ב-$1/x$: $4(1/x)/(1 + 1/x)^2 = 4x/(x + 1)^2$, אותו דבר, ולכן $P/P_{\max}$ סימטרי על ציר לוגריתמי ואילו $\eta$ אינה.
+          - kind: result
+            text: >-
+              $\RL \ge 18\,\Omega$ נותן $6.48\,\mathrm{W}$ ($36\,\%$ מ-$P_{\max}$) בנצילות של $90\,\%$. מערכות הספק עובדות ב-$\RL \gg \Rth$ כי ההפסדים פרופורציוניים ל-$\Rth/(\Rth + \RL)$, ודרגות אות כי המתח, לא ההספק, נושא את המידע; התאמה נבחרת במכוון בתדר רדיו, שם קו לא מותאם מחזיר והספק הקליטה זעיר.
+        rubric:
+          - text: >-
+              מוצא $\RL \ge 18\,\Omega$, $P = 6.48\,\mathrm{W}$ ו-$P/P_{\max} = 0.36$.
+            weight: 3
+          - text: >-
+              בודק את שני הגבולות ומוכיח את הסימטריה $x \leftrightarrow 1/x$ של $P/P_{\max}$.
+            weight: 3
+          - text: >-
+              מסביר מדוע תכנונים נמנעים מהתאמה (נצילות, העברת מתח) ומציין התאמה בתדר רדיו כחריג.
+            weight: 2

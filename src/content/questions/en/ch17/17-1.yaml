@@ -1,0 +1,475 @@
+# Lesson 17.1 question bank (real passives and decoupling).
+# Every number is recomputed with src/physics/passives.ts (.scratch/dec17.mts, .scratch/dec17b.mts);
+# ids, answer keys and misconception tags are shared identically with the Hebrew bank.
+lang: en
+chapter: 17
+questions:
+  - id: Q-17.1-01
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-17.1-1]
+    prompt: >-
+      A ceramic capacitor is driven at a frequency well above its self-resonant frequency $\fsr$. How does it behave there?
+    choices:
+      - text: >-
+          As an inductor: its impedance is close to $2\pi f\,\ESL$ and rises with frequency.
+        correct: true
+        feedback: >-
+          Right. In $Z = \ESR + \jj(2\pi f\,\ESL - 1/(2\pi f C))$ the inductive term dominates above $\fsr$, so $|Z| \approx 2\pi f\,\ESL$ and the capacitance no longer appears.
+      - text: >-
+          As a better capacitor: its impedance keeps falling as $1/(2\pi f C)$, so it approaches a short circuit.
+        feedback: >-
+          That is the ideal capacitor. A real part has ESL in series, and above $\fsr = 1/(2\pi\sqrt{\ESL\cdot C})$ the inductive reactance wins: a $100\,\mathrm{nF}$ part with $0.5\,\mathrm{nH}$ has $0.30\,\Omega$ at $100\,\mathrm{MHz}$, not $0.016\,\Omega$.
+        misconception: MC-dec-ideal-capacitor
+      - text: >-
+          As a resistor equal to its ESR, at every frequency above $\fsr$.
+        feedback: >-
+          The impedance equals the ESR only at $\fsr$, where the two reactances cancel. Above it the inductive reactance grows linearly with $f$ and soon dwarfs the ESR.
+      - text: >-
+          As an open circuit, because the dielectric cannot follow the field.
+        feedback: >-
+          The model has no such effect. Above $\fsr$ the current still flows, through a path whose inductance sets the impedance $2\pi f\,\ESL$, which is finite.
+
+  - id: Q-17.1-02
+    type: numeric
+    level: basic
+    objectives: [OBJ-17.1-1]
+    prompt: >-
+      A $1\,\mu\mathrm{F}$ ceramic capacitor has a typical ESL of $0.6\,\mathrm{nH}$. What is its self-resonant frequency (in $\mathrm{MHz}$)?
+    answer: 6.5
+    unit: MHz
+    tolerance: 0.03
+    correctFeedback: >-
+      $\fsr = 1/(2\pi\sqrt{\ESL\cdot C}) = 1/(2\pi\sqrt{0.6 \times 10^{-9} \times 10^{-6}}) = 6.50\,\mathrm{MHz}$.
+    wrongFeedback: >-
+      Use $\fsr = 1/(2\pi\sqrt{\ESL\cdot C})$ with both values in SI units ($\mathrm{H}$ and $\mathrm{F}$).
+    commonWrong:
+      - value: 40.8
+        feedback: >-
+          $40.8$ is $1/\sqrt{\ESL\cdot C}$ in $\mathrm{Mrad/s}$: the angular frequency. Divide by $2\pi$ to get $6.50\,\mathrm{MHz}$.
+      - value: 2.05
+        feedback: >-
+          $2.05\,\mathrm{MHz}$ comes from $6\,\mathrm{nH}$ instead of $0.6\,\mathrm{nH}$: check the power of ten when converting nanohenries.
+
+  - id: Q-17.1-03
+    type: numeric
+    level: mid
+    objectives: [OBJ-17.1-1]
+    prompt: >-
+      A $100\,\mathrm{nF}$ ceramic has $\ESR = 20\,\mathrm{m\Omega}$ and $\ESL = 0.5\,\mathrm{nH}$. What is $|Z|$ at $100\,\mathrm{MHz}$ (in $\Omega$)?
+    answer: 0.299
+    unit: Ω
+    tolerance: 0.03
+    correctFeedback: >-
+      At $100\,\mathrm{MHz}$, $2\pi f\,\ESL = 0.314\,\Omega$ and $1/(2\pi f C) = 0.016\,\Omega$, so the net reactance is $0.298\,\Omega$ and $|Z| = \sqrt{0.02^2 + 0.298^2} = 0.299\,\Omega$. The part is $4.4$ times above its self-resonance ($22.5\,\mathrm{MHz}$): an inductor.
+    wrongFeedback: >-
+      Compute both reactances, subtract them, and combine the difference with the ESR: $|Z| = \sqrt{\ESR^2 + (2\pi f\,\ESL - 1/(2\pi f C))^2}$.
+    commonWrong:
+      - value: 0.0159
+        feedback: >-
+          $0.0159\,\Omega$ is $1/(2\pi f C)$, the ideal capacitor. At $100\,\mathrm{MHz}$ the part is far above its self-resonance, and the inductive term $0.314\,\Omega$ dominates.
+        misconception: MC-dec-ideal-capacitor
+      - value: 0.02
+        feedback: >-
+          $0.02\,\Omega$ is the ESR, which the part reaches only at its self-resonance, $22.5\,\mathrm{MHz}$.
+      - value: 0.314
+        feedback: >-
+          $0.314\,\Omega$ is $2\pi f\,\ESL$ alone. Close, but the capacitive reactance $0.016\,\Omega$ still subtracts: $|Z| = 0.299\,\Omega$.
+
+  - id: Q-17.1-04
+    type: rank
+    level: mid
+    qualitative: true
+    objectives: [OBJ-17.1-1]
+    prompt: >-
+      Three ceramic capacitors with typical values: $10\,\mu\mathrm{F}$ ($\ESL = 0.8\,\mathrm{nH}$), $1\,\mu\mathrm{F}$ ($0.6\,\mathrm{nH}$) and $100\,\mathrm{nF}$ ($0.5\,\mathrm{nH}$); all ESRs are below $20\,\mathrm{m\Omega}$. Rank them by $|Z|$ at $100\,\mathrm{MHz}$, largest first.
+    items:
+      - id: c10u
+        label: >-
+          $10\,\mu\mathrm{F}$, $\ESL = 0.8\,\mathrm{nH}$
+      - id: c1u
+        label: >-
+          $1\,\mu\mathrm{F}$, $\ESL = 0.6\,\mathrm{nH}$
+      - id: c100n
+        label: >-
+          $100\,\mathrm{nF}$, $\ESL = 0.5\,\mathrm{nH}$
+    order: [c10u, c1u, c100n]
+    correctFeedback: >-
+      Right. All three self-resonate below $25\,\mathrm{MHz}$, so at $100\,\mathrm{MHz}$ each is an inductor and $|Z| \approx 2\pi f\,\ESL$: $0.503$, $0.376$ and $0.299\,\Omega$. The order follows ESL, the reverse of the capacitance.
+    wrongFeedback: >-
+      Find where each part self-resonates ($1.78$, $6.50$ and $22.5\,\mathrm{MHz}$). At $100\,\mathrm{MHz}$ all three are inductive, so rank by ESL, not by $C$.
+
+  - id: Q-17.1-05
+    type: twotier
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-17.1-1]
+    prompt: >-
+      In a vendor tool you raise the ESR of a $100\,\mathrm{nF}$, $0.5\,\mathrm{nH}$ capacitor from $20\,\mathrm{m\Omega}$ to $0.1\,\Omega$ and keep everything else. What happens to its $|Z(f)|$ curve?
+    choices:
+      - text: >-
+          The self-resonance stays at $22.5\,\mathrm{MHz}$; the sharp notch becomes a broader, flat floor at $0.1\,\Omega$, while the capacitive and inductive lines far from $\fsr$ do not move.
+        correct: true
+        feedback: >-
+          Right. ESR does not enter $\fsr = 1/(2\pi\sqrt{\ESL\cdot C})$; it sets the bottom of the curve. Within $\sqrt 2$ of the minimum, the curve now spans $11.7$ to $43.5\,\mathrm{MHz}$ instead of $19.6$ to $25.9\,\mathrm{MHz}$.
+      - text: >-
+          The self-resonance moves to a lower frequency, because the extra resistance slows the charging of the capacitor.
+        feedback: >-
+          The self-resonance is where the two reactances cancel; resistance has no reactance, so it cannot move $\fsr$.
+      - text: >-
+          The whole curve rises by a factor of five at every frequency.
+        feedback: >-
+          Far from $\fsr$ the reactance is much larger than either ESR, so the curve hardly changes there: at $1\,\mathrm{MHz}$, $|Z|$ stays at $1.59\,\Omega$.
+    reasonPrompt: >-
+      Why does the bottom flatten?
+    reasons:
+      - text: >-
+          The notch's sharpness is $Q = \sqrt{\ESL/C}/\ESR$; with $\sqrt{\ESL/C} = 70.7\,\mathrm{m\Omega}$, $Q$ falls from $3.5$ to $0.71$, and a branch with $Q$ below about $1$ has no sharp resonance.
+        correct: true
+        feedback: >-
+          Exactly. The reactance has to grow past the ESR before $|Z|$ leaves the floor, and with a larger ESR that takes a wider range of frequencies.
+      - text: >-
+          A larger ESR adds capacitance, which spreads the curve.
+        feedback: >-
+          ESR is a resistance; it adds no capacitance. The spreading comes from the reactance needing a wider range of frequencies to exceed a larger ESR.
+      - text: >-
+          The ESR dissipates the inductance, so the part stops being inductive.
+        feedback: >-
+          The ESL is unchanged and the inductive line far above $\fsr$ is exactly where it was ($0.31\,\Omega$ at $100\,\mathrm{MHz}$).
+
+  - id: Q-17.1-06
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-17.1-2]
+    prompt: >-
+      The sensor node's buck regulator holds its 3.3 V output with a feedback loop whose crossover is about $50\,\mathrm{kHz}$. Why does the microcontroller still need capacitors beside its supply pins?
+    choices:
+      - text: >-
+          Its current steps have edges of tens of nanoseconds, far faster than the loop can respond; until it does, the charge must come from capacitors close to the load.
+        correct: true
+        feedback: >-
+          Right. Above the loop's crossover the regulator cannot correct the rail, and the impedance the load sees is set by the capacitors and the copper between them and the load.
+      - text: >-
+          They are not needed for the supply itself: the regulator holds $3.3\,\mathrm{V}$ at every frequency, and the capacitors only filter noise picked up from outside.
+        feedback: >-
+          A feedback loop corrects only changes slower than its crossover. A $0.4\,\mathrm{A}$ step with a $20\,\mathrm{ns}$ edge is thousands of times faster than $50\,\mathrm{kHz}$; without local charge the rail would collapse before the loop noticed.
+        misconception: MC-dec-regulator-handles-it
+      - text: >-
+          The regulator's output capacitor is too far away to be counted at any frequency.
+        feedback: >-
+          The output capacitor is part of the rail and counts, especially at the low end of the band. The point is speed: the regulator's loop, not its capacitor, is too slow.
+      - text: >-
+          Capacitors raise the rail's DC voltage to make up for the drop in the traces.
+        feedback: >-
+          A capacitor cannot raise a DC level; it stores and returns charge. DC drop in traces is a resistance problem, fixed by wider copper or remote sensing.
+
+  - id: Q-17.1-07
+    type: numeric
+    level: basic
+    objectives: [OBJ-17.1-2]
+    prompt: >-
+      A $1.8\,\mathrm{V}$ rail has a tolerance of $\pm 5\,\%$ and its load steps by $0.3\,\mathrm{A}$. What is its target impedance (in $\Omega$)?
+    answer: 0.3
+    unit: Ω
+    tolerance: 0.03
+    correctFeedback: >-
+      $\Delta V = 1.8 \times 0.05 = 0.09\,\mathrm{V}$, so $Z_{\mathrm{target}} = \Delta V/\Delta I = 0.09/0.3 = 0.30\,\Omega$.
+    wrongFeedback: >-
+      Compute the allowed ripple $\Delta V = V \cdot \mathrm{tol}$, then $Z_{\mathrm{target}} = \Delta V/\Delta I$.
+    commonWrong:
+      - value: 6
+        feedback: >-
+          $6\,\Omega = 1.8/0.3$ uses the whole rail voltage. The target uses only the allowed deviation, $\Delta V = 0.09\,\mathrm{V}$.
+      - value: 0.6
+        feedback: >-
+          $0.6\,\Omega$ uses the full $10\,\%$ window from $-5\,\%$ to $+5\,\%$. A step moves the rail in one direction, so the allowed deviation is $5\,\%$, $0.09\,\mathrm{V}$.
+
+  - id: Q-17.1-08
+    type: numeric
+    level: mid
+    objectives: [OBJ-17.1-2, OBJ-17.1-3]
+    prompt: >-
+      The sensor node's rail needs $|Z| \le 0.25\,\Omega$ up to $30\,\mathrm{MHz}$. Each $100\,\mathrm{nF}$ capacitor has a datasheet ESL of $0.5\,\mathrm{nH}$ and is mounted with $1.0\,\mathrm{nH}$ of pads and vias. Ignoring the bulk capacitor, what is the smallest number of such parts whose combined inductance meets the target at $30\,\mathrm{MHz}$?
+    answer: 2
+    unit: ''
+    tolerance: 0.03
+    correctFeedback: >-
+      $L_{\max} = Z_{\mathrm{target}}/(2\pi f) = 0.25/(2\pi \times 3 \times 10^7) = 1.33\,\mathrm{nH}$. Each part sees $1.5\,\mathrm{nH}$, so $N \ge 1.5/1.33 = 1.13$: two parts. This is only the inductive bound; the full curve must still be checked for anti-resonance.
+    wrongFeedback: >-
+      Find the largest inductance allowed at $30\,\mathrm{MHz}$, $L_{\max} = Z_{\mathrm{target}}/(2\pi f)$, and divide each part's total mounted inductance by it.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          One part would do only if it had $0.5\,\mathrm{nH}$. On the board it has $0.5 + 1.0 = 1.5\,\mathrm{nH}$, which exceeds $L_{\max} = 1.33\,\mathrm{nH}$.
+        misconception: MC-dec-datasheet-esl-is-mounted
+
+  - id: Q-17.1-09
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-17.1-2]
+    prompt: >-
+      Six identical $100\,\mathrm{nF}$ capacitors, mounted identically, are placed in parallel. Compared with one of them, what happens to the curve $|Z(f)|$?
+    choices:
+      - text: >-
+          It drops by a factor of six at every frequency, and the self-resonance stays where it was.
+        correct: true
+        feedback: >-
+          Right. Six identical branches are one branch with $6C$, $\ESR/6$ and $\ESL/6$; $\sqrt{(\ESL/6)(6C)} = \sqrt{\ESL\cdot C}$, so $\fsr$ is unchanged.
+      - text: >-
+          It drops by six below the self-resonance only; above it nothing changes, because inductance does not divide.
+        feedback: >-
+          Parallel inductances divide just like parallel impedances: six $1.5\,\mathrm{nH}$ paths in parallel are $0.25\,\mathrm{nH}$, provided each part has its own vias.
+      - text: >-
+          The self-resonance moves down by $\sqrt 6$, because the capacitance is six times larger.
+        feedback: >-
+          The capacitance is six times larger, but the inductance is six times smaller; their product, which sets $\fsr$, does not change.
+      - text: >-
+          An anti-resonance peak appears between the parts.
+        feedback: >-
+          Anti-resonance needs branches with different self-resonances. Identical parts resonate together and simply divide the impedance.
+
+  - id: Q-17.1-10
+    type: multi
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-17.1-2, OBJ-17.1-3]
+    prompt: >-
+      In a design review of the 3V3 decoupling, which statements would a senior engineer accept as correct?
+    choices:
+      - text: >-
+          Meeting $C_{\min}$ at the bottom of the band and $L_{\max}$ at the top is necessary but not sufficient: the curve between must be checked for anti-resonance.
+        correct: true
+        feedback: >-
+          True. The default bank of Figure 17.1b meets both bounds and still peaks at $0.354\,\Omega$ near $5.5\,\mathrm{MHz}$.
+      - text: >-
+          Moving the vias of the small capacitors into their pads can let fewer parts meet the target.
+        correct: true
+        feedback: >-
+          True. Four $100\,\mathrm{nF}$ parts at $1\,\mathrm{nH}$ of mounting fail ($0.354\,\Omega$); the same four at $0.2\,\mathrm{nH}$ pass ($0.204\,\Omega$).
+      - text: >-
+          Replacing every $100\,\mathrm{nF}$ part with a $10\,\mu\mathrm{F}$ part in the same case lowers the impedance across the whole band.
+        correct: false
+        feedback: >-
+          False. Above its $1.78\,\mathrm{MHz}$ self-resonance a $10\,\mu\mathrm{F}$ part is an inductor, typically with a larger ESL than the $100\,\mathrm{nF}$ part; above about $14\,\mathrm{MHz}$ it is worse.
+        misconception: MC-dec-bigger-is-better
+      - text: >-
+          Adding a few $1\,\mathrm{nF}$ parts to the bank can only help at high frequency.
+        correct: false
+        feedback: >-
+          False. With the bulk part they form an anti-resonance; four $1\,\mathrm{nF}$ parts in place of the $100\,\mathrm{nF}$ ones peak at about $12\,\Omega$ near $54\,\mathrm{MHz}$.
+        misconception: MC-dec-more-values-always-help
+
+  - id: Q-17.1-11
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-17.1-3]
+    prompt: >-
+      A $10\,\mu\mathrm{F}$ and a $1\,\mathrm{nF}$ capacitor sit in parallel. What happens at frequencies between their two self-resonances?
+    choices:
+      - text: >-
+          The $10\,\mu\mathrm{F}$ part is already inductive while the $1\,\mathrm{nF}$ part is still capacitive; at the frequency where their reactances cancel they form a parallel tank and the impedance peaks.
+        correct: true
+        feedback: >-
+          Right. That peak is the anti-resonance. Its height is about $X^2/(\ESR_1 + \ESR_2)$, so low-ESR parts make it tall.
+      - text: >-
+          The impedance is lower than that of either part alone, because capacitors in parallel always add.
+        feedback: >-
+          Capacitances add only while both parts are capacitive. Between the self-resonances one branch is an inductor, and an inductor in parallel with a capacitor resonates.
+        misconception: MC-dec-more-values-always-help
+      - text: >-
+          Both parts are inductive, so the impedance is set by the smaller ESL.
+        feedback: >-
+          Both are inductive only above the higher self-resonance. Between the two, the small part is still a capacitor.
+      - text: >-
+          Nothing special: the curve follows whichever part has the lower impedance.
+        feedback: >-
+          Parallel impedances combine as complex admittances, and a $+\jj X$ branch with a $-\jj X$ branch cancel in admittance: the combination is higher than either part.
+
+  - id: Q-17.1-12
+    type: numeric
+    level: mid
+    objectives: [OBJ-17.1-3]
+    prompt: >-
+      A $10\,\mu\mathrm{F}$ bulk capacitor mounted at $1.8\,\mathrm{nH}$ is in parallel with four $1\,\mathrm{nF}$ capacitors, each mounted at $1.5\,\mathrm{nH}$. At what frequency is the anti-resonance (in $\mathrm{MHz}$)?
+    answer: 54
+    unit: MHz
+    tolerance: 0.03
+    correctFeedback: >-
+      The four small parts act as one with $C_2 = 4\,\mathrm{nF}$ and $L_2 = 0.375\,\mathrm{nH}$. $f_{\mathrm{AR}} = \frac{1}{2\pi}\sqrt{(1/C_1 + 1/C_2)/(L_1 + L_2)} = \frac{1}{2\pi}\sqrt{(10^5 + 2.5 \times 10^8)/(2.175 \times 10^{-9})} = 54.0\,\mathrm{MHz}$.
+    wrongFeedback: >-
+      Combine the four small parts into one ($4C$, $L/4$), then use $f_{\mathrm{AR}} = \frac{1}{2\pi}\sqrt{(1/C_1 + 1/C_2)/(L_1 + L_2)}$.
+    commonWrong:
+      - value: 130
+        feedback: >-
+          $130\,\mathrm{MHz}$ is the self-resonance of the four small parts alone. The anti-resonance is lower, because the bulk part's $1.8\,\mathrm{nH}$ joins the loop.
+      - value: 87.6
+        feedback: >-
+          $87.6\,\mathrm{MHz}$ treats the four parts as one $1\,\mathrm{nF}$ part with $1.5\,\mathrm{nH}$. In parallel they have $4\,\mathrm{nF}$ and $0.375\,\mathrm{nH}$.
+
+  - id: Q-17.1-13
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-17.1-3]
+    prompt: >-
+      A bank shows an anti-resonance peak of $12\,\Omega$. A colleague proposes replacing the small capacitors with types of even lower ESR. What happens to the peak?
+    choices:
+      - text: >-
+          It gets taller.
+        correct: true
+        feedback: >-
+          Right. The peak is about $X^2/(\ESR_1 + \ESR_2)$: less resistance in the tank, less damping.
+      - text: >-
+          It gets lower, because lower ESR always means lower impedance.
+        feedback: >-
+          Lower ESR lowers the bottom of a single part's notch, but an anti-resonance is a parallel resonance, where resistance damps the peak.
+        misconception: MC-dec-lower-esr-always-better
+      - text: >-
+          Nothing: ESR affects only the self-resonance, not the anti-resonance.
+        feedback: >-
+          The ESR of both branches is the only loss in the tank, so it sets the anti-resonance height directly.
+    reasonPrompt: >-
+      What sets the height of the peak?
+    reasons:
+      - text: >-
+          At $f_{\mathrm{AR}}$ the branch reactances are $+X$ and $-X$; the current circulating between them is limited only by $\ESR_1 + \ESR_2$, and the tank's impedance is about $X^2/(\ESR_1 + \ESR_2)$.
+        correct: true
+        feedback: >-
+          Exactly. Doubling the $1\,\mathrm{nF}$ parts' ESR (from $30$ to $55\,\mathrm{m\Omega}$ in the loop) lowers the $12.4\,\Omega$ peak to about $6.8\,\Omega$.
+      - text: >-
+          The height is the sum of the two ESRs.
+        feedback: >-
+          The sum of ESRs is the impedance of a series resonance. A parallel resonance's impedance is inversely proportional to it.
+        misconception: MC-dec-lower-esr-always-better
+      - text: >-
+          The height is set by the larger capacitance only.
+        feedback: >-
+          Capacitance enters through $X$ at $f_{\mathrm{AR}}$, but for a given $X$ the losses decide how tall the peak is.
+
+  - id: Q-17.1-14
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-17.1-3]
+    prompt: >-
+      On a prototype board, a network analyser shows a $100\,\mathrm{nF}$ decoupling capacitor self-resonating at $11.25\,\mathrm{MHz}$. Its datasheet gives $\ESL = 0.5\,\mathrm{nH}$. What total inductance does the part see on the board (in $\mathrm{nH}$)?
+    answer: 2
+    unit: nH
+    tolerance: 0.03
+    correctFeedback: >-
+      $L = 1/((2\pi\fsr)^2 C) = 1/((2\pi \times 11.25 \times 10^6)^2 \times 10^{-7}) = 2.0\,\mathrm{nH}$. The pads, traces and vias add $1.5\,\mathrm{nH}$, three times the part's own ESL.
+    wrongFeedback: >-
+      Solve $\fsr = 1/(2\pi\sqrt{L C})$ for $L$: $L = 1/((2\pi\fsr)^2 C)$.
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          $0.5\,\mathrm{nH}$ is the datasheet value, measured on the vendor's fixture. With $0.5\,\mathrm{nH}$ the part would self-resonate at $22.5\,\mathrm{MHz}$; the board measurement says the mounting added $1.5\,\mathrm{nH}$.
+        misconception: MC-dec-datasheet-esl-is-mounted
+      - value: 1.5
+        feedback: >-
+          $1.5\,\mathrm{nH}$ is the mounting inductance alone. The question asks for the total the part sees, $0.5 + 1.5 = 2.0\,\mathrm{nH}$.
+      - value: 79
+        feedback: >-
+          $79\,\mathrm{nH}$ comes from $L = 1/(f^2 C)$ without the $2\pi$. Use the angular frequency $2\pi\fsr$.
+
+  - id: Q-17.1-15
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-17.1-4]
+    prompt: >-
+      A $10\,\mu\mathrm{F}$, $6.3\,\mathrm{V}$ X5R ceramic in a small case is used on the $3.3\,\mathrm{V}$ rail. What capacitance should the design assume?
+    choices:
+      - text: >-
+          Substantially less than $10\,\mu\mathrm{F}$, possibly half or less: read the effective value at $3.3\,\mathrm{V}$ from the manufacturer's tool, then take off tolerance and temperature.
+        correct: true
+        feedback: >-
+          Right. Class II ceramics lose capacitance under DC bias well below their rating; in the lesson's illustrative fit this part keeps $3.65\,\mu\mathrm{F}$, $2.79\,\mu\mathrm{F}$ worst case.
+      - text: >-
+          $10\,\mu\mathrm{F}$ within $\pm 10\,\%$, because $3.3\,\mathrm{V}$ is well below the $6.3\,\mathrm{V}$ rating.
+        feedback: >-
+          The voltage rating says what the part survives, not what capacitance it keeps. DC-bias loss starts well below the rating and is worst in small cases.
+        misconception: MC-dec-nominal-capacitance
+      - text: >-
+          $10\,\mu\mathrm{F}$ within $\pm 15\,\%$, because X5R guarantees $\pm 15\,\%$.
+        feedback: >-
+          The $\pm 15\,\%$ of X5R covers temperature from $-55$ to $+85\,^\circ\mathrm{C}$ only. The code says nothing about the voltage coefficient.
+        misconception: MC-dec-x5r-code-covers-bias
+      - text: >-
+          More than $10\,\mu\mathrm{F}$, because a DC voltage polarizes the dielectric further.
+        feedback: >-
+          The DC field locks part of the polarization in place, so less of it can follow the signal: the capacitance falls.
+
+  - id: Q-17.1-16
+    type: numeric
+    level: mid
+    objectives: [OBJ-17.1-4]
+    prompt: >-
+      At $3.3\,\mathrm{V}$ a $10\,\mu\mathrm{F}$ X5R part keeps $36.5\,\%$ of its capacitance (the lesson's illustrative fit). Its tolerance is $\pm 10\,\%$ and its temperature change up to $\pm 15\,\%$. What is its worst-case effective capacitance (in $\mu\mathrm{F}$)?
+    answer: 2.79
+    unit: μF
+    tolerance: 0.03
+    correctFeedback: >-
+      $C_{\mathrm{eff}} = 10 \times 0.365 \times 0.90 \times 0.85 = 2.79\,\mu\mathrm{F}$, a little over a quarter of the marked value.
+    wrongFeedback: >-
+      Multiply the nominal value by the DC-bias factor, by $(1 - \mathrm{tol})$ and by $(1 - \mathrm{temp})$.
+    commonWrong:
+      - value: 3.65
+        feedback: >-
+          $3.65\,\mu\mathrm{F}$ includes the DC bias but not the tolerance and temperature. The worst case takes all three: $2.79\,\mu\mathrm{F}$.
+      - value: 7.65
+        feedback: >-
+          $7.65\,\mu\mathrm{F} = 10 \times 0.90 \times 0.85$ leaves out the DC bias, the largest of the three losses at $3.3\,\mathrm{V}$.
+        misconception: MC-dec-nominal-capacitance
+
+  - id: Q-17.1-17
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-17.1-2, OBJ-17.1-4]
+    prompt: >-
+      The rail needs at least $6.37\,\mu\mathrm{F}$ of effective capacitance to hold $0.25\,\Omega$ at $100\,\mathrm{kHz}$. Each $10\,\mu\mathrm{F}$ bulk part has a worst-case effective capacitance of $2.79\,\mu\mathrm{F}$ at $3.3\,\mathrm{V}$. How many bulk parts are needed?
+    answer: 3
+    unit: ''
+    tolerance: 0.03
+    correctFeedback: >-
+      $N \ge 6.37/2.79 = 2.28$, so three parts, $8.37\,\mu\mathrm{F}$ worst case. With the small parts and the full curve this bank reaches $0.181\,\Omega$ worst case.
+    wrongFeedback: >-
+      Divide the required effective capacitance by each part's worst-case effective capacitance and round up.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          One part is enough only if it really had $10\,\mu\mathrm{F}$. At $3.3\,\mathrm{V}$ with tolerance and temperature it has $2.79\,\mu\mathrm{F}$.
+        misconception: MC-dec-nominal-capacitance
+      - value: 2
+        feedback: >-
+          Two parts give $5.58\,\mu\mathrm{F}$ worst case, below $6.37\,\mu\mathrm{F}$ (round up, never down); with two the bank reaches $0.265\,\Omega$ worst case and fails.
+
+  - id: Q-17.1-18
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-17.1-4]
+    prompt: >-
+      The buck output capacitors lose too much capacitance at $3.3\,\mathrm{V}$. Which change addresses the DC-bias loss itself?
+    choices:
+      - text: >-
+          A larger case or a higher voltage rating for the same nominal value, checked against the manufacturer's DC-bias curve.
+        correct: true
+        feedback: >-
+          Right. Thicker dielectric layers see a weaker field at the same voltage, so they keep more of their capacitance; the vendor's curve for the exact part number confirms how much.
+      - text: >-
+          X7R instead of X5R in the same case and rating.
+        feedback: >-
+          X7R and X5R differ in their temperature range (to $+125$ against $+85\,^\circ\mathrm{C}$), not in their voltage coefficient. The DC-bias loss can be just as large.
+        misconception: MC-dec-x5r-code-covers-bias
+      - text: >-
+          Placing the capacitors closer to the regulator.
+        feedback: >-
+          Placement changes the mounting and spreading inductance, which matters at high frequency, but the capacitance under bias is a property of the part.
+      - text: >-
+          A part with lower ESR.
+        feedback: >-
+          ESR sets the bottom of the impedance curve, not the capacitance. The low end of the band depends on the effective capacitance.

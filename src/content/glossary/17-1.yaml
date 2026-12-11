@@ -1,0 +1,97 @@
+# Terms introduced in lesson 17.1 (real passives and decoupling), both languages side by side.
+# Decided Hebrew terms: ניתוק (decoupling), עקיפה (bypass), תהודה עצמית, תהודה נגדית, עכבת יעד,
+# השראות הרכבה, ירידת קיבול במתח ישר, קבל אגירה, מסילת הזנה (not קו הזנה), מעבר (via), רפידה.
+- id: esr
+  term: { en: equivalent series resistance (ESR), he: התנגדות טורית שקולה (ESR) }
+  symbol: '\ESR'
+  definition:
+    en: 'The resistance in series with a real capacitor’s capacitance: electrode, termination and dielectric losses lumped into one resistor. It is the impedance of the part at its self-resonance, $|Z(\fsr)| = \ESR$.'
+    he: 'ההתנגדות בטור עם הקיבול של קבל ממשי: הפסדי האלקטרודות, ההדקים והחומר הדיאלקטרי, מרוכזים בנגד אחד. זו העכבה של הרכיב בתדר התהודה העצמית שלו, $|Z(\fsr)| = \ESR$.'
+  lesson: '17.1'
+- id: esl
+  term: { en: equivalent series inductance (ESL), he: השראות טורית שקולה (ESL) }
+  symbol: '\ESL'
+  definition:
+    en: 'The inductance in series with a real capacitor, set by the loop its current encloses. Above the self-resonance it decides the impedance, $|Z| \approx 2\pi f\,\ESL$. A datasheet’s ESL is measured on the vendor’s fixture and does not include the board.'
+    he: 'ההשראות בטור עם קבל ממשי, שנקבעת על ידי הלולאה שהזרם שלו מקיף. מעל תדר התהודה העצמית היא שקובעת את העכבה, $|Z| \approx 2\pi f\,\ESL$. ה-ESL בגיליון הנתונים נמדד על מתקן הבדיקה של היצרן ואינו כולל את הלוח.'
+  lesson: '17.1'
+- id: self-resonant-frequency
+  term: { en: self-resonant frequency, he: תדר תהודה עצמית }
+  symbol: '\fsr'
+  definition:
+    en: 'The frequency at which a real capacitor’s inductive and capacitive reactances cancel, $\fsr = 1/(2\pi\sqrt{\ESL\cdot C})$. Below it the part is a capacitor, above it an inductor.'
+    he: 'התדר שבו ההיגב ההשראותי וההיגב הקיבולי של קבל ממשי מבטלים זה את זה, $\fsr = 1/(2\pi\sqrt{\ESL\cdot C})$. מתחתיו הרכיב הוא קבל, ומעליו הוא סליל.'
+  reject: ['רזוננס עצמי']
+  lesson: '17.1'
+- id: decoupling-capacitor
+  term: { en: decoupling capacitor, he: קבל ניתוק }
+  definition:
+    en: 'A capacitor placed close to a load between its supply rail and ground, which supplies the charge for the load’s fast current steps before the regulator can respond. Also called a bypass capacitor (in Hebrew, קבל עקיפה).'
+    he: 'קבל המוצב קרוב לעומס בין מסילת ההזנה שלו לבין האדמה, ומספק את המטען לקפיצות הזרם המהירות של העומס לפני שהמייצב מספיק להגיב. נקרא גם קבל עקיפה (bypass).'
+  lesson: '17.1'
+- id: bulk-capacitor
+  term: { en: bulk capacitor, he: קבל אגירה }
+  definition:
+    en: 'A large-value capacitor (microfarads and up) that holds a rail’s impedance low at the bottom of the decoupling band, where the small parts are still too capacitive and the regulator’s loop has run out of gain.'
+    he: 'קבל בעל ערך גדול (מיקרופאראדים ומעלה) ששומר על עכבה נמוכה של מסילת ההזנה בקצה התחתון של תחום הניתוק, שם הקבלים הקטנים עדיין קיבוליים מדי ולחוג הבקרה של המייצב כבר אין הגבר.'
+  lesson: '17.1'
+- id: target-impedance
+  term: { en: target impedance, he: עכבת יעד }
+  symbol: 'Z_{\mathrm{target}}'
+  definition:
+    en: 'The largest impedance a power rail may present to its load over a band, $Z_{\mathrm{target}} = \Delta V/\Delta I$: the allowed ripple divided by the load’s current step.'
+    he: 'העכבה הגדולה ביותר שמסילת הזנה רשאית להציג לעומס שלה לאורך תחום תדרים, $Z_{\mathrm{target}} = \Delta V/\Delta I$: אדוות המתח המותרת חלקי קפיצת הזרם של העומס.'
+  reject: ['עכבת מטרה']
+  lesson: '17.1'
+- id: anti-resonance
+  term: { en: anti-resonance, he: תהודה נגדית }
+  symbol: 'f_{\mathrm{AR}}'
+  definition:
+    en: 'A peak in the impedance of two different capacitors in parallel, between their self-resonances, where the larger is already inductive and the smaller still capacitive and their reactances cancel. Its height is about $X^2/(\ESR_1 + \ESR_2)$.'
+    he: 'שיא בעכבה של שני קבלים שונים במקביל, בין תדרי התהודה העצמית שלהם, שם הגדול כבר השראותי והקטן עדיין קיבולי וההיגבים שלהם מבטלים זה את זה. גובהו בערך $X^2/(\ESR_1 + \ESR_2)$.'
+  reject: ['אנטי-תהודה', 'אנטי תהודה']
+  lesson: '17.1'
+- id: mounting-inductance
+  term: { en: mounting inductance, he: השראות הרכבה }
+  definition:
+    en: 'The inductance a capacitor’s pads, traces, vias and plane connections add in series with its own ESL. A layout-review rule of thumb puts it at roughly $1\,\mathrm{nH}$ per millimetre of current loop.'
+    he: 'ההשראות שהרפידות, המסלולים, המעברים והחיבור למישורים מוסיפים בטור ל-ESL של הקבל עצמו. כלל אצבע בסקרי תכנון מעריך אותה בכ-$1\,\mathrm{nH}$ לכל מילימטר של לולאת זרם.'
+  lesson: '17.1'
+- id: dc-bias-derating
+  term: { en: DC-bias derating, he: ירידת קיבול במתח ישר }
+  definition:
+    en: 'The loss of capacitance of a class II ceramic capacitor under a DC voltage. It grows with the voltage relative to the rating and is larger in small cases; a small high-value part near its rating can lose more than half.'
+    he: 'אובדן הקיבול של קבל קרמי מסוג II תחת מתח ישר. הוא גדל ככל שהמתח קרוב יותר למתח הנקוב, וגדול יותר במארזים קטנים; רכיב קטן בעל ערך גבוה, קרוב למתח הנקוב שלו, עלול לאבד יותר ממחצית הקיבול.'
+  lesson: '17.1'
+- id: class-ii-ceramic
+  term: { en: class II ceramic capacitor, he: קבל קרמי מסוג II }
+  definition:
+    en: 'A ceramic capacitor with a high-permittivity dielectric (X5R, X7R and similar) that gives large capacitance in a small case, at the cost of DC-bias, temperature and ageing losses. The code gives the temperature range and the change over it, not the voltage behaviour.'
+    he: 'קבל קרמי בעל חומר דיאלקטרי בעל מקדם דיאלקטרי גבוה (X5R, X7R ודומיהם), שנותן קיבול גדול במארז קטן במחיר של אובדן קיבול עם מתח ישר, טמפרטורה והזדקנות. הקוד מציין את תחום הטמפרטורה ואת השינוי בו, ולא את ההתנהגות עם מתח.'
+  lesson: '17.1'
+- id: effective-capacitance
+  term: { en: effective capacitance, he: קיבול אפקטיבי }
+  symbol: 'C_{\mathrm{eff}}'
+  definition:
+    en: 'The capacitance a part actually has in the circuit: the nominal value reduced by DC bias, temperature, tolerance and ageing. Decoupling and regulator-stability calculations use it, not the nominal value.'
+    he: 'הקיבול שיש לרכיב בפועל במעגל: הערך הנקוב לאחר ההפחתה בגלל מתח ישר, טמפרטורה, סבולת והזדקנות. חישובי ניתוק ויציבות של מייצב משתמשים בו, ולא בערך הנקוב.'
+  lesson: '17.1'
+- id: power-rail
+  term: { en: power rail, he: מסילת הזנה }
+  definition:
+    en: 'A supply net that feeds several loads at one nominal voltage, such as the 3V3 rail of the sensor node, together with its return to ground.'
+    he: 'רשת הזנה שמזינה כמה עומסים במתח נקוב אחד, כמו מסילת ה-3V3 של צומת החיישן, יחד עם החזרה שלה לאדמה.'
+  reject: ['קו הזנה']
+  lesson: '17.1'
+- id: via
+  term: { en: via, he: מעבר (via) }
+  definition:
+    en: 'A plated hole that connects copper on different layers of a printed circuit board. Each via in a decoupling path adds inductance, so short vias placed in or beside the pads are preferred.'
+    he: 'חור מצופה מתכת שמחבר נחושת בשכבות שונות של מעגל מודפס. כל מעבר במסלול הניתוק מוסיף השראות, ולכן מעדיפים מעברים קצרים בתוך הרפידות או לצידן.'
+  lesson: '17.1'
+- id: pad
+  term: { en: pad, he: רפידה }
+  definition:
+    en: 'The exposed copper area on a printed circuit board to which a component’s terminal is soldered.'
+    he: 'שטח הנחושת החשוף במעגל מודפס שאליו מולחם הדק של רכיב.'
+  lesson: '17.1'

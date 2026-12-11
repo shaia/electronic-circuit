@@ -35,6 +35,7 @@ USB-C 5 V ─► charger IC ─► Li-ion cell 3.0–4.2 V (1200 mAh) ─┬─�
 | Thermistor | NTC 10 kΩ at 25 °C, in a divider with a 10 kΩ fixed resistor from 3.3 V |
 | ADC | 12-bit, 0–3.3 V full scale, sampling capacitor about 5 pF, input should see under 10 kΩ source resistance |
 | Battery sense divider | 1 MΩ over 330 kΩ (keeps sleep current low; its high Thévenin resistance needs a buffer capacitor at the ADC pin) |
+| 3V3 decoupling (decided in lesson 17.1) | 3 × 10 μF X5R (also the buck's output capacitor) + 6 × 100 nF X7R split between MCU and modem, vias in pads, about 0.5 nH mounting inductance per part: 0.138 Ω nominal, 0.181 Ω worst case at 3.3 V bias |
 | PCB | 4 layers, 1.6 mm, 50 × 30 mm, signal / ground / power / signal |
 | Production volume | 10 000 units per year, built by a contract manufacturer |
 

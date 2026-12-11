@@ -1,0 +1,325 @@
+# Lesson 2.1 workbook (nodal analysis, Thévenin equivalents and loading).
+# Every number recomputed with src/physics/circuits.ts (.scratch/th21w.mts). Challenge problems are
+# adapted from J. M. Fiore, DC Electrical Circuit Analysis: A Practical Approach (LibreTexts),
+# sections 6.4 and 7.2, opened and read on 2026-12-11.
+# Ids, levels, qualitative flags, objectives and solution step kinds match the Hebrew workbook.
+lang: en
+lesson: '2.1'
+practice:
+  - id: W-2.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      (a) Explain why a connected network with $N$ nodes has exactly $N - 1$ independent node-voltage equations, and why the choice of reference node does not change any branch current.
+      (b) Explain why the conductance matrix $\mathbf{G}$ of a network of resistors and independent sources is symmetric with positive diagonal entries.
+      (c) What happens to $\mathbf{G}$ if one part of the network has no conducting path to the reference node, and what does that mean physically?
+    answer: >-
+      (a) The reference is fixed at $0\,\mathrm{V}$, leaving $N - 1$ unknowns; the KCL equation of the reference is minus the sum of the others. Branch currents depend only on differences of node voltages. (b) The conductance $G_{jk}$ joining $j$ and $k$ enters row $j$ at column $k$ and row $k$ at column $j$ with the same sign $-G_{jk}$; each diagonal entry is a sum of positive conductances. (c) $\mathbf{G}$ becomes singular: the potential of the floating part is undetermined, since nothing ties it to ground.
+    solution:
+      - kind: law
+        text: >-
+          KCL at node $k$: $\sum_j G_{kj}(v_k - v_j) + G_{k0}v_k = i_k$. Ohm's law gives every resistor current from a difference of node voltages.
+      - kind: reasoning
+        text: >-
+          (a) Adding the KCL equations of all $N$ nodes counts every resistor current twice with opposite signs and every source current in and out once, so the sum is $0 = 0$: one equation is dependent. Fixing the reference at $0\,\mathrm{V}$ removes one unknown and that redundant equation. Adding a constant $c$ to every node voltage leaves every $v_j - v_k$ unchanged, so no current changes.
+          (b) A resistor between $j$ and $k$ contributes $+G_{jk}$ to $\mathbf{G}_{jj}$ and $\mathbf{G}_{kk}$, and $-G_{jk}$ to $\mathbf{G}_{jk}$ and $\mathbf{G}_{kj}$, symmetrically. Diagonal entries are sums of positive conductances.
+          (c) For a floating part, adding a constant to all its node voltages changes no current anywhere, so the equations have a whole line of solutions: $\mathbf{G}$ has a zero eigenvalue and cannot be inverted. Physically the floating part's potential is undefined until something (a ground connection, a capacitor's charge) fixes it. Circuit simulators report exactly this as a "floating node" error.
+      - kind: result
+        text: >-
+          (a) $N - 1$ unknowns and equations; only differences matter. (b) Each resistor stamps symmetrically, diagonals are sums of positive conductances. (c) $\mathbf{G}$ is singular and the floating part's potential is undetermined.
+
+  - id: W-2.1-02
+    level: basic
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      An $18\,\mathrm{V}$ ideal source (negative terminal at ground) feeds node 1 through $R_1 = 3\,\mathrm{k\Omega}$. Node 1 has $R_2 = 6\,\mathrm{k\Omega}$ to ground and $R_3 = 2\,\mathrm{k\Omega}$ to node 2. Node 2 has $R_4 = 2\,\mathrm{k\Omega}$ to ground, and a current source pushes $1.5\,\mathrm{mA}$ from ground into node 2.
+      (a) Write $\mathbf{G}\mathbf{v} = \mathbf{i}$ by inspection and solve for $v_1$ and $v_2$.
+      (b) Find all branch currents and check that the power supplied equals the power dissipated.
+    answer: >-
+      (a) $v_1 = 9.0\,\mathrm{V}$, $v_2 = 6.0\,\mathrm{V}$. (b) $I_{R_1} = 3\,\mathrm{mA}$, $I_{R_2} = 1.5\,\mathrm{mA}$, $I_{R_3} = 1.5\,\mathrm{mA}$ (node 1 to 2), $I_{R_4} = 3\,\mathrm{mA}$; supplied $54 + 9 = 63\,\mathrm{mW}$, dissipated $27 + 13.5 + 4.5 + 18 = 63\,\mathrm{mW}$.
+    solution:
+      - kind: law
+        text: >-
+          KCL in conductance form at nodes 1 and 2; the $18\,\mathrm{V}$ source behind $R_1$ injects $18/3 = 6\,\mathrm{mA}$ into node 1 in parallel with $G_1$.
+      - kind: formula
+        text: >-
+          $\begin{pmatrix} G_1 + G_2 + G_3 & -G_3 \\ -G_3 & G_3 + G_4 \end{pmatrix}\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 18\,G_1 \\ 1.5\,\mathrm{mA} \end{pmatrix}$
+      - kind: substitution
+        text: >-
+          (a) In $\mathrm{mS}$: $G_1 + G_2 + G_3 = 1/3 + 1/6 + 1/2 = 1$, $G_3 + G_4 = 1$, $G_3 = 0.5$. So $v_1 - 0.5\,v_2 = 6$ and $-0.5\,v_1 + v_2 = 1.5$. From the second, $v_2 = 1.5 + 0.5\,v_1$; then $0.75\,v_1 = 6.75$, $v_1 = 9.0\,\mathrm{V}$, $v_2 = 6.0\,\mathrm{V}$.
+          (b) $I_{R_1} = (18 - 9)/3 = 3\,\mathrm{mA}$, $I_{R_2} = 9/6 = 1.5\,\mathrm{mA}$, $I_{R_3} = (9 - 6)/2 = 1.5\,\mathrm{mA}$, $I_{R_4} = 6/2 = 3\,\mathrm{mA}$. KCL: node 1, $3 = 1.5 + 1.5$; node 2, $1.5 + 1.5 = 3$. Sources: $18 \times 3 = 54\,\mathrm{mW}$ and $6 \times 1.5 = 9\,\mathrm{mW}$. Resistors: $3^2 \times 3 = 27$, $1.5^2 \times 6 = 13.5$, $1.5^2 \times 2 = 4.5$, $3^2 \times 2 = 18\,\mathrm{mW}$.
+      - kind: units
+        text: >-
+          $\mathrm{mA}^2 \cdot \mathrm{k\Omega} = 10^{-6}\,\mathrm{A^2} \cdot 10^3\,\Omega = \mathrm{mW}$; $\mathrm{V} \cdot \mathrm{mA} = \mathrm{mW}$.
+      - kind: result
+        text: >-
+          $v_1 = 9.0\,\mathrm{V}$, $v_2 = 6.0\,\mathrm{V}$; currents $3$, $1.5$, $1.5$, $3\,\mathrm{mA}$; $63\,\mathrm{mW}$ supplied $= 63\,\mathrm{mW}$ dissipated.
+
+  - id: W-2.1-03
+    level: basic
+    objectives: [OBJ-2.1-2]
+    prompt: >-
+      A $24\,\mathrm{V}$ source feeds node a through $R_1 = 6\,\mathrm{k\Omega}$; $R_2 = 3\,\mathrm{k\Omega}$ connects a to ground; $R_3 = 2\,\mathrm{k\Omega}$ connects a to the output terminal.
+      (a) Find $\Vth$, $\Rth$ (by deactivation) and $\Ino$, and check $\Ino$ by computing the short-circuit current directly.
+      (b) Find the voltage, current and power of a $4\,\mathrm{k\Omega}$ load.
+    answer: >-
+      (a) $\Vth = 8\,\mathrm{V}$, $\Rth = 4\,\mathrm{k\Omega}$, $\Ino = 2\,\mathrm{mA}$ (direct short: $2\,\mathrm{mA}$). (b) $4\,\mathrm{V}$, $1\,\mathrm{mA}$, $4\,\mathrm{mW}$.
+    solution:
+      - kind: law
+        text: >-
+          $\Vth = V_{\mathrm{oc}}$; $\Rth$ with the source shorted; $\Ino = \Vth/\Rth = I_{\mathrm{sc}}$.
+      - kind: substitution
+        text: >-
+          (a) Open output: no current in $R_3$, so $\Vth = 24 \times 3/(6 + 3) = 8.0\,\mathrm{V}$. Source shorted: $\Rth = R_3 + R_1 \,\|\, R_2 = 2 + 2 = 4.0\,\mathrm{k\Omega}$. $\Ino = 8/4 = 2.0\,\mathrm{mA}$. Direct short: KCL at a, $(v_a - 24)/6 + v_a/3 + v_a/2 = 0$, so $v_a = 4\,\mathrm{V}$ and $I_{\mathrm{sc}} = 4/2 = 2.0\,\mathrm{mA}$.
+          (b) $I = 8/(4 + 4) = 1.0\,\mathrm{mA}$, $V = 4.0\,\mathrm{V}$, $P = 4.0\,\mathrm{mW}$ (a matched load: this is the most this network can deliver).
+      - kind: limit
+        text: >-
+          $R_3 \to 0$ gives the plain divider, $\Rth = 2\,\mathrm{k\Omega}$; $R_2 \to \infty$ removes the divider, $\Vth = 24\,\mathrm{V}$ and $\Rth = R_1 + R_3 = 8\,\mathrm{k\Omega}$.
+      - kind: result
+        text: >-
+          (a) $8\,\mathrm{V}$ behind $4\,\mathrm{k\Omega}$, or $2\,\mathrm{mA}$ in parallel with $4\,\mathrm{k\Omega}$. (b) $4\,\mathrm{V}$, $1\,\mathrm{mA}$, $4\,\mathrm{mW}$.
+
+  - id: W-2.1-04
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.1-3]
+    prompt: >-
+      A thermistor divider ($10\,\mathrm{k\Omega}$ fixed resistor from $3.3\,\mathrm{V}$, $10\,\mathrm{k\Omega}$ thermistor to ground) reads $1.65\,\mathrm{V}$ on a bench multimeter at $25\,^{\circ}\mathrm{C}$, but $1.10\,\mathrm{V}$ on a data logger with a $10\,\mathrm{k\Omega}$ input.
+      (a) Explain the two readings with the divider's Thévenin equivalent, without computing anything beyond $\Rth$.
+      (b) A colleague says: "The ten-times rule says the logger input should be at least $50\,\mathrm{k\Omega}$; then the reading is good to $10\,\%$." Correct the error in that statement and say what input resistance gives $1\,\%$.
+    answer: >-
+      (a) $\Rth = 10\,\|\,10 = 5\,\mathrm{k\Omega}$; the $10\,\mathrm{M\Omega}$ meter barely loads it ($0.05\,\%$), the $10\,\mathrm{k\Omega}$ logger loads it by $5/15 = 1/3$. (b) At $\RL = 10\,\Rth$ the error is $1/11 \approx 9.1\,\%$, not $10\,\%$ (and $9\,\%$ is too much for a thermometer anyway); $1\,\%$ needs $\RL \ge 99\,\Rth \approx 500\,\mathrm{k\Omega}$.
+    solution:
+      - kind: law
+        text: >-
+          Seen from its output, the divider is $\Vth = 1.65\,\mathrm{V}$ behind $\Rth = R_1 \,\|\, R_2$; a load receives $V = \Vth\,\RL/(\Rth + \RL)$, low by $\Rth/(\Rth + \RL)$.
+      - kind: reasoning
+        text: >-
+          (a) With the rail shorted, the two $10\,\mathrm{k\Omega}$ resistors are in parallel: $\Rth = 5\,\mathrm{k\Omega}$. The multimeter's $10\,\mathrm{M\Omega}$ is $2000$ times larger, so it reads the open-circuit voltage. The logger's $10\,\mathrm{k\Omega}$ is only twice $\Rth$, so the node falls to $2/3$ of $\Vth$. Both instruments are accurate; they measure the node under different loads.
+          (b) The error is $\Rth/(\Rth + \RL)$, and with $\RL = 10\,\Rth$ the denominator is $11\,\Rth$. For $1\,\%$: $\Rth/(\Rth + \RL) \le 0.01 \Rightarrow \RL \ge 99\,\Rth = 495\,\mathrm{k\Omega}$. And since the thermistor's resistance changes with temperature, so does $\Rth$, and a loaded reading is wrong by a temperature-dependent amount: the only clean fixes are a high-resistance input or a calibration that includes the load.
+      - kind: result
+        text: >-
+          $\Rth = 5\,\mathrm{k\Omega}$ explains both readings; the ten-times rule costs $1/11 \approx 9.1\,\%$, and $1\,\%$ needs about $500\,\mathrm{k\Omega}$ of input resistance.
+
+  - id: W-2.1-05
+    level: mid
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      Node 1 has $1\,\mathrm{k\Omega}$ to ground and receives $9\,\mathrm{mA}$ from an ideal current source. Node 2 has $2\,\mathrm{k\Omega}$ to ground. An ideal $3\,\mathrm{V}$ source joins the nodes (positive terminal at node 2), and a $4\,\mathrm{k\Omega}$ resistor is connected in parallel with the source.
+      (a) Find $v_1$ and $v_2$ with a supernode.
+      (b) Find the current in the voltage source and its direction, and check KCL at both nodes.
+    answer: >-
+      (a) $v_1 = 5.0\,\mathrm{V}$, $v_2 = 8.0\,\mathrm{V}$. (b) $4.75\,\mathrm{mA}$ through the source from node 1 to node 2.
+    solution:
+      - kind: law
+        text: >-
+          Supernode KCL: currents leaving the enclosure through the $1\,\mathrm{k\Omega}$ and $2\,\mathrm{k\Omega}$ resistors equal the injected $9\,\mathrm{mA}$; constraint $v_2 = v_1 + 3$. The $4\,\mathrm{k\Omega}$ resistor is inside the enclosure.
+      - kind: manipulation
+        text: >-
+          $v_1/1 + (v_1 + 3)/2 = 9 \Rightarrow 1.5\,v_1 = 7.5 \Rightarrow v_1 = 5\,\mathrm{V}$, $v_2 = 8\,\mathrm{V}$.
+      - kind: substitution
+        text: >-
+          $1\,\mathrm{k\Omega}$: $5\,\mathrm{mA}$; $2\,\mathrm{k\Omega}$: $4\,\mathrm{mA}$; $4\,\mathrm{k\Omega}$: $(8 - 5)/4 = 0.75\,\mathrm{mA}$ from node 2 to node 1. Node 2: the source must supply $4 + 0.75 = 4.75\,\mathrm{mA}$. Node 1: in $9 + 0.75 = 9.75$, out $5 + 4.75 = 9.75\,\mathrm{mA}$.
+      - kind: limit
+        text: >-
+          With the source at $0\,\mathrm{V}$ (a wire) the nodes merge: $v = 9 \times (1\,\|\,2) = 6\,\mathrm{V}$, and indeed $v_1 = (9 - V_{\mathrm{s}}/2)/1.5 \to 6$ as $V_{\mathrm{s}} \to 0$.
+      - kind: result
+        text: >-
+          $v_1 = 5.0\,\mathrm{V}$, $v_2 = 8.0\,\mathrm{V}$; the source carries $4.75\,\mathrm{mA}$ from node 1 to node 2, of which $0.75\,\mathrm{mA}$ returns through the $4\,\mathrm{k\Omega}$ resistor.
+
+  - id: W-2.1-06
+    level: mid
+    objectives: [OBJ-2.1-2, OBJ-2.1-3]
+    prompt: >-
+      A sensor's output reads $6.00\,\mathrm{V}$ on a $10\,\mathrm{M\Omega}$ multimeter and $4.00\,\mathrm{V}$ with a $1.0\,\mathrm{k\Omega}$ resistor connected.
+      (a) Find $\Vth$, $\Rth$ and $\Ino$ (state the assumption you make about the multimeter).
+      (b) Predict the voltage and power with a $250\,\Omega$ load, compare the power with the $1.0\,\mathrm{k\Omega}$ case, and explain the coincidence.
+    answer: >-
+      (a) $\Vth = 6.00\,\mathrm{V}$ (meter loading $\approx 0.005\,\%$), $\Rth = 500\,\Omega$, $\Ino = 12\,\mathrm{mA}$. (b) $2.00\,\mathrm{V}$, $16\,\mathrm{mW}$, the same as at $1.0\,\mathrm{k\Omega}$, because $250\,\Omega$ and $1\,\mathrm{k\Omega}$ are a factor of two below and above $\Rth$.
+    solution:
+      - kind: law
+        text: >-
+          $V = \Vth\,\RL/(\Rth + \RL)$; $P = V^2/\RL$; $P/P_{\max} = 4x/(1 + x)^2$ with $x = \RL/\Rth$.
+      - kind: substitution
+        text: >-
+          (a) Taking the multimeter reading as $\Vth$: $4.00 = 6.00 \times 1000/(\Rth + 1000) \Rightarrow \Rth = 1000(6/4 - 1) = 500\,\Omega$. The meter then loads by $500/10^7 = 0.005\,\%$, so the assumption is consistent. $\Ino = 6/500 = 12\,\mathrm{mA}$.
+          (b) $V = 6 \times 250/750 = 2.00\,\mathrm{V}$, $P = 2^2/250 = 16\,\mathrm{mW}$; at $1\,\mathrm{k\Omega}$, $P = 4^2/1000 = 16\,\mathrm{mW}$. With $x = 0.5$ and $x = 2$, $4x/(1 + x)^2 = 8/9$ in both cases: $P = (8/9) \times 18\,\mathrm{mW} = 16\,\mathrm{mW}$.
+      - kind: limit
+        text: >-
+          If the second reading had also been $6.00\,\mathrm{V}$, $\Rth = 0$ (an ideal source); as the loaded reading falls toward $0$, $\Rth \to \infty$.
+      - kind: result
+        text: >-
+          (a) $6.00\,\mathrm{V}$ behind $500\,\Omega$ ($\Ino = 12\,\mathrm{mA}$). (b) $2.00\,\mathrm{V}$ and $16\,\mathrm{mW}$ at $250\,\Omega$, equal to the power at $1\,\mathrm{k\Omega}$ by the $x \leftrightarrow 1/x$ symmetry around $P_{\max} = 18\,\mathrm{mW}$.
+
+  - id: W-2.1-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.1-4]
+    prompt: >-
+      An audio amplifier's output stage has an output resistance of $0.05\,\Omega$ and drives an $8\,\Omega$ loudspeaker.
+      (a) Without detailed calculation, say whether this pair is "matched", estimate the fraction of the amplifier's open-circuit voltage that reaches the speaker and the efficiency of the transfer, and explain why the designer wants it this way.
+      (b) The same company's radio module connects a $50\,\Omega$ antenna to a $50\,\Omega$ receiver input. Explain why that pair is matched on purpose.
+    answer: >-
+      (a) Far from matched ($\RL/\Rth = 160$): about $99.4\,\%$ of the voltage and $99.4\,\%$ efficiency; a low output resistance keeps the speaker voltage independent of the speaker's varying impedance and wastes almost no power in the amplifier. (b) At radio frequency the received signal is tiny and fixed, and a mismatched line reflects part of it; matching extracts the most power and stops reflections, at the price of $50\,\%$ efficiency, which does not matter for microwatts.
+    solution:
+      - kind: law
+        text: >-
+          Voltage fraction and efficiency are both $\RL/(\Rth + \RL)$; maximum power needs $\RL = \Rth$ and gives $\eta = 50\,\%$.
+      - kind: reasoning
+        text: >-
+          (a) $8/8.05 = 0.994$: the speaker gets $99.4\,\%$ of the open-circuit voltage, and $0.6\,\%$ of the power is lost in the output stage. Matching would require an output resistance of $8\,\Omega$, which would waste as much power as the speaker receives, halve the voltage, and let the speaker's frequency-dependent impedance shape the response; the low source resistance also damps the cone's motion. Audio designers quote this as a high "damping factor", $8/0.05 = 160$.
+          (b) An antenna delivers microwatts from a source the receiver cannot change, so getting the most power out of it is worth $50\,\%$ efficiency. At radio frequency the cable is a transmission line: a load different from $50\,\Omega$ reflects part of the wave, which wastes signal and distorts the response. Matching is chosen where power is scarce and reflections matter, not as a general rule.
+      - kind: result
+        text: >-
+          (a) Unmatched by design: $\approx 99.4\,\%$ voltage transfer and efficiency. (b) Matched by design: maximum power from a weak fixed source and no reflections; efficiency is irrelevant at microwatt levels.
+
+  - id: W-2.1-08
+    level: mid
+    objectives: [OBJ-2.1-3]
+    prompt: >-
+      A $10\,\mathrm{V}$ source feeds a divider of two $100\,\mathrm{k\Omega}$ resistors.
+      (a) What do a $1\,\mathrm{M\Omega}$ analog meter and a $10\,\mathrm{M\Omega}$ digital multimeter read at the midpoint, and what is each one's loading error?
+      (b) What meter input resistance keeps the error below $0.1\,\%$?
+    answer: >-
+      (a) $4.76\,\mathrm{V}$ ($4.76\,\%$ low) and $4.975\,\mathrm{V}$ ($0.50\,\%$ low). (b) At least $50\,\mathrm{M\Omega}$ ($999 \times 50\,\mathrm{k\Omega} = 49.95\,\mathrm{M\Omega}$).
+    solution:
+      - kind: law
+        text: >-
+          $\Vth = 5\,\mathrm{V}$, $\Rth = 100\,\|\,100 = 50\,\mathrm{k\Omega}$; $V = \Vth\,\RL/(\Rth + \RL)$; error $\Rth/(\Rth + \RL)$.
+      - kind: substitution
+        text: >-
+          (a) $1\,\mathrm{M\Omega}$: $V = 5 \times 1000/1050 = 4.762\,\mathrm{V}$, error $50/1050 = 4.76\,\%$. $10\,\mathrm{M\Omega}$: $V = 5 \times 10\,000/10\,050 = 4.975\,\mathrm{V}$, error $50/10\,050 = 0.50\,\%$.
+          (b) $\RL \ge \Rth(1/0.001 - 1) = 999 \times 50\,\mathrm{k\Omega} = 49.95\,\mathrm{M\Omega}$.
+      - kind: limit
+        text: >-
+          As $\RL \to \infty$ both readings tend to $5\,\mathrm{V}$; with $\RL = \Rth = 50\,\mathrm{k\Omega}$ the reading would be $2.5\,\mathrm{V}$.
+      - kind: result
+        text: >-
+          (a) $4.76\,\mathrm{V}$ ($-4.76\,\%$) and $4.975\,\mathrm{V}$ ($-0.50\,\%$). (b) About $50\,\mathrm{M\Omega}$.
+
+  - id: W-2.1-09
+    level: bagrut
+    objectives: [OBJ-2.1-2, OBJ-2.1-3]
+    prompt: >-
+      A strain-gauge bridge is excited by $5.00\,\mathrm{V}$. The left arm is two $350\,\Omega$ resistors (top and bottom); the right arm is a $350\,\Omega$ resistor on top and the gauge, now strained to $351\,\Omega$, at the bottom. The output is the voltage between the two arm midpoints (right minus left).
+      (a) Find the Thévenin equivalent seen between the two midpoints.
+      (b) Find the output voltage when the bridge drives an amplifier with a $10\,\mathrm{k\Omega}$ differential input, and when it drives an instrumentation amplifier with $1\,\mathrm{G\Omega}$. What is the loading error in each case?
+    answer: >-
+      (a) $\Vth = 3.57\,\mathrm{mV}$, $\Rth = 350.25\,\Omega$. (b) $3.45\,\mathrm{mV}$ ($3.4\,\%$ low) into $10\,\mathrm{k\Omega}$; $3.57\,\mathrm{mV}$ (error $3.5 \times 10^{-7}$) into $1\,\mathrm{G\Omega}$.
+    solution:
+      - kind: law
+        text: >-
+          $\Vth$ is the open-circuit difference of the two divider outputs; with the excitation shorted, each arm becomes two resistors in parallel from its midpoint to the shorted rails, and the two arms are in series between the midpoints.
+      - kind: manipulation
+        text: >-
+          $\Vth = V_{\mathrm{ex}}\left(\dfrac{R_{\mathrm{g}}}{R + R_{\mathrm{g}}} - \dfrac{R}{2R}\right)$, $\Rth = R \,\|\, R + R \,\|\, R_{\mathrm{g}}$.
+      - kind: substitution
+        text: >-
+          (a) $\Vth = 5.00\,(351/701 - 0.5) = 5.00 \times 7.13 \times 10^{-4} = 3.566\,\mathrm{mV}$; $\Rth = 175 + (350 \times 351)/701 = 175 + 175.25 = 350.25\,\Omega$.
+          (b) $10\,\mathrm{k\Omega}$: $V = 3.566 \times 10\,000/10\,350.25 = 3.446\,\mathrm{mV}$, error $350.25/10\,350.25 = 3.38\,\%$. $1\,\mathrm{G\Omega}$: error $350/10^9 = 3.5 \times 10^{-7}$, $V = 3.566\,\mathrm{mV}$.
+      - kind: limit
+        text: >-
+          With the gauge unstrained ($R_{\mathrm{g}} = 350\,\Omega$) the bridge is balanced: $\Vth = 0$ and $\Rth = 350\,\Omega$; loading then changes nothing, since there is no voltage to divide. Loading reduces the sensitivity, not the zero.
+      - kind: result
+        text: >-
+          (a) $3.57\,\mathrm{mV}$ behind $350\,\Omega$. (b) $3.45\,\mathrm{mV}$ into $10\,\mathrm{k\Omega}$ ($3.4\,\%$ gain error) and $3.57\,\mathrm{mV}$ into $1\,\mathrm{G\Omega}$: the reason bridges feed instrumentation amplifiers.
+
+  - id: W-2.1-10
+    level: bagrut
+    objectives: [OBJ-2.1-4]
+    prompt: >-
+      A source has $\Vth = 20\,\mathrm{V}$ and $\Rth = 4\,\Omega$.
+      (a) Derive the load that maximises the delivered power and find $P_{\max}$ and the efficiency there.
+      (b) Find the power and the efficiency for $\RL = 16\,\Omega$, and express that power as a fraction of $P_{\max}$ using $x = \RL/\Rth$.
+      (c) Sketch (in words) $P(\RL)$ and $\eta(\RL)$ on a logarithmic $\RL$ axis and state which design goal each curve serves.
+    answer: >-
+      (a) $\RL = 4\,\Omega$, $P_{\max} = 25\,\mathrm{W}$, $\eta = 50\,\%$. (b) $16\,\mathrm{W}$ at $\eta = 80\,\%$; $4x/(1 + x)^2 = 16/25 = 0.64$. (c) $P$ is a symmetric hump peaking at $\RL = \Rth$; $\eta$ rises monotonically from $0$ to $1$, passing $50\,\%$ at the peak of $P$.
+    solution:
+      - kind: law
+        text: >-
+          $P = \Vth^2\RL/(\Rth + \RL)^2$, $\eta = \RL/(\Rth + \RL)$.
+      - kind: manipulation
+        text: >-
+          $\mathrm{d}P/\mathrm{d}\RL = \Vth^2(\Rth - \RL)/(\Rth + \RL)^3 = 0 \Rightarrow \RL = \Rth$; $P_{\max} = \Vth^2/(4\Rth)$. With $x = \RL/\Rth$: $P/P_{\max} = 4x/(1 + x)^2$, $\eta = x/(1 + x)$.
+      - kind: substitution
+        text: >-
+          (a) $P_{\max} = 400/16 = 25\,\mathrm{W}$ at $4\,\Omega$, $\eta = 0.5$. (b) $I = 20/20 = 1\,\mathrm{A}$, $P = 16\,\mathrm{W}$, $\eta = 16/20 = 0.8$; $x = 4$: $4x/(1 + x)^2 = 16/25 = 0.64$, i.e. $16\,\mathrm{W}$ of $25\,\mathrm{W}$.
+      - kind: reasoning
+        text: >-
+          (c) $P/P_{\max} = 4x/(1 + x)^2$ is unchanged under $x \to 1/x$, so on a log axis it is a hump symmetric about $x = 1$, falling as $4x$ on the left and $4/x$ on the right. $\eta = x/(1 + x)$ is an S-curve from $0$ to $1$. The hump serves "most power from a fixed source" (radio reception); the S-curve serves efficiency and voltage transfer, which push designs to $x \gg 1$.
+      - kind: limit
+        text: >-
+          $x \to 0$: $P \to 0$, $\eta \to 0$; $x \to \infty$: $P \to 0$, $\eta \to 1$; $x = 1$: $P = P_{\max}$, $\eta = 1/2$.
+      - kind: result
+        text: >-
+          (a) $4\,\Omega$, $25\,\mathrm{W}$, $50\,\%$. (b) $16\,\mathrm{W}$, $80\,\%$, $0.64\,P_{\max}$. (c) Power is a symmetric hump at $\RL = \Rth$; efficiency rises monotonically, so practical designs trade a little power for much higher efficiency at $\RL \gg \Rth$.
+challenge:
+  - id: W-2.1-c1
+    stars: 1
+    objectives: [OBJ-2.1-2, OBJ-2.1-3, OBJ-2.1-4]
+    prompt: >-
+      A $10\,\mathrm{V}$ source feeds node b through $100\,\Omega$; $800\,\Omega$ connects b to ground; $200\,\Omega$ connects b to node c, and a $1\,\mathrm{k\Omega}$ load is connected from c to ground.
+      (a) Find the Thévenin equivalent driving the load, the load voltage, and check it by solving the original network for $v_b$ and $v_c$.
+      (b) In the lab you would find $\Rth$ without opening the circuit: replace the load by a variable resistor and adjust it until the load voltage is half the open-circuit voltage. What value do you read, and what voltage?
+      (c) What load receives the most power, and how much? What is the smallest load that keeps the loading error below $1\,\%$?
+    answer: >-
+      (a) $\Vth = 8.889\,\mathrm{V}$, $\Rth = 288.9\,\Omega$; $V_{\mathrm{L}} = 6.897\,\mathrm{V}$ ($v_b = 8.276\,\mathrm{V}$, $v_c = 6.897\,\mathrm{V}$). (b) $288.9\,\Omega$ at $4.444\,\mathrm{V}$. (c) $\RL = 288.9\,\Omega$, $P_{\max} = 68.4\,\mathrm{mW}$; $\RL \ge 99\,\Rth = 28.6\,\mathrm{k\Omega}$.
+    solution:
+      - kind: law
+        text: >-
+          $\Vth = V_{\mathrm{oc}}$ at c with the load removed; $\Rth$ with the source shorted; $V_{\mathrm{L}} = \Vth\RL/(\Rth + \RL)$; $P_{\max} = \Vth^2/(4\Rth)$.
+      - kind: substitution
+        text: >-
+          (a) Open load: no current in $200\,\Omega$, so $\Vth = 10 \times 800/900 = 8.889\,\mathrm{V}$. Shorted source: $\Rth = 200 + 100\,\|\,800 = 200 + 88.89 = 288.9\,\Omega$. Load: $V_{\mathrm{L}} = 8.889 \times 1000/1288.9 = 6.897\,\mathrm{V}$. Check with nodal analysis: node c gives $v_c = v_b \times 1000/1200$; node b, $(v_b - 10)/100 + v_b/800 + (v_b - v_c)/200 = 0$, gives $v_b(0.01625 - 0.004167) = 0.1$, $v_b = 8.276\,\mathrm{V}$, $v_c = 6.897\,\mathrm{V}$.
+          (b) The voltage halves when $\RL = \Rth$: the resistor reads $288.9\,\Omega$ and the load sits at $4.444\,\mathrm{V}$.
+          (c) $P_{\max} = 8.889^2/(4 \times 288.9) = 68.4\,\mathrm{mW}$ at $288.9\,\Omega$. $1\,\%$: $\RL \ge 99 \times 288.9 = 28.6\,\mathrm{k\Omega}$.
+      - kind: limit
+        text: >-
+          $\RL \to \infty$ returns $\Vth$; $\RL \to 0$ gives $\Ino = 8.889/288.9 = 30.8\,\mathrm{mA}$, which equals the direct short-circuit result ($v_b = 10 \times (800\,\|\,200)/(100 + 800\,\|\,200) = 6.154\,\mathrm{V}$, current $6.154/200 = 30.8\,\mathrm{mA}$).
+      - kind: result
+        text: >-
+          (a) $8.889\,\mathrm{V}$ behind $288.9\,\Omega$; $6.897\,\mathrm{V}$ on $1\,\mathrm{k\Omega}$, confirmed by nodal analysis. (b) $288.9\,\Omega$, $4.444\,\mathrm{V}$. (c) $68.4\,\mathrm{mW}$ into $288.9\,\Omega$; $1\,\%$ loading needs $\RL \ge 28.6\,\mathrm{k\Omega}$.
+    source:
+      name: 'J. M. Fiore, DC Electrical Circuit Analysis: A Practical Approach (LibreTexts, CC BY-NC-SA 4.0)'
+      year: 2024
+      problem: 'Section 6.4, Example 6.4.1 (Thévenin equivalent driving a 1 kΩ load) and the half-voltage measurement of R_th described in the same section'
+      url: "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/DC_Electrical_Circuit_Analysis_-_A_Practical_Approach_(Fiore)/06%3A_Analysis_Theorems_and_Techniques/6.4%3A_Thevenin's_Theorem"
+      verified: '2026-12-11'
+      adapted: true
+
+  - id: W-2.1-c2
+    stars: 2
+    objectives: [OBJ-2.1-1, OBJ-2.1-2, OBJ-2.1-4]
+    prompt: >-
+      Three non-reference nodes a, b, c. Resistors: $5\,\Omega$ from a to ground, $2\,\Omega$ from a to b, $4\,\Omega$ from b to c, $10\,\Omega$ from c to ground. An ideal $8\,\mathrm{V}$ source connects c to a with its positive terminal at a ($v_a - v_c = 8\,\mathrm{V}$), and an ideal current source pushes $1\,\mathrm{A}$ from ground into node b.
+      (a) Using a supernode for a and c, find all three node voltages and the current through the voltage source.
+      (b) Find the Thévenin and Norton equivalents seen between node b and ground.
+      (c) What resistor connected from b to ground would receive the most power, and how much?
+    answer: >-
+      (a) $v_a = 6.00\,\mathrm{V}$, $v_b = 4.67\,\mathrm{V}$, $v_c = -2.00\,\mathrm{V}$; the source carries $1.87\,\mathrm{A}$ from c to a through itself. (b) $\Vth = 4.67\,\mathrm{V}$, $\Rth = 4.67\,\Omega$, $\Ino = 1.00\,\mathrm{A}$. (c) $4.67\,\Omega$, $1.17\,\mathrm{W}$.
+    solution:
+      - kind: law
+        text: >-
+          Supernode a–c: one KCL equation for the currents leaving through the $5$, $2$, $4$ and $10\,\Omega$ resistors, with $v_c = v_a - 8$; KCL at b; then Thévenin at b by $V_{\mathrm{oc}}$ and deactivation.
+      - kind: manipulation
+        text: >-
+          Supernode: $0.2\,v_a + 0.5(v_a - v_b) + 0.25(v_c - v_b) + 0.1\,v_c = 0$; with $v_c = v_a - 8$: $1.05\,v_a - 0.75\,v_b = 2.8$. Node b: $0.5(v_b - v_a) + 0.25(v_b - v_c) = 1$, i.e. $-0.75\,v_a + 0.75\,v_b = -1$. Adding: $0.3\,v_a = 1.8$.
+      - kind: substitution
+        text: >-
+          (a) $v_a = 6.00\,\mathrm{V}$, $v_b = 6 - 4/3 = 4.667\,\mathrm{V}$, $v_c = -2.00\,\mathrm{V}$. KCL at a: $5\,\Omega$ carries $1.2\,\mathrm{A}$ out, $2\,\Omega$ carries $(6 - 4.667)/2 = 0.667\,\mathrm{A}$ out, so the source delivers $1.867\,\mathrm{A}$ into a. Check at c: $(4.667 + 2)/4 = 1.667\,\mathrm{A}$ in from b, $0.2\,\mathrm{A}$ in from ground through $10\,\Omega$, total $1.867\,\mathrm{A}$ into the source.
+          (b) $\Vth = v_b = 4.667\,\mathrm{V}$. Deactivate: the $8\,\mathrm{V}$ source becomes a wire joining a and c, the $1\,\mathrm{A}$ source an open. From b: $2\,\|\,4 = 1.333\,\Omega$ to the merged node, then $5\,\|\,10 = 3.333\,\Omega$ to ground: $\Rth = 4.667\,\Omega$, $\Ino = 4.667/4.667 = 1.00\,\mathrm{A}$.
+          (c) $\RL = 4.667\,\Omega$: $P_{\max} = 4.667^2/(4 \times 4.667) = 4.667/4 = 1.167\,\mathrm{W}$.
+      - kind: limit
+        text: >-
+          Short b to ground directly: the supernode gives $0.7\,v_a + 0.35(v_a - 8) = 0$, $v_a = 2.667\,\mathrm{V}$, $v_c = -5.333\,\mathrm{V}$; the short carries $1 + 2.667/2 - 5.333/4 = 1.00\,\mathrm{A}$, equal to $\Ino$. With the voltage source set to $0\,\mathrm{V}$, the $1\,\mathrm{A}$ alone would give $v_b = 1 \times 4.667 = 4.667\,\mathrm{V}$, so in this network the $8\,\mathrm{V}$ source contributes nothing at b, a superposition check worth doing.
+      - kind: result
+        text: >-
+          (a) $6.00$, $4.67$, $-2.00\,\mathrm{V}$; $1.87\,\mathrm{A}$ through the source. (b) $4.67\,\mathrm{V}$ behind $4.67\,\Omega$, or $1.00\,\mathrm{A}$ in parallel with $4.67\,\Omega$. (c) $1.17\,\mathrm{W}$ into $4.67\,\Omega$.
+    source:
+      name: 'J. M. Fiore, DC Electrical Circuit Analysis: A Practical Approach (LibreTexts, CC BY-NC-SA 4.0)'
+      year: 2024
+      problem: 'Section 7.2, Example 7.2.5 (nodal analysis with an 8 V source between two non-reference nodes), extended to a Thévenin equivalent and maximum power'
+      url: 'https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/DC_Electrical_Circuit_Analysis_-_A_Practical_Approach_(Fiore)/07%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/7.2%3A_Nodal_Analysis'
+      verified: '2026-12-11'
+      adapted: true

@@ -1,0 +1,102 @@
+# Misconceptions lesson 2.1 is built to catch (nodal analysis, Thévenin equivalents and loading).
+- id: MC-th-unloaded-reading
+  title:
+    en: The voltage a network shows on a meter is the voltage it gives any load
+    he: המתח שרשת מראה במד-מתח הוא המתח שהיא נותנת לכל עומס
+  belief:
+    en: A divider or sensor output has one voltage, set by its resistor ratio; whatever is connected to it receives that voltage.
+    he: למוצא של מחלק או של חיישן יש מתח אחד, שנקבע על ידי יחס הנגדים; כל מה שמחובר אליו מקבל את המתח הזה.
+  truth:
+    en: 'A high-resistance meter shows the open-circuit voltage Vth. A load RL receives V = Vth RL/(Rth + RL), lower by the loading error Rth/(Rth + RL): a 248 kOhm battery-sense divider reads 1.042 V open and 0.835 V into 1 MOhm.'
+    he: 'מד-מתח בעל התנגדות גבוהה מראה את מתח ההדקים הפתוחים ⁦Vth⁩. עומס ⁦RL⁩ מקבל ⁦V = Vth RL/(Rth + RL)⁩, נמוך יותר בשגיאת ההעמסה ⁦Rth/(Rth + RL)⁩: מחלק חישת סוללה של ⁦248 kΩ⁩ נותן ⁦1.042 V⁩ בהדקים פתוחים ו-⁦0.835 V⁩ לתוך ⁦1 MΩ⁩.'
+  remedy:
+    lesson: '2.1'
+    anchor: battery-sense
+    label:
+      en: Load the battery-sense divider with a 1 MOhm input and watch a full cell read as nearly empty
+      he: העמיסו את מחלק חישת הסוללה בכניסה של ⁦1 MΩ⁩ וצפו בתא מלא שנקרא כמעט כריק
+
+- id: MC-th-deactivate-open-voltage
+  title:
+    en: To set a voltage source to zero, remove it
+    he: כדי לאפס מקור מתח, מסירים אותו
+  belief:
+    en: When finding Rth, every source is simply taken out of the circuit, leaving open terminals where a voltage source was.
+    he: כשמוצאים את ⁦Rth⁩, פשוט מוציאים כל מקור מהמעגל ומשאירים הדקים פתוחים במקום שבו היה מקור מתח.
+  truth:
+    en: 'A voltage source at zero volts is a short circuit (zero volts across it for any current); only a current source at zero becomes an open. Opening a voltage source disconnects the resistors in series with it: for 12 V, 4 kOhm, 12 kOhm it gives 12 kOhm instead of Rth = 3 kOhm.'
+    he: 'מקור מתח באפס וולט הוא קצר (אפס וולט עליו בכל זרם); רק מקור זרם מאופס הופך לנתק. ניתוק מקור מתח מנתק את הנגדים שבטור איתו: עבור ⁦12 V, 4 kΩ, 12 kΩ⁩ מתקבל ⁦12 kΩ⁩ במקום ⁦Rth = 3 kΩ⁩.'
+  remedy:
+    lesson: '2.1'
+    anchor: derive
+    label:
+      en: Read the three ways to find Rth, and why a zeroed voltage source is a short
+      he: קראו את שלוש הדרכים למציאת ⁦Rth⁩, ומדוע מקור מתח מאופס הוא קצר
+
+- id: MC-th-source-current-known
+  title:
+    en: The current of an ideal voltage source is fixed by its voltage
+    he: הזרם של מקור מתח אידאלי נקבע על ידי המתח שלו
+  belief:
+    en: An ideal voltage source between two nodes carries zero current, or a current that can be written from its voltage like a resistor's, so each of its nodes gets its own ordinary KCL equation.
+    he: מקור מתח אידאלי בין שני צמתים מוליך אפס זרם, או זרם שאפשר לכתוב מתוך המתח שלו כמו זרם של נגד, ולכן כל אחד מצמתיו מקבל משוואת קירכהוף רגילה משלו.
+  truth:
+    en: 'An ideal voltage source fixes only the difference of its two node voltages; its current is whatever the rest of the circuit needs. Enclose both nodes in a supernode, write one KCL for the enclosure plus the constraint, and find the source current afterwards.'
+    he: 'מקור מתח אידאלי קובע רק את ההפרש בין שני מתחי הצמתים שלו; הזרם שלו הוא מה ששאר המעגל דורש. הקיפו את שני הצמתים בעל-צומת, כתבו משוואת קירכהוף אחת למעטפת ועוד את האילוץ, ומצאו את זרם המקור אחר כך.'
+  remedy:
+    lesson: '2.1'
+    anchor: ex-2-1-2
+    label:
+      en: Work the supernode example, where the source current (5 mA) comes out only at the end
+      he: פתרו את דוגמת העל-צומת, שבה זרם המקור (⁦5 mA⁩) מתקבל רק בסוף
+
+- id: MC-th-equivalent-inside
+  title:
+    en: The Thévenin equivalent also describes what happens inside the network
+    he: שקול תבנן מתאר גם את מה שקורה בתוך הרשת
+  belief:
+    en: Because the equivalent behaves like the network, the power dissipated in Rth equals the power dissipated inside the real network, and internal currents can be read from it.
+    he: מכיוון שהשקול מתנהג כמו הרשת, ההספק המתפזר ב-⁦Rth⁩ שווה להספק המתפזר בתוך הרשת האמיתית, ואפשר לקרוא ממנו זרמים פנימיים.
+  truth:
+    en: 'The equivalent reproduces only the terminal behaviour V = Vth - I Rth. Inside, things differ: the real 12 V, 4 kOhm, 12 kOhm divider dissipates 9 mW with nothing connected, while its equivalent dissipates nothing when the terminals are open.'
+    he: 'השקול משחזר רק את התנהגות ההדקים ⁦V = Vth − I Rth⁩. בפנים הדברים שונים: המחלק האמיתי של ⁦12 V, 4 kΩ, 12 kΩ⁩ מפזר ⁦9 mW⁩ כשדבר אינו מחובר אליו, ואילו השקול שלו אינו מפזר דבר כשההדקים פתוחים.'
+  remedy:
+    lesson: '2.1'
+    anchor: equivalent
+    label:
+      en: Switch the figure to the equivalent and compare what stays the same and what does not
+      he: העבירו את האיור לשקול והשוו מה נשאר זהה ומה לא
+
+- id: MC-th-max-power-max-efficiency
+  title:
+    en: Maximum power transfer is also maximum efficiency
+    he: העברת הספק מרבית היא גם נצילות מרבית
+  belief:
+    en: At RL = Rth the source works at its best, so the efficiency is also highest there, close to 100 %.
+    he: ב-⁦RL = Rth⁩ המקור עובד במיטבו, ולכן גם הנצילות שם היא הגבוהה ביותר, קרוב ל-⁦100 %⁩.
+  truth:
+    en: 'The same current flows through Rth and RL, so the power splits in the ratio of the resistances: eta = RL/(Rth + RL) is exactly 50 % at the match and rises toward 100 % only when RL is much larger than Rth, where the delivered power is lower.'
+    he: 'אותו זרם עובר ב-⁦Rth⁩ וב-⁦RL⁩, ולכן ההספק מתחלק ביחס ההתנגדויות: ⁦η = RL/(Rth + RL)⁩ שווה בדיוק ל-⁦50 %⁩ בהתאמה, ועולה לעבר ⁦100 %⁩ רק כש-⁦RL⁩ גדול בהרבה מ-⁦Rth⁩, ושם ההספק המועבר נמוך יותר.'
+  remedy:
+    lesson: '2.1'
+    anchor: max-power
+    label:
+      en: Put the load at RL = Rth and read the efficiency
+      he: הציבו את העומס ב-⁦RL = Rth⁩ וקראו את הנצילות
+
+- id: MC-th-max-power-is-best
+  title:
+    en: A good design matches the load to the source
+    he: תכנון טוב מתאים את העומס למקור
+  belief:
+    en: Since RL = Rth delivers the most power, every stage should be designed with its input resistance equal to the previous stage's output resistance.
+    he: מכיוון ש-⁦RL = Rth⁩ מוסר את מרב ההספק, כל דרגה צריכה להיות מתוכננת כך שהתנגדות הכניסה שלה תהיה שווה להתנגדות המוצא של הדרגה הקודמת.
+  truth:
+    en: 'Matching halves the signal voltage and wastes half the power. Signal stages want RL much larger than Rth (voltage transfer), power systems want it for efficiency, and more power is obtained by lowering Rth. Matching is chosen deliberately only where reflections and weak signals dominate, at radio frequency.'
+    he: 'התאמה חוצה את מתח האות ומבזבזת חצי מההספק. דרגות אות רוצות ⁦RL⁩ גדול בהרבה מ-⁦Rth⁩ (העברת מתח), מערכות הספק רוצות זאת לשם נצילות, ויותר הספק מתקבל על ידי הקטנת ⁦Rth⁩. התאמה נבחרת במכוון רק היכן שהחזרות ואותות חלשים שולטים, בתדר רדיו.'
+  remedy:
+    lesson: '2.1'
+    anchor: ten-times
+    label:
+      en: Move the load to ten times Rth and compare voltage, power and efficiency with the matched load
+      he: העבירו את העומס לפי עשרה מ-⁦Rth⁩ והשוו מתח, הספק ונצילות לעומס המותאם

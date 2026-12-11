@@ -286,11 +286,15 @@ export default function CapacitorImpedance(props: CapacitorImpedanceProps) {
       drawCurve(ctx, plot, (f) => capZ(bank.bulk, f), { color: withAlpha(p.ink2, 0.45), width: 1.4, samples: 240 });
       drawCurve(ctx, plot, (f) => capZ(bank.sm, f) / count, { color: withAlpha(p.parasitic, 0.55), width: 1.4, samples: 240 });
       drawCurve(ctx, plot, (f) => parallelZ(bank.parts, f), { color: bank.ok ? p.signal : p.voltage, width: 2.8, samples: 360 });
+      // word + value: the run follows the page direction, the value stays an LTR isolate
+      ctx.direction = dir;
+      ctx.textAlign = dir === 'rtl' ? 'right' : 'left';
+      const lx = (x: number, width: number) => (dir === 'rtl' ? x + width : x);
       ctx.fillStyle = p.power;
-      ctx.textAlign = 'left';
-      ctx.fillText(`${L.target} ${eng(target, 'Ω')}`, box.x + 6, plot.py(target) - 3);
+      ctx.fillText(`${L.target} ${iso(eng(target, 'Ω'))}`, lx(box.x + 6, 110), plot.py(target) - 3);
       ctx.fillStyle = p.ink2;
-      ctx.fillText(`${L.bulk} 10 μF`, plot.px(1.5e3), plot.py(Math.min(Z_MAX * 0.5, capZ(bank.bulk, 1.5e3))) + 16);
+      ctx.fillText(`${L.bulk} ${iso('10 μF')}`, lx(plot.px(1.5e3), 80), plot.py(Math.min(Z_MAX * 0.5, capZ(bank.bulk, 1.5e3))) + 16);
+      ctx.direction = 'ltr';
       ctx.fillStyle = p.parasitic;
       ctx.textAlign = 'right';
       ctx.fillText(`${count} × ${NAME[small]}`, box.x + box.w - 6, plot.py(Math.max(Z_MIN * 3, capZ(bank.sm, 8e8) / count)) + 16);
@@ -326,28 +330,28 @@ export default function CapacitorImpedance(props: CapacitorImpedanceProps) {
     mode === 'single' ? (
       <div class="gas-readout">
         <span>
-          <bdi class="ltr">C</bdi> = <bdi class="ltr"><b class="q">{NAME[part]}</b></bdi>
+          <bdi class="ltr">C = <b class="q">{NAME[part]}</b></bdi>
         </span>
         <span>
-          <bdi class="ltr">f_SR</bdi> = <bdi class="ltr"><b class="q">{eng(fsr, 'Hz')}</b></bdi>
+          <bdi class="ltr">f_SR = <b class="q">{eng(fsr, 'Hz')}</b></bdi>
         </span>
         <span>
-          <bdi class="ltr">|Z(1 MHz)|</bdi> = <bdi class="ltr"><b class="q">{eng(capZ(one, 1e6), 'Ω')}</b></bdi>
+          <bdi class="ltr">|Z(1 MHz)| = <b class="q">{eng(capZ(one, 1e6), 'Ω')}</b></bdi>
         </span>
         <span>
-          <bdi class="ltr">|Z(100 MHz)|</bdi> = <bdi class="ltr"><b class="q">{eng(capZ(one, 1e8), 'Ω')}</b></bdi>
+          <bdi class="ltr">|Z(100 MHz)| = <b class="q">{eng(capZ(one, 1e8), 'Ω')}</b></bdi>
         </span>
       </div>
     ) : (
       <div class="gas-readout">
         <span>
-          <bdi class="ltr">C_bulk</bdi> = <bdi class="ltr"><b class="q">{eng(bank.bulk.C, 'F')}</b></bdi>
+          <bdi class="ltr">C_bulk = <b class="q">{eng(bank.bulk.C, 'F')}</b></bdi>
         </span>
         <span>
-          <bdi class="ltr">C_small</bdi> = <bdi class="ltr"><b class="q">{count} × {eng(bank.sm.C, 'F')}</b></bdi>
+          <bdi class="ltr">C_small = <b class="q">{count} × {eng(bank.sm.C, 'F')}</b></bdi>
         </span>
         <span>
-          <bdi class="ltr">max |Z|</bdi> = <bdi class="ltr"><b class="q">{eng(bank.zmax, 'Ω')}</b></bdi>
+          <bdi class="ltr">max |Z| = <b class="q">{eng(bank.zmax, 'Ω')}</b></bdi>
         </span>
         <span>
           <b style={{ color: bank.ok ? 'var(--ok)' : 'var(--bad)' }}>{bank.ok ? `✓ ${L.pass}` : `✗ ${L.fail}`}</b>

@@ -1,0 +1,116 @@
+# Terms introduced in lesson 2.1 (nodal analysis, Thévenin equivalents and loading).
+# Hebrew terms follow the course's decisions: תבנן, נורטון, צומת, צומת ייחוס, עומס, העמסה,
+# מתח הדקים פתוחים, זרם קצר, מוליכות, על-צומת, העברת הספק מרבית, נצילות.
+- id: node-voltage
+  term: { en: node voltage, he: מתח צומת }
+  symbol: 'v_k'
+  definition:
+    en: 'The potential of a node measured from the reference node; once every node voltage is known, every branch current follows from Ohm''s law, $(v_j - v_k)/R$.'
+    he: 'הפוטנציאל של צומת ביחס לצומת הייחוס; כשכל מתחי הצמתים ידועים, כל זרם ענף נובע מחוק אוהם, $(v_j - v_k)/R$.'
+  lesson: '2.1'
+- id: reference-node
+  term: { en: reference node, he: צומת ייחוס }
+  definition:
+    en: 'The node chosen as zero potential (ground) in nodal analysis; any node may be chosen, because only potential differences enter Ohm''s law.'
+    he: 'הצומת שנבחר כפוטנציאל אפס (אדמה) בניתוח צמתים; אפשר לבחור כל צומת, כי לחוק אוהם נכנסים רק הפרשי פוטנציאל.'
+  lesson: '2.1'
+  reject: ['צומת התייחסות']
+- id: conductance
+  term: { en: conductance, he: מוליכות }
+  symbol: 'G'
+  definition:
+    en: 'The reciprocal of resistance, $G = 1/R$, measured in siemens ($\mathrm{S} = \Omega^{-1}$); nodal equations are written in conductances so that currents add.'
+    he: 'ההופכי של ההתנגדות, $G = 1/R$, ביחידות סימנס ($\mathrm{S} = \Omega^{-1}$); את משוואות הצמתים כותבים במוליכויות כדי שהזרמים יתחברו.'
+  lesson: '2.1'
+- id: conductance-matrix
+  term: { en: conductance matrix, he: מטריצת המוליכויות }
+  symbol: '\mathbf{G}'
+  definition:
+    en: 'The matrix of the node-voltage equations $\mathbf{G}\mathbf{v} = \mathbf{i}$: each diagonal entry is the sum of the conductances touching that node, each off-diagonal entry is minus the conductance joining two nodes; symmetric for resistors and independent sources.'
+    he: 'המטריצה של משוואות מתחי הצמתים $\mathbf{G}\mathbf{v} = \mathbf{i}$: כל איבר אלכסוני הוא סכום המוליכויות הנוגעות בצומת, וכל איבר מחוץ לאלכסון הוא מינוס המוליכות המחברת שני צמתים; סימטרית עבור נגדים ומקורות בלתי תלויים.'
+  lesson: '2.1'
+- id: supernode
+  term: { en: supernode, he: על-צומת }
+  definition:
+    en: 'Two nodes joined by an ideal voltage source, enclosed together: one KCL equation is written for the enclosure, and the source supplies the constraint between the two node voltages.'
+    he: 'שני צמתים המחוברים במקור מתח אידאלי, המוקפים יחד: כותבים משוואת קירכהוף אחת לכל המעטפת, והמקור מספק את האילוץ בין שני מתחי הצמתים.'
+  lesson: '2.1'
+  reject: ['סופר-צומת', 'סופרצומת', 'צומת-על']
+- id: thevenin-equivalent
+  term: { en: Thévenin equivalent, he: שקול תבנן }
+  symbol: '\Vth, \Rth'
+  definition:
+    en: 'A voltage source $\Vth$ in series with a resistance $\Rth$ that reproduces the terminal behaviour $V = \Vth - I\Rth$ of any linear two-terminal network.'
+    he: 'מקור מתח $\Vth$ בטור עם התנגדות $\Rth$, המשחזר את התנהגות ההדקים $V = \Vth - I\Rth$ של כל רשת ליניארית בעלת שני הדקים.'
+  lesson: '2.1'
+  reject: ['טבנין', 'תבנין', 'תבנאן', 'טבנן']
+- id: norton-equivalent
+  term: { en: Norton equivalent, he: שקול נורטון }
+  symbol: '\Ino, \Rth'
+  definition:
+    en: 'A current source $\Ino$ in parallel with the same resistance $\Rth$; equivalent to the Thévenin form through $\Vth = \Ino\Rth$.'
+    he: 'מקור זרם $\Ino$ במקביל לאותה התנגדות $\Rth$; שקול לצורת תבנן דרך $\Vth = \Ino\Rth$.'
+  lesson: '2.1'
+  reject: ['נורתון']
+- id: open-circuit-voltage
+  term: { en: open-circuit voltage, he: מתח הדקים פתוחים }
+  symbol: 'V_{\mathrm{oc}}'
+  definition:
+    en: 'The terminal voltage of a network with nothing connected; it equals the Thévenin voltage $\Vth$.'
+    he: 'מתח ההדקים של רשת כאשר דבר אינו מחובר אליהם; הוא שווה למתח תבנן $\Vth$.'
+  lesson: '2.1'
+  reject: ['מתח מעגל פתוח']
+- id: short-circuit-current
+  term: { en: short-circuit current, he: זרם קצר }
+  symbol: 'I_{\mathrm{sc}}'
+  definition:
+    en: 'The current through an ideal wire connected across the terminals; it equals the Norton current, and $\Rth = V_{\mathrm{oc}}/I_{\mathrm{sc}}$.'
+    he: 'הזרם בתיל אידאלי המחובר בין ההדקים; הוא שווה לזרם נורטון, ו-$\Rth = V_{\mathrm{oc}}/I_{\mathrm{sc}}$.'
+  lesson: '2.1'
+  reject: ['זרם קצר-חשמלי']
+- id: load
+  term: { en: load, he: עומס }
+  symbol: '\RL'
+  definition:
+    en: 'Whatever is connected across a source''s terminals and draws current from it: a resistor, a meter, the input of the next stage.'
+    he: 'כל מה שמחובר בין הדקי המקור ושואב ממנו זרם: נגד, מכשיר מדידה, הכניסה של הדרגה הבאה.'
+  lesson: '2.1'
+- id: loading
+  term: { en: loading, he: העמסה }
+  definition:
+    en: 'The drop of the terminal voltage below its open-circuit value when a load draws current; the relative error is $\Rth/(\Rth + \RL)$.'
+    he: 'הירידה של מתח ההדקים מתחת לערכו בהדקים פתוחים כאשר עומס שואב זרם; השגיאה היחסית היא $\Rth/(\Rth + \RL)$.'
+  lesson: '2.1'
+- id: load-line
+  term: { en: load line, he: קו עומס }
+  definition:
+    en: 'The current–voltage relation of the load drawn on the same axes as the source''s terminal line; for a resistor it is $V = I\RL$, a straight line through the origin.'
+    he: 'הקשר זרם–מתח של העומס, המשורטט על אותם צירים עם קו ההדקים של המקור; עבור נגד זהו $V = I\RL$, קו ישר דרך הראשית.'
+  lesson: '2.1'
+- id: operating-point
+  term: { en: operating point, he: נקודת עבודה }
+  definition:
+    en: 'The voltage and current the load actually has: the crossing of the source''s terminal line with the load line.'
+    he: 'המתח והזרם שיש לעומס בפועל: נקודת החיתוך של קו ההדקים של המקור עם קו העומס.'
+  lesson: '2.1'
+- id: input-resistance
+  term: { en: input resistance, he: התנגדות כניסה }
+  symbol: 'R_{\mathrm{in}}'
+  definition:
+    en: 'The resistance a meter, an ADC or an amplifier stage presents across its input terminals; it is the load that measurement places on the circuit it measures.'
+    he: 'ההתנגדות שמכשיר מדידה, ממיר ADC או דרגת מגבר מציגים בין הדקי הכניסה שלהם; זהו העומס שהמדידה מטילה על המעגל הנמדד.'
+  lesson: '2.1'
+- id: maximum-power-transfer
+  term: { en: maximum power transfer, he: העברת הספק מרבית }
+  definition:
+    en: 'The condition $\RL = \Rth$ under which a fixed source delivers the most power to a resistive load, $P_{\max} = \Vth^2/(4\Rth)$, at an efficiency of $50\,\%$.'
+    he: 'התנאי $\RL = \Rth$ שבו מקור נתון מעביר את ההספק הגדול ביותר לעומס התנגדותי, $P_{\max} = \Vth^2/(4\Rth)$, בנצילות של $50\,\%$.'
+  lesson: '2.1'
+  reject: ['העברת הספק מקסימלית', 'העברת הספק מירבית']
+- id: transfer-efficiency
+  term: { en: efficiency, he: נצילות }
+  symbol: '\eta'
+  definition:
+    en: 'The fraction of the power drawn from the equivalent source that reaches the load, $\eta = \RL/(\Rth + \RL)$; $50\,\%$ at the matched load, approaching $100\,\%$ when $\RL \gg \Rth$.'
+    he: 'החלק מההספק הנלקח מהמקור השקול שמגיע לעומס, $\eta = \RL/(\Rth + \RL)$; $50\,\%$ בעומס מותאם, ושואף ל-$100\,\%$ כאשר $\RL \gg \Rth$.'
+  lesson: '2.1'

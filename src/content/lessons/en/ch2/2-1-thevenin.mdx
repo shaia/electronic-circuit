@@ -1,0 +1,451 @@
+---
+lang: en
+id: '2.1'
+chapter: 2
+order: 1
+title: 'Nodal analysis, Thévenin equivalents and loading'
+subtitle: Kirchhoff's current law at every node turns any resistive network into G·v = i; seen from two terminals, the same network collapses to one source and one resistor, and that resistor decides how far the voltage sags under a load, why a meter and an ADC can disagree, and why electronics rarely matches RL = Rth
+minutes: 90
+objectives:
+  - id: OBJ-2.1-1
+    text: 'Write the node-voltage equations (KCL at every non-reference node) of a resistive network with independent sources, and solve them for every node voltage and branch current.'
+  - id: OBJ-2.1-2
+    text: 'Find the Thévenin and Norton equivalents of a linear two-terminal network from its open-circuit voltage, its short-circuit current, or by setting its sources to zero, and convert between them with Vth = IN Rth.'
+  - id: OBJ-2.1-3
+    text: 'Predict the terminal voltage, current and power for any load from the equivalent circuit, and explain why a voltage measured with no load differs from the voltage under load.'
+  - id: OBJ-2.1-4
+    text: 'Derive the maximum power transfer condition RL = Rth, and explain why most electronic designs deliberately work far from it, with RL much larger than Rth for voltage transfer and efficiency.'
+prerequisites: ['1.1']
+figures: [fig-2-1a, fig-2-1b]
+---
+
+import TheveninLoad from '~/sims/TheveninLoad.astro';
+
+<Spread
+  fig="fig-2-1a"
+  n="2.1a"
+  caption="A divider (source $V$, $R_1$, $R_2$) drives a load $\RL$ across terminals a–b. Below, the source's terminal line $V = \Vth - I\Rth$ meets the load line $V = I\RL$ at the operating point. Raise $\RL$ toward an open circuit, set $\RL = \Rth$ to halve the voltage, and switch to the Thévenin equivalent: the operating point does not move."
+  figure={TheveninLoad}
+  figureProps={{ view: 'iv', V: 12, R1: 4e3, R2: 12e3, RL: 10e3, tasks: ['open-circuit', 'half-voltage', 'equivalent'] }}
+>
+
+<Hook title="The thermometer that read 41 °C in a 25 °C room">
+
+A sensor board measures temperature with the simplest circuit in electronics: a $10\,\mathrm{k\Omega}$ fixed resistor from the $3.3\,\mathrm{V}$ rail to a node, and a $10\,\mathrm{k\Omega}$ NTC thermistor from that node to ground. At $25\,^{\circ}\mathrm{C}$ the two resistors are equal, so the node sits at half the rail, $1.65\,\mathrm{V}$. You check it with a bench multimeter and read $1.649\,\mathrm{V}$. The divider formula works; the hardware works.
+
+Then the node is wired to a data-logger channel whose input looks like $10\,\mathrm{k\Omega}$ to ground, and the logger reports $1.10\,\mathrm{V}$. Its firmware does exactly what you would do: it assumes the divider formula, solves for the thermistor resistance ($5.0\,\mathrm{k\Omega}$), and looks up the temperature. For a typical thermistor ($B = 3950\,\mathrm{K}$) that is $41\,^{\circ}\mathrm{C}$. Nothing is broken. No component is out of tolerance. The same node shows $1.65\,\mathrm{V}$ to one instrument and $1.10\,\mathrm{V}$ to another.
+
+The course's running product, a battery-powered sensor node, has the same trap in a sharper form: its battery-sense divider uses $1\,\mathrm{M\Omega}$ over $330\,\mathrm{k\Omega}$ so that it draws only about $3\,\mu\mathrm{A}$ in sleep. Measure that node with the wrong instrument and a full cell looks nearly empty.
+
+Which single number, hidden inside the divider, decides what any instrument or circuit connected to it will see?
+
+<Note>
+
+**What this lesson builds:** first a systematic way to solve any resistive network (KCL at every node, written as one matrix equation); then the theorem that lets you replace all of that network, seen from two terminals, by one source and one resistor. That resistor, the Thévenin resistance, is the hidden number. It explains the thermometer, sets the rule of thumb for meters and ADC inputs, and shows why "maximum power transfer" is the exception in electronics rather than the goal.
+
+</Note>
+
+</Hook>
+
+<Predict
+  id="pred-2-1"
+  title="Predict before you calculate"
+  prompt="A divider made of a $12\,\mathrm{V}$ source, $R_1 = 4\,\mathrm{k\Omega}$ on top and $R_2 = 12\,\mathrm{k\Omega}$ below reads $9.00\,\mathrm{V}$ on a $10\,\mathrm{M\Omega}$ multimeter. You now connect a $3\,\mathrm{k\Omega}$ load across $R_2$. What voltage does the load get?"
+  choices={[
+    'About $9$ V: the resistor ratio fixes the output, so the divider still gives $9$ V.',
+    '$4.5$ V: this load pulls the output down to exactly half of its open-circuit value.',
+    '$2.25$ V: the load forms a new divider with the whole chain, 12 × 3/(4 + 12).',
+    '$6.75$ V: three quarters of $9$ V, because the load is a quarter of $R_2$.',
+  ]}
+  answer={1}
+>
+
+Commit to an answer before you open Figure 2.1a. The habit "a divider gives $V R_2/(R_1 + R_2)$" is so strong that most people pick the first answer, and it is exactly the habit that produced the $41\,^{\circ}\mathrm{C}$ reading. Figure 2.1a computes the loaded network directly from Kirchhoff's laws, so you can check your choice against the operating point it draws.
+
+</Predict>
+
+<Explore title="One divider, four loads, and a battery that looks empty">
+
+Figure 2.1a solves the network in the top panel with the nodal method you are about to learn, and also computes its Thévenin equivalent (readouts $\Vth$, $\Rth$, $I_{\mathrm{N}}$). The lower panel draws two lines: the source's terminal line, the voltage the network can hold at each current, and the load line $V = I\RL$ of the resistor you connect. The load operates where they cross. Walk through the five steps.
+
+<Step fig="fig-2-1a" set={{ view: 'iv', V: 12, R1: 4e3, R2: 12e3, RL: 10e3, showEquivalent: false }} id="loaded-divider">
+
+**A divider under load ($\RL = 10\,\mathrm{k\Omega}$).** The source is $12\,\mathrm{V}$ with $R_1 = 4\,\mathrm{k\Omega}$ and $R_2 = 12\,\mathrm{k\Omega}$; the readouts give $\Vth = 9\,\mathrm{V}$, $\Rth = 3\,\mathrm{k\Omega}$ and $I_{\mathrm{N}} = 3\,\mathrm{mA}$. With a $10\,\mathrm{k\Omega}$ <Term id="load">load</Term> the voltage is not $9\,\mathrm{V}$ but $6.92\,\mathrm{V}$, at $692\,\mu\mathrm{A}$ and $4.79\,\mathrm{mW}$. The terminal line starts at $9\,\mathrm{V}$ on the voltage axis (no current) and falls to zero at $3\,\mathrm{mA}$ (terminals shorted); the dashed load line through the origin crosses it at the <Term id="operating-point">operating point</Term>.
+
+</Step>
+
+<Step fig="fig-2-1a" set={{ view: 'iv', V: 12, R1: 4e3, R2: 12e3, RL: 1e6, showEquivalent: false }} id="open-circuit">
+
+**Almost no load ($\RL = 1\,\mathrm{M\Omega}$).** The load line is now nearly flat against the voltage axis, and the load reads $8.97\,\mathrm{V}$, only $0.3\,\%$ below the <Term id="open-circuit-voltage">open-circuit voltage</Term> $\Vth = 9\,\mathrm{V}$, while drawing $8.97\,\mu\mathrm{A}$. This is what a multimeter sees: an instrument with a large input resistance measures (almost) the open-circuit voltage, which is a property of the network alone.
+
+</Step>
+
+<Step fig="fig-2-1a" set={{ view: 'iv', V: 12, R1: 4e3, R2: 12e3, RL: 3e3, showEquivalent: false }} id="half-voltage">
+
+**A load equal to the Thévenin resistance ($\RL = \Rth = 3\,\mathrm{k\Omega}$).** The operating point lands halfway down the terminal line: $V = 4.5\,\mathrm{V}$ at $I = 1.5\,\mathrm{mA}$, exactly half of $\Vth$ and half of the short-circuit current. This is the Predict answer, and it is also a laboratory method: adjust a variable resistor until the terminal voltage halves, then measure the resistor, and you have measured $\Rth$ without opening the box.
+
+</Step>
+
+<Step fig="fig-2-1a" set={{ view: 'iv', V: 12, R1: 4e3, R2: 12e3, RL: 10e3, showEquivalent: true }} id="equivalent">
+
+**Swap the network for its equivalent.** Switch the top panel to the <Term id="thevenin-equivalent">Thévenin equivalent</Term>: a $9\,\mathrm{V}$ source in series with $3\,\mathrm{k\Omega}$. With the same $10\,\mathrm{k\Omega}$ load, the operating point stays at $6.92\,\mathrm{V}$ and $692\,\mu\mathrm{A}$. The equivalent reproduces everything the load can observe. It does **not** reproduce what happens inside: the real divider burns power in $R_1$ and $R_2$ even with no load at all, while the equivalent dissipates nothing when the terminals are open.
+
+</Step>
+
+<Step fig="fig-2-1a" set={{ view: 'iv', V: 4.2, R1: 1e6, R2: 330e3, RL: 1e6, showEquivalent: false }} id="battery-sense">
+
+**The running product's battery-sense divider ($4.2\,\mathrm{V}$, $1\,\mathrm{M\Omega}$ over $330\,\mathrm{k\Omega}$).** A full cell gives $\Vth = 1.04\,\mathrm{V}$, but the readout also shows $\Rth = 248\,\mathrm{k\Omega}$. Measure the node with an instrument whose input is $1\,\mathrm{M\Omega}$ (a $\times 1$ oscilloscope probe, a cheap logger) and it reads $835\,\mathrm{mV}$, which scales back to a cell of $3.37\,\mathrm{V}$: a full battery reported as almost empty. A $10\,\mathrm{M\Omega}$ multimeter would read $1.017\,\mathrm{V}$, still $2.4\,\%$ low. A high-resistance divider saves sleep current and pays for it with a high Thévenin resistance.
+
+</Step>
+
+<Note>
+
+**Model specification for Figure 2.1a:** The network is linear and resistive: an ideal source, ideal resistors and a resistive load, solved at DC by Kirchhoff's current law at every node with $V = IR$ in each resistor. The model **ignores** wire resistance, the meter's or ADC's capacitance and its sampling current, source noise and temperature drift of the resistors. It is **valid when** every element is linear and the signal changes slowly compared with the network's own time constants (here: no capacitors at all). Its **failure modes** are reading the open-circuit voltage as the voltage under load, applying the equivalent to anything inside the network (internal power, currents in $R_1$ and $R_2$), and applying it to a nonlinear load such as a diode or an LED, where the operating point is still the crossing of the terminal line with the load's curve, but that curve is no longer a straight line through the origin.
+
+</Note>
+
+</Explore>
+
+<Explain title="Node voltages, and the theorem that makes networks small" id="derive">
+
+**Node voltages are enough.** Pick one node of the network as the <Term id="reference-node">reference node</Term> (ground) and call its potential zero. Every other node gets one unknown, its <Term id="node-voltage">node voltage</Term> $v_k$ measured from the reference. Once the node voltages are known, every branch is known: a resistor $R$ between nodes $j$ and $k$ carries $(v_j - v_k)/R$ from $j$ to $k$. A network with $N$ nodes therefore has only $N - 1$ unknowns, however many branches it has. The choice of reference is free, because only differences of potential enter Ohm's law; choosing the node where most elements meet (usually the source's negative terminal) gives the simplest equations.
+
+**One KCL equation per unknown.** At node $k$, the currents leaving through resistors must add up to the current injected by sources. Writing each resistor current with its <Term id="conductance">conductance</Term> $G = 1/R$ (in siemens, $\mathrm{S} = \Omega^{-1}$):
+
+$$
+\sum_{j \ne k} G_{kj}\,(v_k - v_j) + G_{k0}\,v_k = i_k
+$$
+
+where $G_{kj}$ is the conductance between nodes $k$ and $j$, $G_{k0}$ is the conductance from node $k$ to ground, and $i_k$ is the net current that independent current sources push into node $k$. A voltage source with a series resistor is first replaced by its current-source form (source current $V/R$ in parallel with $R$), and an ideal voltage source to ground simply fixes its node voltage. Collecting the equations for all nodes gives one matrix equation:
+
+<Formula tex="\mathbf{G}\,\mathbf{v} = \mathbf{i}, \qquad \mathbf{G}_{kk} = G_{k0} + \sum_{j \ne k} G_{kj}, \qquad \mathbf{G}_{kj} = -G_{kj} \;\; (j \ne k)" label="Node-voltage equations: conductance matrix times node voltages equals injected currents" />
+
+The <Term id="conductance-matrix">conductance matrix</Term> $\mathbf{G}$ can be written by inspection: the diagonal entry $\mathbf{G}_{kk}$ is the sum of all conductances touching node $k$, the off-diagonal entry $\mathbf{G}_{kj}$ is minus the conductance joining $k$ and $j$, and the right-hand side lists the source currents into each node. For a network of resistors and independent sources $\mathbf{G}$ is symmetric and, when every node has a path to ground, invertible. That is why circuit simulators are built on this equation: SPICE writes exactly these stamps, one element at a time, and solves the linear system.
+
+**A floating voltage source: the supernode.** An ideal voltage source between two non-reference nodes breaks the recipe, because its current is not fixed by its voltage: it is whatever the rest of the circuit requires. Do not invent a current for it. Instead, enclose both nodes and the source in one <Term id="supernode">supernode</Term>, write a single KCL equation for the currents leaving the enclosure through resistors and current sources, and add the source's constraint $v_b - v_a = V_{\mathrm{s}}$. The count of equations still equals the count of unknowns. The source's current, if you need it, follows afterwards from KCL at one of its two nodes (worked example 2).
+
+**Seen from two terminals, a network is a straight line.** Now take a linear network of resistors and independent sources and bring out two terminals a and b. Drive a current $I$ out of terminal a, through some external circuit, and back into b. By superposition the terminal voltage is the sum of the voltage with the internal sources alone and no external current, plus the response to $I$ alone with the internal sources set to zero. The first term is the open-circuit voltage; the second is $-I$ times the resistance seen into the terminals. So, for any external circuit whatsoever:
+
+<Formula tex="V = \Vth - I\,\Rth, \qquad \Vth = V_{\mathrm{oc}}, \qquad \Rth = \frac{V_{\mathrm{oc}}}{I_{\mathrm{sc}}}" label="Thévenin's theorem: the terminal line of a linear two-terminal network" />
+
+This is the terminal line of Figure 2.1a. Two numbers fix a straight line, and any two measurements on it fix the network as far as the outside world can tell. Three ways to get them:
+
+1. **Open-circuit voltage and short-circuit current.** $\Vth$ is the voltage with nothing connected; the <Term id="short-circuit-current">short-circuit current</Term> $I_{\mathrm{sc}}$ is the current through a wire across a–b; then $\Rth = V_{\mathrm{oc}}/I_{\mathrm{sc}}$.
+2. **Source deactivation.** Set every independent source to zero, which means an ideal voltage source becomes a **short** (zero volts across it for any current) and an ideal current source becomes an **open** (zero current for any voltage). The resistance seen into a–b is $\Rth$. Removing a voltage source instead of shorting it is the classic error: it disconnects every resistor that was in series with it.
+3. **A test source.** With sources deactivated, apply a test voltage $V_{\mathrm{t}}$ at a–b and compute the current $I_{\mathrm{t}}$ it drives in; $\Rth = V_{\mathrm{t}}/I_{\mathrm{t}}$. For networks of resistors and independent sources this only repeats method 2 by other means, but it is the method that survives when a network contains dependent sources (transistor and op-amp models, later in the course), where series–parallel reduction no longer applies.
+
+**Norton's form, and the conversion.** The same straight line can be written as a current source $I_{\mathrm{N}} = I_{\mathrm{sc}}$ in parallel with the same resistance: the <Term id="norton-equivalent">Norton equivalent</Term>. A load across it gets $I = I_{\mathrm{N}} - V/\Rth$, which is the terminal line rearranged. Converting between the two forms is one line:
+
+<Formula tex="\Vth = \Ino\,\Rth, \qquad \Ino = \frac{\Vth}{\Rth}" label="Thévenin–Norton conversion (same resistance in both forms)" />
+
+For the divider of Figure 2.1a: $\Vth = 12 \times 12/(4 + 12) = 9\,\mathrm{V}$, $\Rth = 4\,\|\,12 = 3\,\mathrm{k\Omega}$ (the source shorted puts $R_1$ in parallel with $R_2$), and $I_{\mathrm{N}} = 9/3 = 3\,\mathrm{mA}$, which is also $12\,\mathrm{V}/4\,\mathrm{k\Omega}$, the current a wire across a–b would carry, since the short leaves $R_2$ with no voltage.
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-2-1b"
+  n="2.1b"
+  caption="Power into the load against $\RL$ on a logarithmic axis, for the same source ($\Vth = 9\,\mathrm{V}$, $\Rth = 3\,\mathrm{k\Omega}$). The curve peaks at $\RL = \Rth$ with $P_{\max} = \Vth^2/(4\Rth) = 6.75\,\mathrm{mW}$ and efficiency $50\,\%$. Move to $\RL = 10\Rth$ for voltage transfer, then lower the source's own resistance and watch the delivered power rise while efficiency climbs."
+  figure={TheveninLoad}
+  figureProps={{ view: 'power', V: 12, R1: 4e3, R2: 12e3, RL: 3e3, tasks: ['max-power'] }}
+>
+
+<Explain title="Loading, maximum power, and why electronics rarely matches" id="loading-and-power">
+
+**The operating point and the loading error.** Connect a load $\RL$ to the equivalent. One series loop remains, and
+
+<Formula tex="I = \frac{\Vth}{\Rth + \RL}, \qquad V = \Vth\,\frac{\RL}{\Rth + \RL}, \qquad \frac{\Vth - V}{\Vth} = \frac{\Rth}{\Rth + \RL}" label="Load current, load voltage and the relative loading error" />
+
+Graphically, the load line $V = I\RL$ crosses the terminal line at this point, which is the <Term id="load-line">load line</Term> picture of Figure 2.1a. The last fraction is the <Term id="loading">loading</Term> error: how far the voltage under load falls below the open-circuit value. It depends only on the ratio $\RL/\Rth$. This is the whole answer to the Hook: the thermistor divider has $\Rth = 10\,\|\,10 = 5\,\mathrm{k\Omega}$. A $10\,\mathrm{M\Omega}$ multimeter loads it by $5/10\,005 = 0.05\,\%$; a $10\,\mathrm{k\Omega}$ logger input loads it by $5/15 = 33\,\%$, giving $1.65 \times 2/3 = 1.10\,\mathrm{V}$.
+
+**The ten-times rule, and what it costs.** A common engineering rule says: make the <Term id="input-resistance">input resistance</Term> of whatever you connect at least ten times the source's Thévenin resistance. Put $\RL = 10\,\Rth$ into the loading error and the cost is not "about $10\,\%$" but
+
+$$
+\frac{\Rth}{\Rth + 10\,\Rth} = \frac{1}{11} \approx 9.1\,\%
+$$
+
+That is fine for a logic level and far too much for a measurement. For a $1\,\%$ error you need $\RL \ge 99\,\Rth$; for $0.1\,\%$, $\RL \ge 999\,\Rth$. A multimeter has $10\,\mathrm{M\Omega}$ of input resistance, so it disturbs a $1\,\mathrm{k\Omega}$ source by $0.01\,\%$ and a $248\,\mathrm{k\Omega}$ battery-sense divider by $2.4\,\%$. A microcontroller ADC is worse than its DC input resistance suggests: it charges a sampling capacitor of a few picofarads at every conversion, and its datasheet asks for a source resistance below a limit (about $10\,\mathrm{k\Omega}$ for the product's ADC) so that the capacitor settles in time. A high-$\Rth$ divider therefore needs a capacitor at the ADC pin or a buffer amplifier; the capacitor supplies the sampling charge, and the divider only has to replace it slowly.
+
+**Maximum power transfer.** The power the load receives is
+
+$$
+P(\RL) = I^2 \RL = \frac{\Vth^2\,\RL}{(\Rth + \RL)^2}
+$$
+
+It is zero at both ends ($\RL = 0$: current but no voltage; $\RL \to \infty$: voltage but no current), so it has a maximum in between. Differentiating, $\mathrm{d}P/\mathrm{d}\RL = \Vth^2\,(\Rth - \RL)/(\Rth + \RL)^3$, which vanishes only at $\RL = \Rth$. That is the condition for <Term id="maximum-power-transfer">maximum power transfer</Term>:
+
+<Formula tex="\RL = \Rth, \qquad P_{\max} = \frac{\Vth^2}{4\Rth}, \qquad \eta = \frac{\RL}{\Rth + \RL} = \frac{1}{2}" label="Maximum power transfer: matched load, maximum power and its efficiency" />
+
+Here $\eta$ is the <Term id="transfer-efficiency">efficiency</Term>, the fraction of the power taken from the equivalent source that reaches the load: the same current flows through $\Rth$ and $\RL$, so the power divides in the ratio of the resistances.
+
+<Step fig="fig-2-1b" set={{ view: 'power', V: 12, R1: 4e3, R2: 12e3, RL: 3e3, showEquivalent: false }} id="max-power">
+
+**The matched load ($\RL = \Rth = 3\,\mathrm{k\Omega}$).** The marker sits on top of the curve: $P = 6.75\,\mathrm{mW} = (9\,\mathrm{V})^2/(4 \times 3\,\mathrm{k\Omega})$, the most this source can deliver to any resistor. Read the efficiency: $\eta = 50.0\,\%$. Exactly as much power is lost inside the source as reaches the load. The peak is flat: on the logarithmic axis, a load twice or half as large still gets $89\,\%$ of $P_{\max}$.
+
+</Step>
+
+<Step fig="fig-2-1b" set={{ view: 'power', V: 12, R1: 4e3, R2: 12e3, RL: 30e3, showEquivalent: false }} id="ten-times">
+
+**Ten times the Thévenin resistance ($\RL = 30\,\mathrm{k\Omega}$).** The load gets $8.18\,\mathrm{V}$, $91\,\%$ of $\Vth$ (the $1/11$ error), and only $2.23\,\mathrm{mW}$, a third of $P_{\max}$; but $\eta$ has risen to $90.9\,\%$. For a signal, the voltage is the information, and a load that takes a third of the available power while keeping $91\,\%$ of the voltage is a better design than a matched one that keeps half.
+
+</Step>
+
+<Step fig="fig-2-1b" set={{ view: 'power', V: 12, R1: 400, R2: 1200, RL: 10e3, showEquivalent: false }} id="stiff-source">
+
+**Lower the source resistance instead ($R_1 = 400\,\Omega$, $R_2 = 1.2\,\mathrm{k\Omega}$, $\RL = 10\,\mathrm{k\Omega}$).** The same $\Vth = 9\,\mathrm{V}$ now comes with $\Rth = 300\,\Omega$. The $10\,\mathrm{k\Omega}$ load gets $8.74\,\mathrm{V}$ and $7.64\,\mathrm{mW}$, more than the $6.75\,\mathrm{mW}$ the old source could give even when matched, at $\eta = 97.1\,\%$. Power supplies, batteries and amplifier outputs are designed this way: when you need more power in the load, you make the source stiffer ($\Rth$ smaller), not the load matched.
+
+</Step>
+
+**Why electronics mostly works far from the maximum.** Maximum power transfer answers one question: "given this source, fixed and not to be changed, which load extracts the most power?" Most design questions are different.
+
+- **Voltage transfer.** Between stages of a circuit, the signal is a voltage. You want $V \approx \Vth$, which needs $\RL \gg \Rth$: low output resistance driving high input resistance. Op-amp outputs (fractions of an ohm) driving inputs of megaohms are the extreme case.
+- **Efficiency.** The grid, a battery and a power supply could each deliver enormous power into a matched load, at $50\,\%$ efficiency, while destroying themselves. A $12.6\,\mathrm{V}$ car battery with $20\,\mathrm{m\Omega}$ internal resistance would deliver about $2\,\mathrm{kW}$ into a matched $20\,\mathrm{m\Omega}$ load and dissipate another $2\,\mathrm{kW}$ inside itself (worked example 6). Power engineering works at $\RL \gg \Rth$ with efficiencies above $99\,\%$.
+- **The exception: radio frequency and weak signals.** An antenna or a cable at radio frequency is a different situation: a $50\,\Omega$ line terminated in anything other than $50\,\Omega$ reflects part of the wave back toward the source, and the received signal from an antenna is so small that every fraction of a microwatt matters. There, the system is matched by design ($50\,\Omega$ source, cable and load), and the $50\,\%$ efficiency is accepted. The course returns to this in the layout modules (20–22), where traces become transmission lines.
+
+<Note>
+
+**One number to ask for first.** Whenever two circuits are connected, ask for the Thévenin resistance of the one that drives and the input resistance of the one that listens. Their ratio decides the loading error ($\Rth/(\Rth + \RL)$), the efficiency ($\RL/(\Rth + \RL)$) and whether a measurement means what it says. Datasheets give these numbers as "output impedance" and "input impedance"; the next modules add capacitance to them, and the ratio then depends on frequency.
+
+</Note>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-2-1-1" title="Two node voltages with two sources: G·v = i by inspection">
+
+A $10\,\mathrm{V}$ ideal source (negative terminal at ground) feeds node 1 through $R_1 = 1\,\mathrm{k\Omega}$. Node 1 has $R_2 = 2\,\mathrm{k\Omega}$ to ground and $R_3 = 2\,\mathrm{k\Omega}$ to node 2. Node 2 has $R_4 = 1\,\mathrm{k\Omega}$ to ground, and an ideal current source pushes $I_{\mathrm{s}} = 3\,\mathrm{mA}$ from ground into node 2.
+
+(a) Write the node-voltage equations in the matrix form $\mathbf{G}\mathbf{v} = \mathbf{i}$ by inspection and solve for $v_1$ and $v_2$.
+
+(b) Find every branch current, check KCL at both nodes, and check that the power delivered by the two sources equals the power dissipated in the four resistors.
+
+<Solution>
+
+**Given:** $V_{\mathrm{s}} = 10\,\mathrm{V}$, $R_1 = 1\,\mathrm{k\Omega}$, $R_2 = 2\,\mathrm{k\Omega}$, $R_3 = 2\,\mathrm{k\Omega}$, $R_4 = 1\,\mathrm{k\Omega}$, $I_{\mathrm{s}} = 3\,\mathrm{mA}$ into node 2.
+
+**General law:** KCL at each non-reference node with conductances; the source and $R_1$ become a current $V_{\mathrm{s}}/R_1$ into node 1 in parallel with $G_1 = 1/R_1$.
+
+**Symbolic result:**
+
+$$
+\begin{pmatrix} G_1 + G_2 + G_3 & -G_3 \\ -G_3 & G_3 + G_4 \end{pmatrix} \begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} G_1 V_{\mathrm{s}} \\ I_{\mathrm{s}} \end{pmatrix}
+$$
+
+**Limit check:** with $I_{\mathrm{s}} = 0$ and $R_3 \to \infty$ (node 2 cut off), the first row reduces to $v_1 = V_{\mathrm{s}}\,G_1/(G_1 + G_2) = V_{\mathrm{s}} R_2/(R_1 + R_2)$, the unloaded divider; with $R_3 \to 0$ the two nodes merge and the system becomes one node with all four conductances.
+
+**Units:** with conductances in $\mathrm{mS}$ and voltages in $\mathrm{V}$, every term is in $\mathrm{mS \cdot V} = \mathrm{mA}$, matching the source currents on the right.
+
+**Substitution:**
+
+(a) In $\mathrm{mS}$: $G_1 = 1$, $G_2 = 0.5$, $G_3 = 0.5$, $G_4 = 1$. The equations are $2\,v_1 - 0.5\,v_2 = 10$ and $-0.5\,v_1 + 1.5\,v_2 = 3$. The determinant is $2 \times 1.5 - 0.25 = 2.75$, so $v_1 = (10 \times 1.5 + 0.5 \times 3)/2.75 = 16.5/2.75 = 6.0\,\mathrm{V}$ and $v_2 = (2 \times 3 + 0.5 \times 10)/2.75 = 11/2.75 = 4.0\,\mathrm{V}$.
+
+(b) $I_{R_1} = (10 - 6)/1 = 4\,\mathrm{mA}$ into node 1; $I_{R_2} = 6/2 = 3\,\mathrm{mA}$; $I_{R_3} = (6 - 4)/2 = 1\,\mathrm{mA}$ from node 1 to node 2; $I_{R_4} = 4/1 = 4\,\mathrm{mA}$. Node 1: $4 = 3 + 1$. Node 2: $1 + 3 = 4$. The voltage source delivers $10 \times 4 = 40\,\mathrm{mW}$ and the current source $4 \times 3 = 12\,\mathrm{mW}$, total $52\,\mathrm{mW}$; the resistors dissipate $16 + 18 + 2 + 16 = 52\,\mathrm{mW}$.
+
+**Result:** (a) $v_1 = 6.0\,\mathrm{V}$, $v_2 = 4.0\,\mathrm{V}$; (b) branch currents $4$, $3$, $1$, $4\,\mathrm{mA}$, KCL holds at both nodes, and $52\,\mathrm{mW}$ delivered equals $52\,\mathrm{mW}$ dissipated.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-2-1-2" title="A floating voltage source: the supernode and the source's own current">
+
+Node 1 has $R_a = 2\,\mathrm{k\Omega}$ to ground and receives $I_{\mathrm{s}} = 6\,\mathrm{mA}$ from an ideal current source. Node 2 has $R_b = 4\,\mathrm{k\Omega}$ to ground. An ideal $6\,\mathrm{V}$ source connects the two nodes, positive terminal at node 2, and a resistor $R_c = 3\,\mathrm{k\Omega}$ is connected in parallel with that source.
+
+(a) Using a supernode, find $v_1$ and $v_2$.
+
+(b) Find the current through the ideal voltage source and its direction, and explain why $R_c$ does not appear in the supernode equation.
+
+<Solution>
+
+**Given:** $R_a = 2\,\mathrm{k\Omega}$, $R_b = 4\,\mathrm{k\Omega}$, $R_c = 3\,\mathrm{k\Omega}$, $I_{\mathrm{s}} = 6\,\mathrm{mA}$ into node 1, $v_2 - v_1 = 6\,\mathrm{V}$.
+
+**General law:** KCL for a closed surface around both nodes and the source (currents leaving through elements that cross the surface equal currents injected), plus the source constraint; afterwards, KCL at one node gives the source current.
+
+**Symbolic result:**
+
+$$
+\frac{v_1}{R_a} + \frac{v_1 + V_{\mathrm{s}}}{R_b} = I_{\mathrm{s}} \quad\Longrightarrow\quad v_1 = \frac{I_{\mathrm{s}} - V_{\mathrm{s}}/R_b}{1/R_a + 1/R_b}, \qquad v_2 = v_1 + V_{\mathrm{s}}
+$$
+
+**Limit check:** with $V_{\mathrm{s}} = 0$ the source is a wire, the two nodes are one, and $v_1 = v_2 = I_{\mathrm{s}}\,(R_a \,\|\, R_b)$, the current source feeding two resistors in parallel. With $R_b \to \infty$ nothing leaves through node 2, so $v_1 = I_{\mathrm{s}} R_a$ and node 2 simply follows at $v_1 + V_{\mathrm{s}}$.
+
+**Units:** $I_{\mathrm{s}}$ in $\mathrm{mA}$, $V_{\mathrm{s}}/R_b$ in $\mathrm{V/k\Omega} = \mathrm{mA}$, divided by $\mathrm{mS}$ gives $\mathrm{V}$.
+
+**Substitution:**
+
+(a) $0.5\,v_1 + 0.25\,(v_1 + 6) = 6$, so $0.75\,v_1 = 4.5$, $v_1 = 6.0\,\mathrm{V}$ and $v_2 = 12.0\,\mathrm{V}$.
+
+(b) $R_a$ carries $6/2 = 3\,\mathrm{mA}$ to ground, $R_b$ carries $12/4 = 3\,\mathrm{mA}$ to ground, and $R_c$ carries $(12 - 6)/3 = 2\,\mathrm{mA}$ from node 2 back to node 1. KCL at node 2: the source must bring in $3 + 2 = 5\,\mathrm{mA}$, flowing through the source from node 1 to node 2 (in at its negative terminal, out at its positive one). Check at node 1: $6 + 2 = 3 + 5$. $R_c$ lies entirely inside the supernode surface: its current leaves node 2 and enters node 1, so it cancels from the supernode's KCL. It still matters for the source's current: without $R_c$ the source would carry only $3\,\mathrm{mA}$.
+
+**Result:** (a) $v_1 = 6.0\,\mathrm{V}$, $v_2 = 12.0\,\mathrm{V}$; (b) the ideal source carries $5\,\mathrm{mA}$ from node 1 to node 2; $R_c$ ($2\,\mathrm{mA}$) is internal to the supernode and appears only in the source current.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-2-1-3" title="Thévenin and Norton three ways, and one load">
+
+A $12\,\mathrm{V}$ source feeds node a through $R_1 = 4\,\mathrm{k\Omega}$; $R_2 = 12\,\mathrm{k\Omega}$ connects node a to ground; an ideal current source pushes $1\,\mathrm{mA}$ from ground into node a; and $R_3 = 1\,\mathrm{k\Omega}$ connects node a to the output terminal t. The terminals are t and ground.
+
+(a) Find $V_{\mathrm{oc}}$, $I_{\mathrm{sc}}$ and $\Rth$, the last one both from $V_{\mathrm{oc}}/I_{\mathrm{sc}}$ and by source deactivation, and give the Thévenin and Norton equivalents.
+
+(b) Predict the voltage, current and power of a $2\,\mathrm{k\Omega}$ load from the equivalent.
+
+<Solution>
+
+**Given:** $V_{\mathrm{s}} = 12\,\mathrm{V}$, $R_1 = 4\,\mathrm{k\Omega}$, $R_2 = 12\,\mathrm{k\Omega}$, $I_{\mathrm{s}} = 1\,\mathrm{mA}$, $R_3 = 1\,\mathrm{k\Omega}$, $\RL = 2\,\mathrm{k\Omega}$.
+
+**General law:** $\Vth = V_{\mathrm{oc}}$, $\Rth = V_{\mathrm{oc}}/I_{\mathrm{sc}}$ = resistance with the voltage source shorted and the current source opened; $\Ino = I_{\mathrm{sc}}$.
+
+**Symbolic result:**
+
+$$
+V_{\mathrm{oc}} = \frac{V_{\mathrm{s}}/R_1 + I_{\mathrm{s}}}{1/R_1 + 1/R_2}, \qquad \Rth = R_3 + R_1 \,\|\, R_2, \qquad \Ino = \frac{V_{\mathrm{oc}}}{\Rth}
+$$
+
+**Limit check:** with $I_{\mathrm{s}} = 0$ and $R_3 = 0$ this is the divider of Figure 2.1a, $V_{\mathrm{oc}} = 9\,\mathrm{V}$ and $\Rth = 3\,\mathrm{k\Omega}$. Opening the voltage source instead of shorting it would give $R_3 + R_2 = 13\,\mathrm{k\Omega}$, which fails the check $\Rth = V_{\mathrm{oc}}/I_{\mathrm{sc}}$.
+
+**Units:** $(\mathrm{V/k\Omega} + \mathrm{mA})/\mathrm{mS} = \mathrm{mA/mS} = \mathrm{V}$; $\mathrm{V/k\Omega} = \mathrm{mA}$.
+
+**Substitution:**
+
+(a) Open circuit: no current in $R_3$, so $V_{\mathrm{oc}} = v_a = (3 + 1)\,\mathrm{mA}/(0.25 + 0.0833)\,\mathrm{mS} = 4/0.3333 = 12.0\,\mathrm{V}$. Short circuit (t to ground): KCL at a is $(v_a - 12)/4 + v_a/12 + v_a/1 = 1$, so $v_a\,(0.25 + 0.0833 + 1) = 4$ and $v_a = 3.0\,\mathrm{V}$; $I_{\mathrm{sc}} = v_a/R_3 = 3.0\,\mathrm{mA}$. Then $\Rth = 12/3 = 4.0\,\mathrm{k\Omega}$. Deactivation: short the $12\,\mathrm{V}$ source, open the $1\,\mathrm{mA}$ source, and look in from t: $R_3 + R_1 \,\|\, R_2 = 1 + 3 = 4.0\,\mathrm{k\Omega}$. Thévenin: $12\,\mathrm{V}$ in series with $4\,\mathrm{k\Omega}$; Norton: $3\,\mathrm{mA}$ in parallel with $4\,\mathrm{k\Omega}$.
+
+(b) $I = 12/(4 + 2) = 2.0\,\mathrm{mA}$, $V = 2.0 \times 2 = 4.0\,\mathrm{V}$, $P = 4.0 \times 2.0 = 8.0\,\mathrm{mW}$.
+
+**Result:** (a) $\Vth = 12\,\mathrm{V}$, $\Rth = 4\,\mathrm{k\Omega}$, $\Ino = 3\,\mathrm{mA}$ (both methods agree); (b) $4.0\,\mathrm{V}$, $2.0\,\mathrm{mA}$, $8.0\,\mathrm{mW}$ in the $2\,\mathrm{k\Omega}$ load.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-2-1-4" title="Measuring an unknown source with two loads">
+
+A sealed sensor module has two output terminals and no schematic. With a $10\,\mathrm{k\Omega}$ resistor across its terminals you measure $4.00\,\mathrm{V}$; with $2.5\,\mathrm{k\Omega}$ you measure $2.50\,\mathrm{V}$. Assume the module is linear.
+
+(a) Find its Thévenin equivalent and its Norton current.
+
+(b) Predict the terminal voltage with a $1\,\mathrm{k\Omega}$ load, and the reading of a $10\,\mathrm{M\Omega}$ multimeter connected alone.
+
+<Solution>
+
+**Given:** $R_{\mathrm{L1}} = 10\,\mathrm{k\Omega}$, $V_1 = 4.00\,\mathrm{V}$; $R_{\mathrm{L2}} = 2.5\,\mathrm{k\Omega}$, $V_2 = 2.50\,\mathrm{V}$.
+
+**General law:** every operating point lies on the terminal line $V = \Vth - I\Rth$, with $I = V/\RL$; two points fix the line.
+
+**Symbolic result:**
+
+$$
+I_1 = \frac{V_1}{R_{\mathrm{L1}}}, \quad I_2 = \frac{V_2}{R_{\mathrm{L2}}}, \qquad \Rth = \frac{V_1 - V_2}{I_2 - I_1}, \qquad \Vth = V_1 + I_1 \Rth
+$$
+
+**Limit check:** if the two loads gave the same voltage, $\Rth = 0$: an ideal voltage source, unaffected by loading. If the module were an ideal current source, $V/\RL$ would be the same for both loads ($I_1 = I_2$) and $\Rth \to \infty$.
+
+**Units:** $\mathrm{V}/\mathrm{mA} = \mathrm{k\Omega}$; $\mathrm{mA} \cdot \mathrm{k\Omega} = \mathrm{V}$.
+
+**Substitution:**
+
+(a) $I_1 = 4.00/10 = 0.40\,\mathrm{mA}$, $I_2 = 2.50/2.5 = 1.00\,\mathrm{mA}$. $\Rth = (4.00 - 2.50)/(1.00 - 0.40) = 1.50/0.60 = 2.5\,\mathrm{k\Omega}$, $\Vth = 4.00 + 0.40 \times 2.5 = 5.0\,\mathrm{V}$, $\Ino = 5.0/2.5 = 2.0\,\mathrm{mA}$. The second load equals $\Rth$, which is why it gave exactly half of $\Vth$.
+
+(b) $1\,\mathrm{k\Omega}$: $V = 5.0 \times 1/(2.5 + 1) = 1.43\,\mathrm{V}$. Multimeter: $V = 5.0 \times 10\,000/(10\,002.5) = 4.999\,\mathrm{V}$, a loading error of $0.025\,\%$.
+
+**Result:** (a) $\Vth = 5.0\,\mathrm{V}$, $\Rth = 2.5\,\mathrm{k\Omega}$, $\Ino = 2.0\,\mathrm{mA}$; (b) $1.43\,\mathrm{V}$ with $1\,\mathrm{k\Omega}$, and $4.999\,\mathrm{V}$ on the multimeter.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-2-1-5" title="The battery-sense divider and the instrument that reads it">
+
+The running product senses its Li-ion cell through $R_{\mathrm{top}} = 1\,\mathrm{M\Omega}$ and $R_{\mathrm{bot}} = 330\,\mathrm{k\Omega}$ to ground. The cell is full, $4.20\,\mathrm{V}$.
+
+(a) Find the divider's Thévenin equivalent and the current it draws from the cell.
+
+(b) Find the reading, and the cell voltage that firmware would infer from it with the unloaded ratio, for a $10\,\mathrm{M\Omega}$ multimeter and for a $1\,\mathrm{M\Omega}$ input. What input resistance would keep the loading error below $0.1\,\%$?
+
+<Solution>
+
+**Given:** $V_{\mathrm{cell}} = 4.20\,\mathrm{V}$, $R_{\mathrm{top}} = 1\,\mathrm{M\Omega}$, $R_{\mathrm{bot}} = 330\,\mathrm{k\Omega}$; inputs $10\,\mathrm{M\Omega}$ and $1\,\mathrm{M\Omega}$; error limit $0.1\,\%$.
+
+**General law:** $\Vth = V_{\mathrm{cell}} R_{\mathrm{bot}}/(R_{\mathrm{top}} + R_{\mathrm{bot}})$, $\Rth = R_{\mathrm{top}} \,\|\, R_{\mathrm{bot}}$, $V = \Vth\,\RL/(\Rth + \RL)$; loading error $\Rth/(\Rth + \RL)$.
+
+**Symbolic result:**
+
+$$
+V_{\mathrm{cell,inferred}} = V\,\frac{R_{\mathrm{top}} + R_{\mathrm{bot}}}{R_{\mathrm{bot}}}, \qquad \frac{\Rth}{\Rth + \RL} \le \varepsilon \;\Longleftrightarrow\; \RL \ge \Rth\left(\frac{1}{\varepsilon} - 1\right)
+$$
+
+**Limit check:** $\RL \to \infty$ gives $V = \Vth$ and the inferred cell voltage equals the true one; $\varepsilon \to 0$ demands $\RL \to \infty$, and $\varepsilon = 1/11$ returns the ten-times rule $\RL = 10\,\Rth$.
+
+**Units:** $\mathrm{M\Omega} \cdot \mathrm{k\Omega}/(\mathrm{M\Omega} + \mathrm{k\Omega})$ is a resistance; voltage ratios are dimensionless.
+
+**Substitution:**
+
+(a) $\Vth = 4.20 \times 330/1330 = 1.042\,\mathrm{V}$; $\Rth = (1000 \times 330)/1330 = 248.1\,\mathrm{k\Omega}$; divider current $4.20\,\mathrm{V}/1.33\,\mathrm{M\Omega} = 3.16\,\mu\mathrm{A}$ (a $10\,\mathrm{k\Omega}$/$3.3\,\mathrm{k\Omega}$ divider would draw $316\,\mu\mathrm{A}$, twenty times the product's whole $15\,\mu\mathrm{A}$ sleep budget).
+
+(b) $10\,\mathrm{M\Omega}$: $V = 1.042 \times 10/10.248 = 1.017\,\mathrm{V}$, inferred cell $1.017 \times 1330/330 = 4.10\,\mathrm{V}$ ($2.4\,\%$ low). $1\,\mathrm{M\Omega}$: $V = 1.042 \times 1/1.248 = 0.835\,\mathrm{V}$, inferred cell $3.37\,\mathrm{V}$ ($19.9\,\%$ low, a full cell reported as nearly empty). For $\varepsilon = 0.001$: $\RL \ge 999 \times 248.1\,\mathrm{k\Omega} = 248\,\mathrm{M\Omega}$, more than any ordinary meter offers, which is why the product puts a capacitor at the ADC pin and lets it charge to $\Vth$ between conversions.
+
+**Result:** (a) $1.042\,\mathrm{V}$ behind $248\,\mathrm{k\Omega}$, drawing $3.16\,\mu\mathrm{A}$; (b) $1.017\,\mathrm{V}$ ($4.10\,\mathrm{V}$ inferred) on $10\,\mathrm{M\Omega}$, $0.835\,\mathrm{V}$ ($3.37\,\mathrm{V}$ inferred) on $1\,\mathrm{M\Omega}$; $0.1\,\%$ needs about $248\,\mathrm{M\Omega}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-2-1-6" title="Maximum power and efficiency: a car battery and a radio receiver">
+
+(a) A $12.6\,\mathrm{V}$ car battery has an internal resistance of $20\,\mathrm{m\Omega}$. Find the load voltage, power and efficiency with a $2.4\,\Omega$ lamp, then the same quantities for the matched load, and say what the matched load would do to the battery.
+
+(b) A radio front end is modelled as a source of $\Vth = 2.0\,\mathrm{V}$ (open circuit) behind $50\,\Omega$. Find the power into $50\,\Omega$, $75\,\Omega$ and $25\,\Omega$ loads, and the fraction of $P_{\max}$ each receives.
+
+<Solution>
+
+**Given:** (a) $\Vth = 12.6\,\mathrm{V}$, $\Rth = 0.020\,\Omega$, $\RL = 2.4\,\Omega$; (b) $\Vth = 2.0\,\mathrm{V}$, $\Rth = 50\,\Omega$, $\RL = 50, 75, 25\,\Omega$.
+
+**General law:** $P = \Vth^2 \RL/(\Rth + \RL)^2$, $\eta = \RL/(\Rth + \RL)$, $P_{\max} = \Vth^2/(4\Rth)$ at $\RL = \Rth$.
+
+**Symbolic result:**
+
+$$
+\frac{P}{P_{\max}} = \frac{4x}{(1 + x)^2}, \qquad \eta = \frac{x}{1 + x}, \qquad x = \frac{\RL}{\Rth}
+$$
+
+**Limit check:** $x = 1$ gives $P/P_{\max} = 1$ and $\eta = 1/2$; $x \to \infty$ gives $\eta \to 1$ and $P/P_{\max} \approx 4/x \to 0$; $x \to 0$ gives $\eta \to 0$ and $P \to 0$. The ratio is unchanged under $x \to 1/x$, so a load mismatched by a factor of two in either direction receives the same power.
+
+**Units:** $\mathrm{V^2/\Omega} = \mathrm{W}$; $x$, $\eta$ and $P/P_{\max}$ are dimensionless.
+
+**Substitution:**
+
+(a) Lamp: $I = 12.6/2.42 = 5.21\,\mathrm{A}$, $V = 5.21 \times 2.4 = 12.50\,\mathrm{V}$, $P = 65.1\,\mathrm{W}$, $\eta = 2.4/2.42 = 99.2\,\%$. Matched ($\RL = 20\,\mathrm{m\Omega}$): $I = 12.6/0.04 = 315\,\mathrm{A}$, $V = 6.3\,\mathrm{V}$, $P_{\max} = 12.6^2/0.08 = 1985\,\mathrm{W}$, and another $1985\,\mathrm{W}$ is dissipated inside the battery, which would overheat it within seconds.
+
+(b) $P_{\max} = 2.0^2/200 = 20\,\mathrm{mW}$ at $50\,\Omega$. At $75\,\Omega$: $I = 2.0/125 = 16\,\mathrm{mA}$, $P = 0.016^2 \times 75 = 19.2\,\mathrm{mW}$ ($96\,\%$ of $P_{\max}$). At $25\,\Omega$: $I = 2.0/75 = 26.7\,\mathrm{mA}$, $P = 17.8\,\mathrm{mW}$ ($88.9\,\%$, the same as for $\RL = 100\,\Omega$).
+
+**Result:** (a) lamp: $12.50\,\mathrm{V}$, $65.1\,\mathrm{W}$, $\eta = 99.2\,\%$; matched: $6.3\,\mathrm{V}$, $1985\,\mathrm{W}$ at $\eta = 50\,\%$, destructive; (b) $20$, $19.2$ and $17.8\,\mathrm{mW}$ ($100$, $96$ and $89\,\%$ of $P_{\max}$): near the match, the power is insensitive to the exact load.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Check your understanding"
+  ids={['Q-2.1-01', 'Q-2.1-03', 'Q-2.1-05', 'Q-2.1-06', 'Q-2.1-07']}
+/>
+
+<Summary title="What we learned">
+
+- **Node voltages solve any resistive network:** choose a reference node, give every other node one unknown, and write KCL at each with conductances; the result is $\mathbf{G}\mathbf{v} = \mathbf{i}$, with $\mathbf{G}$ written by inspection (sums of conductances on the diagonal, minus the joining conductance off it). A floating ideal voltage source makes a supernode: one KCL for the enclosure plus the source's constraint.
+- **Seen from two terminals, a linear network is a straight line:** $V = \Vth - I\Rth$. Find $\Vth$ as the open-circuit voltage and $\Rth$ as $V_{\mathrm{oc}}/I_{\mathrm{sc}}$, or with voltage sources shorted and current sources opened; the Norton form is $\Ino = \Vth/\Rth$ in parallel with the same $\Rth$. The equivalent predicts everything a load sees, nothing about the inside.
+- **Loading is the ratio $\Rth/(\Rth + \RL)$:** a high-resistance meter shows the open-circuit voltage, a low-resistance input sees less. The ten-times rule costs $1/11 \approx 9.1\,\%$; $1\,\%$ needs $\RL \ge 99\,\Rth$. The thermistor divider ($\Rth = 5\,\mathrm{k\Omega}$) read $1.10\,\mathrm{V}$ into $10\,\mathrm{k\Omega}$ for that reason, and the $248\,\mathrm{k\Omega}$ battery-sense divider needs a capacitor or a buffer at the ADC.
+- **Maximum power transfer is $\RL = \Rth$, at $\eta = 50\,\%$:** $P_{\max} = \Vth^2/(4\Rth)$. Electronics mostly works far from it: signal stages want $\RL \gg \Rth$ for voltage transfer, power systems want it for efficiency, and to deliver more power you lower $\Rth$. Matching is the right choice where reflections and weak signals rule, at radio frequency.
+
+**Where this goes next:** every later module reuses this lesson's two tools. Capacitors and inductors (module 3) add energy storage, and the Thévenin resistance becomes the $R$ in every time constant $RC$; at sinusoidal steady state (module 5) it becomes an impedance, and loading turns frequency dependent. Transistor and op-amp stages are described by their input and output resistances, which is this lesson's loading question asked about every stage.
+
+<Revisit id="pred-2-1" />
+
+</Summary>
+
+</Page>

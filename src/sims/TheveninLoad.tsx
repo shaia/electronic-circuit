@@ -179,38 +179,39 @@ export default function TheveninLoad(props: TheveninLoadProps) {
 
   function drawSchematic(ctx: CanvasRenderingContext2D, w: number, h: number, p: FrameInfo['palette']) {
     const ink = { color: p.ink2, width: 2 };
-    const yt = h * 0.24;
-    const yb = h * 0.84;
-    const x0 = w * 0.1;
+    // clear of the reset / fullscreen buttons in the top corner
+    const yt = Math.max(h * 0.3, 58);
+    const yb = h * 0.86;
+    const x0 = Math.max(w * 0.07, 26);
     const xa = w * 0.4;
     const xt = w * 0.62;
-    const xl = w * 0.84;
+    const xl = w * 0.82;
     // the box around the source (network or equivalent)
     ctx.save();
     ctx.strokeStyle = withAlpha(p.ink2, 0.5);
     ctx.setLineDash([5, 4]);
     ctx.lineWidth = 1.2;
-    ctx.strokeRect(x0 - 34, yt - 26, xt - x0 + 22, yb - yt + 40);
+    ctx.strokeRect(x0 - 20, yt - 38, xt - x0 + 8, yb - yt + 50);
     ctx.setLineDash([]);
     ctx.font = `600 11px ${p.fontUi}`;
     ctx.fillStyle = p.ink2;
     ctx.direction = dir;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
-    ctx.fillText(showEq ? L.equivalent : L.network, (x0 - 34 + xt - 12) / 2, yt - 29);
+    ctx.fillText(showEq ? L.equivalent : L.network, (x0 - 20 + xt - 12) / 2, yt - 41);
     ctx.restore();
 
     if (showEq) {
       voltageSource(ctx, x0, yb, x0, yt, { color: p.voltage, width: 2.2 });
-      label(ctx, x0 - 22, (yt + yb) / 2, ['Vth', eng(eq.Vth, 'V')], p, { color: p.voltage, align: 'right' });
+      label(ctx, x0 + 22, (yt + yb) / 2, ['Vth', eng(eq.Vth, 'V')], p, { color: p.voltage, align: 'left' });
       resistor(ctx, x0, yt, xt, yt, ink);
-      label(ctx, (x0 + xt) / 2, yt - 16, ['Rth', eng(eq.Rth, 'Ω')], p);
+      label(ctx, (x0 + xt) / 2, yt - 21, ['Rth', eng(eq.Rth, 'Ω')], p);
       wire(ctx, [[x0, yb], [xt, yb]], ink);
     } else {
       voltageSource(ctx, x0, yb, x0, yt, { color: p.voltage, width: 2.2 });
-      label(ctx, x0 - 22, (yt + yb) / 2, ['V', eng(Vs, 'V')], p, { color: p.voltage, align: 'right' });
+      label(ctx, x0 + 22, (yt + yb) / 2, ['V', eng(Vs, 'V')], p, { color: p.voltage, align: 'left' });
       resistor(ctx, x0, yt, xa, yt, ink);
-      label(ctx, (x0 + xa) / 2, yt - 16, ['R1', eng(R1, 'Ω')], p);
+      label(ctx, (x0 + xa) / 2, yt - 21, ['R1', eng(R1, 'Ω')], p);
       resistor(ctx, xa, yt, xa, yb, ink);
       label(ctx, xa + 12, (yt + yb) / 2, ['R2', eng(R2, 'Ω')], p, { align: 'left' });
       wire(ctx, [[xa, yt], [xt, yt]], ink);
@@ -227,10 +228,10 @@ export default function TheveninLoad(props: TheveninLoadProps) {
     terminal(ctx, xt, yt, p, 'a', 'left');
     terminal(ctx, xt, yb, p, 'b', 'left');
     ground(ctx, xt, yb + 4, ink);
-    // the load current, an arrow along the top wire
+    // the load current, an arrow just under the top wire
     const ax = (xt + xl) / 2;
-    arrow(ctx, ax - 16, yt - 9, ax + 16, yt - 9, { color: p.current, width: 2, head: 7 });
-    label(ctx, ax, yt - 22, [`I = ${eng(op.I, 'A')}`], p, { color: p.current, size: 11 });
+    arrow(ctx, ax - 14, yt + 10, ax + 14, yt + 10, { color: p.current, width: 2, head: 7 });
+    label(ctx, ax, yt + 24, [`I = ${eng(op.I, 'A')}`], p, { color: p.current, size: 11 });
   }
 
   function drawIV(ctx: CanvasRenderingContext2D, box: ReturnType<typeof insetBox>, p: FrameInfo['palette']) {
@@ -319,22 +320,22 @@ export default function TheveninLoad(props: TheveninLoadProps) {
       readout={
         <div class="gas-readout">
           <span>
-            <bdi class="ltr">Vth</bdi> = <bdi class="ltr"><b class="q">{eng(eq.Vth, 'V')}</b></bdi>
+            <bdi class="ltr">Vth = <b class="q">{eng(eq.Vth, 'V')}</b></bdi>
           </span>
           <span>
-            <bdi class="ltr">Rth</bdi> = <bdi class="ltr"><b class="q">{eng(eq.Rth, 'Ω')}</b></bdi>
+            <bdi class="ltr">Rth = <b class="q">{eng(eq.Rth, 'Ω')}</b></bdi>
           </span>
           <span>
-            <bdi class="ltr">IN</bdi> = <bdi class="ltr"><b class="q">{eng(eq.In, 'A')}</b></bdi>
+            <bdi class="ltr">IN = <b class="q">{eng(eq.In, 'A')}</b></bdi>
           </span>
           <span>
-            <bdi class="ltr">V</bdi> = <bdi class="ltr"><b class="q">{eng(op.V, 'V')}</b></bdi>
+            <bdi class="ltr">V = <b class="q">{eng(op.V, 'V')}</b></bdi>
           </span>
           <span>
-            <bdi class="ltr">P</bdi> = <bdi class="ltr"><b class="q">{eng(op.P, 'W')}</b></bdi>
+            <bdi class="ltr">P = <b class="q">{eng(op.P, 'W')}</b></bdi>
           </span>
           <span>
-            <bdi class="ltr">η</bdi> = <bdi class="ltr"><b class="q">{(op.eta * 100).toFixed(1)} %</b></bdi>
+            <bdi class="ltr">η = <b class="q">{(op.eta * 100).toFixed(1)} %</b></bdi>
           </span>
         </div>
       }

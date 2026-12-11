@@ -1,0 +1,324 @@
+# Lesson 17.1 workbook (real passives and decoupling).
+# Every number is recomputed with src/physics/passives.ts (.scratch/dec17d.mts). Challenge problems are
+# adapted from AMD UG863 (target impedance) and Altium Resources' "Breaking Down MLCC Surprises" (DC bias),
+# both opened and read on 2026-12-11.
+# Ids, levels, qualitative flags, objectives and solution step kinds match the Hebrew workbook identically.
+lang: en
+lesson: '17.1'
+practice:
+  - id: W-17.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-17.1-1]
+    prompt: >-
+      A $1\,\mu\mathrm{F}$ ceramic capacitor has typical values $\ESR = 10\,\mathrm{m\Omega}$ and $\ESL = 0.6\,\mathrm{nH}$.
+
+      (a) Describe, without a calculator, the shape of its $|Z(f)|$ curve on log–log axes from $10\,\mathrm{kHz}$ to $1\,\mathrm{GHz}$: the slope of each straight part, what sets its position, and what happens at the bottom.
+
+      (b) Explain why impedance curves are drawn on log–log axes, and which of the three parameters a designer can change by layout alone.
+    answer: >-
+      (a) A line falling one decade per decade (position set by $C$), a notch whose bottom is the ESR at $\fsr$, then a line rising one decade per decade (position set by the total inductance). (b) Power laws are straight lines on log–log axes and the range spans many decades; layout changes only the inductance, through the mounting loop.
+    solution:
+      - kind: law
+        text: >-
+          $|Z(f)| = \sqrt{\ESR^2 + (2\pi f\,\ESL - 1/(2\pi f C))^2}$. Far below $\fsr$, $|Z| \approx 1/(2\pi f C)$; far above, $|Z| \approx 2\pi f\,\ESL$; at $\fsr$, $|Z| = \ESR$.
+      - kind: reasoning
+        text: >-
+          (a) $\log|Z| = -\log f - \log(2\pi C)$ below resonance: a straight line of slope $-1$ whose height is set by $C$. Above resonance $\log|Z| = \log f + \log(2\pi\,\ESL)$: slope $+1$, height set by ESL. The two lines meet at $\fsr$, where the curve dips to the ESR; for this part $\sqrt{\ESL/C} = 24.5\,\mathrm{m\Omega}$ is a little above the ESR, so the dip is a moderate notch ($Q \approx 2.4$).
+          (b) The curve covers six decades of frequency and several of impedance, and on log–log axes the two asymptotes become straight lines whose positions read off $C$ and ESL directly. $C$ and ESR belong to the part (at its bias and temperature); the inductance is the part's ESL plus the mounting loop, which the layout sets.
+      - kind: result
+        text: >-
+          Slope $-1$ (set by $C$), a notch at the ESR at $\fsr$, slope $+1$ (set by ESL plus mounting); log–log makes both asymptotes straight lines; layout controls the inductance.
+
+  - id: W-17.1-02
+    level: basic
+    objectives: [OBJ-17.1-1]
+    prompt: >-
+      For the same $1\,\mu\mathrm{F}$ capacitor ($\ESR = 10\,\mathrm{m\Omega}$, $\ESL = 0.6\,\mathrm{nH}$), compute $\fsr$ and $|Z|$ at $100\,\mathrm{kHz}$, $1\,\mathrm{MHz}$, $\fsr$ and $100\,\mathrm{MHz}$, and name the region of each point.
+    answer: >-
+      $\fsr = 6.50\,\mathrm{MHz}$; $|Z| = 1.59\,\Omega$ (capacitive), $0.156\,\Omega$ (capacitive), $10\,\mathrm{m\Omega}$ (resistive), $0.376\,\Omega$ (inductive).
+    solution:
+      - kind: formula
+        text: >-
+          $\fsr = 1/(2\pi\sqrt{\ESL\cdot C})$ and $|Z(f)| = \sqrt{\ESR^2 + (2\pi f\,\ESL - 1/(2\pi f C))^2}$.
+      - kind: substitution
+        text: >-
+          $\fsr = 1/(2\pi\sqrt{0.6 \times 10^{-9} \times 10^{-6}}) = 6.50\,\mathrm{MHz}$.
+          $100\,\mathrm{kHz}$: $1/(2\pi f C) = 1.592\,\Omega$, $2\pi f\,\ESL = 0.4\,\mathrm{m\Omega}$, so $|Z| = 1.59\,\Omega$.
+          $1\,\mathrm{MHz}$: $0.159 - 0.004 = 0.155\,\Omega$ of reactance, $|Z| = 0.156\,\Omega$.
+          $\fsr$: $|Z| = \ESR = 10\,\mathrm{m\Omega}$.
+          $100\,\mathrm{MHz}$: $0.377 - 0.0016 = 0.375\,\Omega$, $|Z| = 0.376\,\Omega$.
+      - kind: units
+        text: >-
+          $\sqrt{\mathrm{H}\cdot\mathrm{F}} = \mathrm{s}$, so $\fsr$ is in $\mathrm{Hz}$; both reactances are in $\Omega$.
+      - kind: result
+        text: >-
+          $\fsr = 6.50\,\mathrm{MHz}$; $1.59\,\Omega$ and $0.156\,\Omega$ (capacitive), $10\,\mathrm{m\Omega}$ (resistive), $0.376\,\Omega$ (inductive).
+
+  - id: W-17.1-03
+    level: basic
+    objectives: [OBJ-17.1-2]
+    prompt: >-
+      A later version of the sensor node uses a modem whose transmit burst, together with the microcontroller, steps the 3.3 V rail's load by $0.6\,\mathrm{A}$ instead of $0.4\,\mathrm{A}$. The tolerance ($\pm 0.1\,\mathrm{V}$) and the band ($100\,\mathrm{kHz}$ to $30\,\mathrm{MHz}$) stay the same. Compute the new target impedance, the minimum effective capacitance at $100\,\mathrm{kHz}$ and the maximum total inductance at $30\,\mathrm{MHz}$.
+    answer: >-
+      $Z_{\mathrm{target}} = 0.167\,\Omega$, $C_{\min} = 9.55\,\mu\mathrm{F}$, $L_{\max} = 0.884\,\mathrm{nH}$.
+    solution:
+      - kind: formula
+        text: >-
+          $Z_{\mathrm{target}} = \Delta V/\Delta I$, $C_{\min} = 1/(2\pi f_{\mathrm{low}} Z_{\mathrm{target}})$, $L_{\max} = Z_{\mathrm{target}}/(2\pi f_{\mathrm{high}})$.
+      - kind: substitution
+        text: >-
+          $Z_{\mathrm{target}} = 0.1/0.6 = 0.167\,\Omega$. $C_{\min} = 1/(2\pi \times 10^5 \times 0.167) = 9.55\,\mu\mathrm{F}$. $L_{\max} = 0.167/(2\pi \times 3 \times 10^7) = 0.884\,\mathrm{nH}$.
+      - kind: limit
+        text: >-
+          With $\Delta I = 0.4\,\mathrm{A}$ the same formulas return $0.25\,\Omega$, $6.37\,\mu\mathrm{F}$ and $1.33\,\mathrm{nH}$; both bounds scale with $\Delta I$, so a $1.5$ times larger step needs $1.5$ times more capacitance and $1.5$ times less inductance.
+      - kind: result
+        text: >-
+          $0.167\,\Omega$, $9.55\,\mu\mathrm{F}$ effective, $0.884\,\mathrm{nH}$.
+
+  - id: W-17.1-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-17.1-2]
+    prompt: >-
+      A colleague argues that the sensor node does not need decoupling capacitors because the buck regulator "holds 3.3 V".
+
+      (a) Explain, using the regulator's loop crossover (about $50\,\mathrm{kHz}$) and the load's edges (tens of nanoseconds), why the argument fails.
+
+      (b) Support your answer with two estimates: the drop when a $0.4\,\mathrm{A}$ step is fed for $1\,\mu\mathrm{s}$ by $10\,\mu\mathrm{F}$ and by the $3.65\,\mu\mathrm{F}$ that part keeps at $3.3\,\mathrm{V}$; and the drop across $1\,\mathrm{nH}$ for a $0.4\,\mathrm{A}$ edge of $20\,\mathrm{ns}$.
+    answer: >-
+      (a) The loop only corrects changes slower than its crossover; faster current must come from local charge. (b) $40\,\mathrm{mV}$ and $110\,\mathrm{mV}$ (the second exceeds the $0.1\,\mathrm{V}$ budget); $L\,\mathrm{d}i/\mathrm{d}t = 20\,\mathrm{mV}$.
+    solution:
+      - kind: reasoning
+        text: >-
+          (a) A feedback regulator measures its output and corrects it; its loop has useful gain only below its crossover, so it responds over microseconds. A $0.4\,\mathrm{A}$ step with a $20\,\mathrm{ns}$ edge contains frequencies up to tens of MHz. Until the loop catches up, the charge for the new current comes from capacitors, and the closer they are to the load, the less inductance stands between them and it.
+      - kind: substitution
+        text: >-
+          (b) $q = 0.4\,\mathrm{A} \times 1\,\mu\mathrm{s} = 0.4\,\mu\mathrm{C}$. From $10\,\mu\mathrm{F}$: $\Delta V = 40\,\mathrm{mV}$. From $3.65\,\mu\mathrm{F}$: $\Delta V = 110\,\mathrm{mV}$. Through $1\,\mathrm{nH}$: $L\,\mathrm{d}i/\mathrm{d}t = 10^{-9} \times 0.4/(20 \times 10^{-9}) = 20\,\mathrm{mV}$, at the very start of the edge.
+      - kind: result
+        text: >-
+          The loop is too slow; local capacitors must supply the step. Charge drop $40\,\mathrm{mV}$ (nominal) or $110\,\mathrm{mV}$ (derated, over budget); inductive drop $20\,\mathrm{mV}$ per nanohenry.
+
+  - id: W-17.1-05
+    level: mid
+    objectives: [OBJ-17.1-3]
+    prompt: >-
+      A $100\,\mathrm{nF}$ capacitor ($\ESL = 0.5\,\mathrm{nH}$, $\ESR = 20\,\mathrm{m\Omega}$) is placed in two layouts. In the first, long traces give a current loop of about $3\,\mathrm{mm}$; in the second, vias beside the pads give about $0.7\,\mathrm{mm}$. Using the rule of thumb of about $1\,\mathrm{nH}$ per millimetre of loop, find for each layout the total inductance, $\fsr$, $|Z(30\,\mathrm{MHz})|$, and how many such parts the inductive bound at $30\,\mathrm{MHz}$ ($L_{\max} = 1.33\,\mathrm{nH}$) asks for.
+    answer: >-
+      Long traces: $3.5\,\mathrm{nH}$, $8.51\,\mathrm{MHz}$, $0.607\,\Omega$, three parts. Vias beside pads: $1.2\,\mathrm{nH}$, $14.5\,\mathrm{MHz}$, $0.174\,\Omega$, one part.
+    solution:
+      - kind: law
+        text: >-
+          The mounting loop is in series with the part: $L_{\mathrm{total}} = \ESL + L_{\mathrm{mount}}$, then the series model with $L_{\mathrm{total}}$; $N$ identical parts have $L_{\mathrm{total}}/N$.
+      - kind: substitution
+        text: >-
+          First layout: $L_{\mathrm{total}} = 0.5 + 3 = 3.5\,\mathrm{nH}$, $\fsr = 1/(2\pi\sqrt{3.5 \times 10^{-9} \times 10^{-7}}) = 8.51\,\mathrm{MHz}$, $|Z(30\,\mathrm{MHz})| = 0.607\,\Omega$, $N \ge 3.5/1.33 = 2.64$, so three.
+          Second layout: $L_{\mathrm{total}} = 0.5 + 0.7 = 1.2\,\mathrm{nH}$, $\fsr = 14.5\,\mathrm{MHz}$, $|Z(30\,\mathrm{MHz})| = 0.174\,\Omega$, $N \ge 0.90$, so one.
+      - kind: limit
+        text: >-
+          With no mounting loop the part returns to $0.5\,\mathrm{nH}$ and $22.5\,\mathrm{MHz}$; as the loop grows, $\fsr$ falls as $1/\sqrt{L_{\mathrm{total}}}$ and the impedance at $30\,\mathrm{MHz}$ grows almost in proportion to $L_{\mathrm{total}}$.
+      - kind: result
+        text: >-
+          $3.5\,\mathrm{nH}$, $8.51\,\mathrm{MHz}$, $0.607\,\Omega$, three parts; against $1.2\,\mathrm{nH}$, $14.5\,\mathrm{MHz}$, $0.174\,\Omega$, one part. The layout triples the part count.
+
+  - id: W-17.1-06
+    level: mid
+    objectives: [OBJ-17.1-1, OBJ-17.1-3]
+    prompt: >-
+      For the $1\,\mu\mathrm{F}$, $0.6\,\mathrm{nH}$ capacitor, compute $\sqrt{\ESL/C}$ and the quality factor $Q$ with $\ESR = 10\,\mathrm{m\Omega}$. What ESR would make $Q = 1$, and what would that do to the shape of the curve and to $\fsr$?
+    answer: >-
+      $\sqrt{\ESL/C} = 24.5\,\mathrm{m\Omega}$, $Q = 2.45$; $\ESR = 24.5\,\mathrm{m\Omega}$ gives $Q = 1$: a flatter, wider floor at the ESR, with $\fsr = 6.50\,\mathrm{MHz}$ unchanged.
+    solution:
+      - kind: formula
+        text: >-
+          $Q = \sqrt{\ESL/C}/\ESR$; $\fsr = 1/(2\pi\sqrt{\ESL\cdot C})$ does not contain the ESR.
+      - kind: substitution
+        text: >-
+          $\sqrt{0.6 \times 10^{-9}/10^{-6}} = 24.5\,\mathrm{m\Omega}$, so $Q = 24.5/10 = 2.45$. $Q = 1$ needs $\ESR = 24.5\,\mathrm{m\Omega}$.
+      - kind: reasoning
+        text: >-
+          With $Q$ near $1$ the reactance exceeds the ESR only well away from $\fsr$, so the curve stays close to its minimum over a wider band: the notch becomes a floor. The floor is higher ($24.5$ instead of $10\,\mathrm{m\Omega}$), and $\fsr$ stays at $6.50\,\mathrm{MHz}$.
+      - kind: result
+        text: >-
+          $24.5\,\mathrm{m\Omega}$, $Q = 2.45$; $\ESR = 24.5\,\mathrm{m\Omega}$ for $Q = 1$, flat floor, same $\fsr$.
+
+  - id: W-17.1-07
+    level: mid
+    objectives: [OBJ-17.1-4]
+    prompt: >-
+      Using the lesson's illustrative DC-bias fit $C/C_0 = 1/(1 + (V/V_{50})^2)$, compute the capacitance kept at $3.3\,\mathrm{V}$ and the worst-case effective capacitance ($\pm 10\,\%$ tolerance, $\pm 15\,\%$ temperature) of a $1\,\mu\mathrm{F}$ part with $V_{50} = 5\,\mathrm{V}$ and of a $100\,\mathrm{nF}$ part with $V_{50} = 12\,\mathrm{V}$.
+    answer: >-
+      $1\,\mu\mathrm{F}$: $0.697\,\mu\mathrm{F}$ at bias, $0.533\,\mu\mathrm{F}$ worst case. $100\,\mathrm{nF}$: $93.0\,\mathrm{nF}$ at bias, $71.1\,\mathrm{nF}$ worst case.
+    solution:
+      - kind: formula
+        text: >-
+          $C_{\mathrm{eff}} = C_0\,(1 - \mathrm{tol})(1 - \mathrm{temp})/(1 + (V/V_{50})^2)$.
+      - kind: substitution
+        text: >-
+          $1\,\mu\mathrm{F}$: $(3.3/5)^2 = 0.436$, kept fraction $0.697$, so $0.697\,\mu\mathrm{F}$; worst case $0.697 \times 0.90 \times 0.85 = 0.533\,\mu\mathrm{F}$.
+          $100\,\mathrm{nF}$: $(3.3/12)^2 = 0.0756$, kept fraction $0.930$, so $93.0\,\mathrm{nF}$; worst case $71.1\,\mathrm{nF}$.
+      - kind: limit
+        text: >-
+          At $V = 0$ both keep their full value; at $V = V_{50}$ both keep half by construction. The higher $V_{50}$ of the smaller part (in the fit, as typically in real parts of the same case) means it loses far less at $3.3\,\mathrm{V}$.
+      - kind: result
+        text: >-
+          $0.697$ and $0.533\,\mu\mathrm{F}$; $93.0$ and $71.1\,\mathrm{nF}$.
+
+  - id: W-17.1-08
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-17.1-3]
+    prompt: >-
+      In Figure 17.1b, a reviewer finds a bank of one $10\,\mu\mathrm{F}$ bulk part ($1.8\,\mathrm{nH}$ mounted, $5\,\mathrm{m\Omega}$) and four $10\,\mathrm{nF}$ parts ($\ESR = 50\,\mathrm{m\Omega}$, $1.5\,\mathrm{nH}$ each), added "to cover the high frequencies". The readout shows a maximum of $2.10\,\Omega$ in the band.
+
+      (a) Explain where this peak comes from and estimate its frequency and height.
+
+      (b) Propose two changes that would remove it, and explain why each works.
+    answer: >-
+      (a) Anti-resonance between the inductive bulk and the still capacitive $10\,\mathrm{nF}$ parts: $f_{\mathrm{AR}} \approx 17.1\,\mathrm{MHz}$, peak $\approx 2.1\,\Omega$. (b) Use $100\,\mathrm{nF}$ parts with tight mounting (for example six at $0.5\,\mathrm{nH}$, $0.216\,\Omega$), or add loss to the loop; fewer, more widely spaced values with low ESR make it worse.
+    solution:
+      - kind: law
+        text: >-
+          Between the self-resonances of the bulk part ($1.19\,\mathrm{MHz}$) and of the small branch, the bulk is inductive and the small branch capacitive; where $X_1 + X_2 = 0$ they form a parallel tank with $|Z| \approx X^2/(\ESR_1 + \ESR_2)$.
+      - kind: substitution
+        text: >-
+          (a) Four $10\,\mathrm{nF}$ parts: $C_2 = 40\,\mathrm{nF}$, $\ESR_2 = 12.5\,\mathrm{m\Omega}$, $L_2 = 0.375\,\mathrm{nH}$, self-resonant at $41.1\,\mathrm{MHz}$. $f_{\mathrm{AR}} = \frac{1}{2\pi}\sqrt{(10^5 + 2.5 \times 10^7)/(2.175 \times 10^{-9})} = 17.1\,\mathrm{MHz}$, and the estimate gives $2.12\,\Omega$, matching the $2.10\,\Omega$ readout.
+      - kind: reasoning
+        text: >-
+          (b) First: replace the $10\,\mathrm{nF}$ parts by $100\,\mathrm{nF}$ parts with vias in the pads. Their self-resonance moves down toward the bulk's, the capacitive branch is ten times stronger where the bulk turns inductive, and $X$ at the new $f_{\mathrm{AR}}$ is much smaller; six at $0.5\,\mathrm{nH}$ give $0.216\,\Omega$. Second: put resistance into the loop (a part with deliberately higher ESR, or a small series resistor on one capacitor), which lowers $X^2/(\ESR_1 + \ESR_2)$. What does not work is adding yet another, smaller value, which adds another anti-resonance.
+      - kind: result
+        text: >-
+          Anti-resonance near $17\,\mathrm{MHz}$, about $2.1\,\Omega$; fix with closer-spaced, tightly mounted values or with damping.
+
+  - id: W-17.1-09
+    level: bagrut
+    objectives: [OBJ-17.1-2, OBJ-17.1-3]
+    prompt: >-
+      At $0\,\mathrm{V}$ bias, with $0.5\,\mathrm{nH}$ of mounting per part, the bank is one $10\,\mu\mathrm{F}$ part plus $N$ parts of $100\,\mathrm{nF}$. The figure's readout gives the largest in-band impedance $0.286$, $0.261$, $0.237$ and $0.216\,\Omega$ for $N = 3, 4, 5, 6$.
+
+      (a) What is the smallest $N$ that meets $0.25\,\Omega$?
+
+      (b) Check that answer against the inductive bound, and explain why the bound alone would have chosen fewer parts.
+    answer: >-
+      (a) $N = 5$ ($0.237\,\Omega$). (b) The bound needs only $N \ge 1.0/1.33 = 0.75$, so one part; the anti-resonance with the bulk, near $6\,\mathrm{MHz}$, is what sets $N = 5$.
+    solution:
+      - kind: given
+        text: >-
+          Bulk $10\,\mu\mathrm{F}$, $5\,\mathrm{m\Omega}$, $0.8 + 0.5 = 1.3\,\mathrm{nH}$; small parts $100\,\mathrm{nF}$, $20\,\mathrm{m\Omega}$, $0.5 + 0.5 = 1.0\,\mathrm{nH}$ each; target $0.25\,\Omega$.
+      - kind: reasoning
+        text: >-
+          (a) $N = 4$ gives $0.261\,\Omega$ (fails) and $N = 5$ gives $0.237\,\Omega$ (passes), so $N = 5$.
+      - kind: substitution
+        text: >-
+          (b) $L_{\max} = 1.33\,\mathrm{nH}$; one part has $1.0\,\mathrm{nH}$, so the inductive bound is met by $N = 1$. The maximum for $N = 5$ sits near $6.0\,\mathrm{MHz}$, between the bulk's self-resonance ($1.40\,\mathrm{MHz}$ with $1.3\,\mathrm{nH}$) and the small parts' ($15.9\,\mathrm{MHz}$): an anti-resonance, which the two bounds do not see.
+      - kind: result
+        text: >-
+          $N = 5$; the inductive bound alone would allow one part, the anti-resonance needs five.
+
+  - id: W-17.1-10
+    level: bagrut
+    objectives: [OBJ-17.1-2, OBJ-17.1-4]
+    prompt: >-
+      Verify the product decision of the lesson in the worst case. Each $10\,\mu\mathrm{F}$ bulk part keeps $2.79\,\mu\mathrm{F}$ worst case at $3.3\,\mathrm{V}$, each $100\,\mathrm{nF}$ part $71.1\,\mathrm{nF}$; there are six small parts at $1.0\,\mathrm{nH}$ total each.
+
+      (a) Compute the total worst-case effective capacitance and the approximate impedance at $100\,\mathrm{kHz}$ with two and with three bulk parts.
+
+      (b) Compute the small parts' combined inductive reactance at $30\,\mathrm{MHz}$, and state the decision.
+    answer: >-
+      (a) Two bulk: $6.01\,\mu\mathrm{F}$, $0.265\,\Omega$ (fails); three: $8.80\,\mu\mathrm{F}$, $0.181\,\Omega$ (passes). (b) $0.167\,\mathrm{nH}$, $31\,\mathrm{m\Omega}$ at $30\,\mathrm{MHz}$; three bulk parts and six $100\,\mathrm{nF}$ parts.
+    solution:
+      - kind: law
+        text: >-
+          At $100\,\mathrm{kHz}$ the bank is capacitive, $|Z| \approx 1/(2\pi f C_{\mathrm{total}})$; at $30\,\mathrm{MHz}$ the six small parts are inductive with $L/6$.
+      - kind: substitution
+        text: >-
+          (a) Two bulk: $C_{\mathrm{total}} = 2 \times 2.79 + 6 \times 0.0711 = 6.01\,\mu\mathrm{F}$, $|Z| \approx 1/(2\pi \times 10^5 \times 6.01 \times 10^{-6}) = 0.265\,\Omega$. Three bulk: $8.80\,\mu\mathrm{F}$, $0.181\,\Omega$. The full curve agrees: $0.265$ and $0.181\,\Omega$, both at $100\,\mathrm{kHz}$.
+          (b) $L = 1.0/6 = 0.167\,\mathrm{nH}$, $2\pi f L = 31\,\mathrm{m\Omega}$ at $30\,\mathrm{MHz}$, far below the target.
+      - kind: limit
+        text: >-
+          With the marked values ($30\,\mu\mathrm{F}$ of bulk) the low end would have looked like $0.05\,\Omega$; the worst case is what the design must pass, and with two parts it does not.
+      - kind: result
+        text: >-
+          Three $10\,\mu\mathrm{F}$ parts ($0.181\,\Omega$ worst case) plus six $100\,\mathrm{nF}$ parts ($31\,\mathrm{m\Omega}$ of inductive reactance at $30\,\mathrm{MHz}$).
+
+challenge:
+  - id: W-17.1-c1
+    stars: 2
+    objectives: [OBJ-17.1-2, OBJ-17.1-3]
+    prompt: >-
+      AMD's Versal PCB design guide specifies a $0.80\,\mathrm{V}$ core rail with a tolerance of $\pm 3\,\%$, split into $1\,\%$ for DC regulation and $2\,\%$ for AC ripple, and a required step current of $40\,\mathrm{A}$. It notes that beyond the frequencies where decoupling capacitors are most effective, their internal and mounting inductances reduce their effectiveness.
+
+      (a) Compute the target impedance, and explain why only the AC part of the tolerance enters it. How does it compare with the sensor node's $0.25\,\Omega$?
+
+      (b) Using $100\,\mathrm{nF}$ capacitors with $\ESR = 20\,\mathrm{m\Omega}$ and $1.5\,\mathrm{nH}$ mounted each, find how many are needed to meet the target (1) at their ESR floor and (2) up to $10\,\mathrm{MHz}$ by the inductive bound; and (3) how much effective capacitance holds the target at $100\,\mathrm{kHz}$.
+
+      (c) Interpret: what supplies such a rail at low and at high frequency, and why?
+    answer: >-
+      (a) $Z_{\mathrm{target}} = 0.016/40 = 0.4\,\mathrm{m\Omega}$, $625$ times lower than $0.25\,\Omega$. (b) (1) $50$ parts; (2) $L_{\max} = 6.37\,\mathrm{pH}$, $236$ parts; (3) $3.98\,\mathrm{mF}$. (c) The regulator's loop must hold the rail to high frequency at the low end; at high frequency the package and die capacitance, with board capacitors only between.
+    solution:
+      - kind: given
+        text: >-
+          $V = 0.80\,\mathrm{V}$, AC tolerance $2\,\%$, $\Delta I = 40\,\mathrm{A}$; small parts $\ESR = 20\,\mathrm{m\Omega}$, $L = 1.5\,\mathrm{nH}$; $f = 10\,\mathrm{MHz}$ and $100\,\mathrm{kHz}$.
+      - kind: law
+        text: >-
+          $Z_{\mathrm{target}} = \Delta V_{\mathrm{AC}}/\Delta I$. The DC part of the tolerance is used up by the regulator's set-point accuracy and slow drift; the impedance only has to keep the transient deviation within what is left. $N$ identical parts have $\ESR/N$ and $L/N$; a capacitive bank needs $C \ge 1/(2\pi f Z_{\mathrm{target}})$.
+      - kind: substitution
+        text: >-
+          (a) $\Delta V_{\mathrm{AC}} = 0.80 \times 0.02 = 16\,\mathrm{mV}$, $Z_{\mathrm{target}} = 0.016/40 = 0.40\,\mathrm{m\Omega}$ (with the full $3\,\%$ it would be $0.60\,\mathrm{m\Omega}$). The ratio to the sensor node is $0.25/0.0004 = 625$.
+          (b) (1) $N \ge 0.020/0.0004 = 50$. (2) $L_{\max} = 0.0004/(2\pi \times 10^7) = 6.37\,\mathrm{pH}$, $N \ge 1.5\,\mathrm{nH}/6.37\,\mathrm{pH} = 236$. (3) $C \ge 1/(2\pi \times 10^5 \times 0.0004) = 3.98\,\mathrm{mF}$.
+      - kind: reasoning
+        text: >-
+          (c) Millifarads of ceramic capacitance and hundreds of parts are impractical, so the low end is held by a regulator with a fast loop (and bulk capacitors), and the high end by capacitance inside the package and on the die, whose inductance is far smaller than any board-mounted part's. Board capacitors cover the band between, and their mounting inductance, which the guide singles out, limits how high they reach. The method is the same as for the sensor node; the numbers are three orders of magnitude harder.
+      - kind: limit
+        text: >-
+          As $\Delta I \to 0$ every bound relaxes to zero parts; with the sensor node's $0.25\,\Omega$ the same three formulas give $N \ge 0.08$, $N \ge 2$ (at $30\,\mathrm{MHz}$) and $6.37\,\mu\mathrm{F}$, the lesson's values.
+      - kind: result
+        text: >-
+          $0.40\,\mathrm{m\Omega}$ ($625$ times tighter); $50$ parts for the ESR floor, $236$ for the inductance at $10\,\mathrm{MHz}$, $3.98\,\mathrm{mF}$ at $100\,\mathrm{kHz}$; such rails rely on the regulator at low frequency and on package and die capacitance at high frequency.
+    source:
+      name: 'AMD Versal Adaptive SoC PCB Design User Guide (UG863), section Target Impedance'
+      year: 2026
+      problem: 'Target impedance example: 0.80 V rail, ±3 % tolerance (1 % DC, 2 % AC), 40 A step current'
+      url: 'https://docs.amd.com/r/en-US/ug863-versal-pcb-design/Target-Impedance'
+      verified: '2026-12-11'
+      adapted: true
+
+  - id: W-17.1-c2
+    stars: 1
+    objectives: [OBJ-17.1-4]
+    prompt: >-
+      An industry article on MLCC behaviour tabulates the typical effective capacitance of a $10\,\mu\mathrm{F}$, $0402$, X5R part: rated $6.3\,\mathrm{V}$, it keeps $6$ to $7\,\mu\mathrm{F}$ at $3.3\,\mathrm{V}$ and $3$ to $4.5\,\mu\mathrm{F}$ at $5\,\mathrm{V}$; rated $16\,\mathrm{V}$, it keeps $8.5$ to $9.5\,\mu\mathrm{F}$ at $5\,\mathrm{V}$. It also states that X7R parts can lose roughly $12$ to $15\,\%$ to ageing over about ten years.
+
+      (a) Take the low end of each range as the value at bias, then apply $\pm 10\,\%$ tolerance, $\pm 15\,\%$ temperature and $15\,\%$ ageing (assume the X7R figure for this X5R part too). How many $6.3\,\mathrm{V}$ parts give the $6.37\,\mu\mathrm{F}$ effective that the 3V3 rail needs at $100\,\mathrm{kHz}$? Repeat with $\pm 20\,\%$ tolerance.
+
+      (b) Repeat (a) with the lesson's illustrative fit ($3.65\,\mu\mathrm{F}$ at $3.3\,\mathrm{V}$). Which source is more pessimistic, and what should a design actually use?
+
+      (c) For a hypothetical $5\,\mathrm{V}$ rail with the same need, compare the number of $6.3\,\mathrm{V}$ and $16\,\mathrm{V}$ parts.
+    answer: >-
+      (a) $3.90\,\mu\mathrm{F}$ per part, two parts (also two with $\pm 20\,\%$: $3.47\,\mu\mathrm{F}$). (b) Fit: $2.37\,\mu\mathrm{F}$, three parts; the fit is more pessimistic; use the vendor's curve for the exact part. (c) $6.3\,\mathrm{V}$: $1.95\,\mu\mathrm{F}$, four parts; $16\,\mathrm{V}$: $5.53\,\mu\mathrm{F}$, two parts.
+    solution:
+      - kind: formula
+        text: >-
+          $C_{\mathrm{eff}} = C_{\mathrm{bias}}(1 - \mathrm{tol})(1 - \mathrm{temp})(1 - \mathrm{age})$, $N \ge C_{\min}/C_{\mathrm{eff}}$ rounded up, $C_{\min} = 6.37\,\mu\mathrm{F}$.
+      - kind: substitution
+        text: >-
+          The three factors give $0.90 \times 0.85 \times 0.85 = 0.650$ ($0.80 \times 0.85 \times 0.85 = 0.578$ with $\pm 20\,\%$).
+          (a) $6 \times 0.650 = 3.90\,\mu\mathrm{F}$, $N \ge 1.63$: two. With $\pm 20\,\%$: $3.47\,\mu\mathrm{F}$, $N \ge 1.84$: two.
+          (b) $3.65 \times 0.650 = 2.37\,\mu\mathrm{F}$, $N \ge 2.69$: three.
+          (c) $6.3\,\mathrm{V}$ part at $5\,\mathrm{V}$: $3 \times 0.650 = 1.95\,\mu\mathrm{F}$, $N \ge 3.26$: four. $16\,\mathrm{V}$ part: $8.5 \times 0.650 = 5.53\,\mu\mathrm{F}$, $N \ge 1.15$: two.
+      - kind: reasoning
+        text: >-
+          The teaching fit loses more at $3.3\,\mathrm{V}$ ($36\,\%$ kept) than the article's typical range ($60$ to $70\,\%$ kept). Neither is the part on the BOM: curves differ by vendor, case, rating and part number, so the design uses the manufacturer's data for the exact part, then applies tolerance, temperature and ageing. A higher voltage rating in the same case is the lever that changes the answer most.
+      - kind: limit
+        text: >-
+          With no bias, tolerance, temperature or ageing loss, each part gives $10\,\mu\mathrm{F}$ and one part is enough; each derating factor can only raise $N$.
+      - kind: result
+        text: >-
+          (a) Two parts ($3.90\,\mu\mathrm{F}$ each; $3.47$ with $\pm 20\,\%$). (b) Three with the fit ($2.37\,\mu\mathrm{F}$): more pessimistic; use the vendor's curve. (c) Four $6.3\,\mathrm{V}$ parts against two $16\,\mathrm{V}$ parts.
+    source:
+      name: 'Altium Resources: Breaking Down MLCC Surprises (A. Joshi)'
+      year: 2026
+      problem: 'DC-bias derating table for a 10 μF 0402 X5R MLCC at several rated and applied voltages, and the ageing figures for X7R'
+      url: 'https://resources.altium.com/p/breaking-down-mlcc-surprises'
+      verified: '2026-12-11'
+      adapted: true

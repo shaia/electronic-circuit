@@ -1,0 +1,137 @@
+# Misconceptions lesson 17.1 (real passives and decoupling) is built to catch. Each is detected by at
+# least one distractor in src/content/questions/*/ch17/, and its remedy points at a step or block of the lesson.
+- id: MC-dec-ideal-capacitor
+  title:
+    en: A capacitor's impedance keeps falling with frequency
+    he: העכבה של קבל ממשיכה לרדת עם התדר
+  belief:
+    en: A capacitor's impedance is 1/(2 pi f C) at every frequency, so at high enough frequency any capacitor is a short circuit.
+    he: העכבה של קבל היא ⁦1/(2 pi f C)⁩ בכל תדר, ולכן בתדר גבוה מספיק כל קבל הוא קצר.
+  truth:
+    en: 'A real capacitor has ESL in series with C. Above its self-resonance f_SR = 1/(2 pi sqrt(ESL C)) its impedance rises as 2 pi f ESL: it is an inductor. A 100 nF part with 0.5 nH has 0.30 ohm at 100 MHz, not 0.016 ohm.'
+    he: 'לקבל ממשי יש ⁦ESL⁩ בטור עם ⁦C⁩. מעל תדר התהודה העצמית ⁦f_SR = 1/(2 pi sqrt(ESL C))⁩ העכבה שלו עולה כמו ⁦2 pi f ESL⁩: הוא סליל. לרכיב של ⁦100 nF⁩ עם ⁦0.5 nH⁩ יש ⁦0.30 Ω⁩ ב-⁦100 MHz⁩, ולא ⁦0.016 Ω⁩.'
+  remedy:
+    lesson: '17.1'
+    anchor: one-cap
+    label:
+      en: Read the three regions of a 100 nF capacitor in Figure 17.1a
+      he: קראו את שלושת התחומים של קבל ⁦100 nF⁩ באיור 17.1א
+
+- id: MC-dec-bigger-is-better
+  title:
+    en: A bigger capacitor always decouples better
+    he: קבל גדול יותר תמיד מנתק טוב יותר
+  belief:
+    en: Replacing a capacitor with one of larger value lowers the rail's impedance at every frequency.
+    he: החלפת קבל בקבל בעל ערך גדול יותר מורידה את עכבת מסילת ההזנה בכל תדר.
+  truth:
+    en: 'More capacitance helps only below the self-resonance. Above it the impedance is 2 pi f ESL and C drops out; a 10 uF part with 0.8 nH has 0.50 ohm at 100 MHz, more than a 100 nF part with 0.5 nH (0.30 ohm).'
+    he: 'יותר קיבול עוזר רק מתחת לתדר התהודה העצמית. מעליו העכבה היא ⁦2 pi f ESL⁩ ו-⁦C⁩ נעלם; לרכיב של ⁦10 μF⁩ עם ⁦0.8 nH⁩ יש ⁦0.50 Ω⁩ ב-⁦100 MHz⁩, יותר מלרכיב של ⁦100 nF⁩ עם ⁦0.5 nH⁩ ‏(⁦0.30 Ω⁩).'
+  remedy:
+    lesson: '17.1'
+    anchor: bigger-c
+    label:
+      en: Switch Figure 17.1a from 100 nF to 10 uF and compare the impedance at 100 MHz
+      he: החליפו באיור 17.1א מ-⁦100 nF⁩ ל-⁦10 μF⁩ והשוו את העכבה ב-⁦100 MHz⁩
+
+- id: MC-dec-datasheet-esl-is-mounted
+  title:
+    en: The datasheet ESL is the inductance on the board
+    he: ה-ESL שבגיליון הנתונים הוא ההשראות על הלוח
+  belief:
+    en: The ESL printed in a capacitor's datasheet is the inductance the rail sees once the part is soldered down.
+    he: ה-⁦ESL⁩ שמודפס בגיליון הנתונים של קבל הוא ההשראות שמסילת ההזנה רואה אחרי שהרכיב מולחם.
+  truth:
+    en: 'The datasheet ESL is measured on the vendor fixture. On a board, pads, traces and vias add mounting inductance in series, roughly 1 nH per mm of loop as a rule of thumb, often more than the part itself (0.5 nH part, 2 nH mounted).'
+    he: 'ה-⁦ESL⁩ בגיליון הנתונים נמדד על מתקן הבדיקה של היצרן. על הלוח, רפידות, מסלולים ומעברים מוסיפים בטור השראות הרכבה, בערך ⁦1 nH⁩ למילימטר של לולאה לפי כלל אצבע, ולעיתים קרובות יותר מהרכיב עצמו (רכיב של ⁦0.5 nH⁩, ⁦2 nH⁩ לאחר הרכבה).'
+  remedy:
+    lesson: '17.1'
+    anchor: mounting
+    label:
+      en: Lower the mounting inductance in Figure 17.1b and watch the same four capacitors meet the target
+      he: הורידו את השראות ההרכבה באיור 17.1ב וצפו באותם ארבעה קבלים עומדים ביעד
+
+- id: MC-dec-regulator-handles-it
+  title:
+    en: The regulator holds the rail, so decoupling only filters noise
+    he: המייצב מחזיק את המסילה, ולכן הניתוק רק מסנן רעש
+  belief:
+    en: A voltage regulator keeps its output at 3.3 V whatever the load does, so local capacitors are only there to filter noise.
+    he: מייצב מתח שומר על המוצא שלו ב-⁦3.3 V⁩ מה שהעומס לא יעשה, ולכן הקבלים המקומיים נמצאים שם רק כדי לסנן רעש.
+  truth:
+    en: 'A regulator corrects its output through a feedback loop with a crossover of tens of kHz (about 50 kHz for the sensor node). Current steps with edges of tens of ns are far faster, and until the loop responds their charge must come from capacitors next to the load.'
+    he: 'מייצב מתקן את המוצא שלו דרך חוג משוב עם תדר חצייה של עשרות ⁦kHz⁩ (כ-⁦50 kHz⁩ בצומת החיישן). קפיצות זרם עם חזיתות של עשרות ננו-שניות מהירות ממנו בהרבה, ועד שהחוג מגיב המטען שלהן חייב לבוא מקבלים הסמוכים לעומס.'
+  remedy:
+    lesson: '17.1'
+    anchor: decoupling
+    label:
+      en: Read what decoupling does and where the target impedance comes from
+      he: קראו מה ניתוק עושה ומאין באה עכבת היעד
+
+- id: MC-dec-more-values-always-help
+  title:
+    en: Adding another capacitor value can only lower the impedance
+    he: הוספת ערך קבל נוסף יכולה רק להוריד את העכבה
+  belief:
+    en: Capacitors in parallel always have a lower impedance than any one of them, so adding small values to cover more decades is always an improvement.
+    he: לקבלים במקביל תמיד יש עכבה נמוכה מזו של כל אחד מהם, ולכן הוספת ערכים קטנים כדי לכסות יותר עשורים היא תמיד שיפור.
+  truth:
+    en: 'Between the self-resonances of two different capacitors, the larger is inductive and the smaller capacitive; together they form a parallel tank whose impedance peaks (anti-resonance). 10 uF with 4 x 1 nF peaks at about 12 ohm near 54 MHz.'
+    he: 'בין תדרי התהודה העצמית של שני קבלים שונים, הגדול השראותי והקטן קיבולי; יחד הם יוצרים מעגל תהודה מקבילי שהעכבה שלו מגיעה לשיא (תהודה נגדית). ⁦10 μF⁩ עם ⁦4 × 1 nF⁩ מגיעים לשיא של כ-⁦12 Ω⁩ סביב ⁦54 MHz⁩.'
+  remedy:
+    lesson: '17.1'
+    anchor: anti-resonance
+    label:
+      en: Swap the small parts for 1 nF in Figure 17.1b and find the anti-resonance peak
+      he: החליפו באיור 17.1ב את הרכיבים הקטנים ב-⁦1 nF⁩ ומצאו את שיא התהודה הנגדית
+
+- id: MC-dec-lower-esr-always-better
+  title:
+    en: Lower ESR is always better
+    he: ESR נמוך יותר תמיד טוב יותר
+  belief:
+    en: The lower a decoupling capacitor's ESR, the lower the rail's impedance at every frequency.
+    he: ככל שה-⁦ESR⁩ של קבל ניתוק נמוך יותר, עכבת מסילת ההזנה נמוכה יותר בכל תדר.
+  truth:
+    en: 'Low ESR deepens a single part''s notch but raises an anti-resonance peak, whose height is about X^2/(ESR1 + ESR2). Resistance in the loop damps the peak; some designs add it on purpose.'
+    he: '⁦ESR⁩ נמוך מעמיק את השקע של רכיב יחיד, אבל מגביה את שיא התהודה הנגדית, שגובהו בערך ⁦X^2/(ESR1 + ESR2)⁩. התנגדות בלולאה מרסנת את השיא; יש תכנונים שמוסיפים אותה בכוונה.'
+  remedy:
+    lesson: '17.1'
+    anchor: bank-pitfalls
+    label:
+      en: Read how ESR sets the height of an anti-resonance
+      he: קראו כיצד ה-⁦ESR⁩ קובע את גובה התהודה הנגדית
+
+- id: MC-dec-nominal-capacitance
+  title:
+    en: A ceramic capacitor has its marked value at its working voltage
+    he: לקבל קרמי יש את הערך המסומן שלו במתח העבודה
+  belief:
+    en: A 10 uF ceramic rated 6.3 V gives 10 uF (within tolerance) on a 3.3 V rail, because the rail is below its rated voltage.
+    he: קבל קרמי של ⁦10 μF⁩ בדירוג ⁦6.3 V⁩ נותן ⁦10 μF⁩ (בתוך הסבולת) על מסילה של ⁦3.3 V⁩, כי המסילה מתחת למתח הנקוב שלו.
+  truth:
+    en: 'Class II ceramics lose capacitance under DC bias well below their rating, more in small cases. In the lesson''s illustrative fit a 10 uF part keeps 3.65 uF at 3.3 V, and 2.79 uF worst case with tolerance and temperature.'
+    he: 'קבלים קרמיים מסוג II מאבדים קיבול תחת מתח ישר גם הרבה מתחת לדירוג שלהם, ויותר במארזים קטנים. בהתאמה להמחשה של השיעור רכיב של ⁦10 μF⁩ שומר על ⁦3.65 μF⁩ ב-⁦3.3 V⁩, ועל ⁦2.79 μF⁩ במקרה הגרוע עם סבולת וטמפרטורה.'
+  remedy:
+    lesson: '17.1'
+    anchor: dc-bias
+    label:
+      en: Apply 3.3 V of DC bias in Figure 17.1b and watch the low end of the band
+      he: הפעילו מתח ישר של ⁦3.3 V⁩ באיור 17.1ב וצפו בקצה הנמוך של התחום
+
+- id: MC-dec-x5r-code-covers-bias
+  title:
+    en: The X5R or X7R code guarantees the capacitance under bias
+    he: הקוד X5R או X7R מבטיח את הקיבול תחת מתח
+  belief:
+    en: An X7R capacitor stays within plus or minus 15 percent in every condition, so choosing X7R instead of X5R solves DC-bias loss.
+    he: קבל X7R נשאר בתוך ⁦±15 %⁩ בכל תנאי, ולכן בחירת X7R במקום X5R פותרת את אובדן הקיבול במתח ישר.
+  truth:
+    en: 'The code describes temperature only: X = -55 C, 5 = +85 C, 7 = +125 C, R = plus or minus 15 percent over that range. It says nothing about the voltage coefficient; a larger case or a higher voltage rating reduces DC-bias loss.'
+    he: 'הקוד מתאר טמפרטורה בלבד: ⁦X = −55 °C⁩, ⁦5 = +85 °C⁩, ⁦7 = +125 °C⁩, ⁦R = ±15 %⁩ לאורך התחום. הוא אינו אומר דבר על מקדם המתח; מארז גדול יותר או מתח נקוב גבוה יותר מקטינים את אובדן הקיבול במתח ישר.'
+  remedy:
+    lesson: '17.1'
+    anchor: class-ii-codes
+    label:
+      en: Read what the class II codes do and do not say
+      he: קראו מה הקודים של קבלים מסוג II אומרים ומה לא

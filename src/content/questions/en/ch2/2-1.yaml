@@ -1,0 +1,534 @@
+# Lesson 2.1 question bank (nodal analysis, Thévenin equivalents and loading).
+# Every number is recomputed with src/physics/circuits.ts (.scratch/th21.mts); ids, answer keys
+# and misconception tags are shared identically with the Hebrew bank.
+lang: en
+chapter: 2
+questions:
+  - id: Q-2.1-01
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      In nodal analysis you choose one node as the reference node (ground). Which statement about that choice is right?
+    choices:
+      - text: >-
+          Any node may be chosen, because only differences of node voltage enter Ohm's law; the node where most elements meet usually gives the simplest equations.
+        correct: true
+        feedback: >-
+          Right. Every resistor current is $(v_j - v_k)/R$, so adding the same constant to all node voltages changes nothing. The choice only changes which voltages you read directly, and a well-connected reference removes the most terms.
+      - text: >-
+          It must be the negative terminal of the voltage source, otherwise KCL does not hold.
+        feedback: >-
+          KCL holds at every node whatever you call zero. The source's negative terminal is a convenient choice, not a required one: picking another node only shifts every node voltage by the same constant.
+      - text: >-
+          The reference node's voltage is an unknown like the others, so a network with $N$ nodes needs $N$ equations.
+        feedback: >-
+          The reference is fixed at $0\,\mathrm{V}$ by definition, so it is not an unknown. A network with $N$ nodes has $N - 1$ unknown node voltages and $N - 1$ independent KCL equations; the KCL equation of the reference node is the sum of the others.
+      - text: >-
+          It must be a node with no voltage source attached, because an ideal source would short it.
+        feedback: >-
+          Attaching a voltage source to the reference is the best case: an ideal source from ground fixes its other node's voltage directly and removes one unknown.
+
+  - id: Q-2.1-02
+    type: numeric
+    level: basic
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      A $9\,\mathrm{V}$ source feeds one node through $3\,\mathrm{k\Omega}$. The node has $6\,\mathrm{k\Omega}$ to ground, and an ideal current source pushes $1\,\mathrm{mA}$ from ground into the node. What is the node voltage (in $\mathrm{V}$)?
+    answer: 8
+    unit: V
+    tolerance: 0.02
+    correctFeedback: >-
+      KCL with conductances: $(1/3 + 1/6)\,\mathrm{mS} \cdot v = 9/3\,\mathrm{mA} + 1\,\mathrm{mA}$, so $0.5\,v = 4$ and $v = 8.0\,\mathrm{V}$. Check: the $3\,\mathrm{k\Omega}$ resistor carries $(9 - 8)/3 = 0.33\,\mathrm{mA}$ in, the current source $1\,\mathrm{mA}$ in, and $6\,\mathrm{k\Omega}$ carries $8/6 = 1.33\,\mathrm{mA}$ out.
+    wrongFeedback: >-
+      Write KCL at the node: current in through $3\,\mathrm{k\Omega}$ plus $1\,\mathrm{mA}$ from the source equals current out through $6\,\mathrm{k\Omega}$; in conductance form, $(G_1 + G_2)v = 9\,G_1 + 1\,\mathrm{mA}$.
+    commonWrong:
+      - value: 6
+        feedback: >-
+          $6\,\mathrm{V}$ is the divider $9 \times 6/(3 + 6)$, which ignores the current source. The $1\,\mathrm{mA}$ it injects must leave through the resistors and raises the node by $1\,\mathrm{mA} \times (3\,\|\,6)\,\mathrm{k\Omega} = 2\,\mathrm{V}$.
+      - value: 4
+        feedback: >-
+          $4\,\mathrm{V}$ comes from subtracting the source current, $(3 - 1)/0.5$. The source pushes current **into** the node, so it adds to the right-hand side: $(3 + 1)/0.5 = 8\,\mathrm{V}$.
+
+  - id: Q-2.1-03
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.1-2]
+    prompt: >-
+      To find $\Rth$ by deactivating the sources of a network of resistors and independent sources, you replace each ideal voltage source and each ideal current source by what?
+    choices:
+      - text: >-
+          Each voltage source by a short circuit, each current source by an open circuit.
+        correct: true
+        feedback: >-
+          Right. A voltage source set to $0\,\mathrm{V}$ keeps zero volts across itself for any current, which is a wire; a current source set to $0\,\mathrm{A}$ passes no current at any voltage, which is a gap.
+      - text: >-
+          Each voltage source by an open circuit, each current source by a short circuit.
+        feedback: >-
+          Reversed. Opening a voltage source disconnects every resistor in series with it, so the resistance you see is too large: for the $12\,\mathrm{V}$, $4\,\mathrm{k\Omega}$, $12\,\mathrm{k\Omega}$ divider you would get $12\,\mathrm{k\Omega}$ instead of $3\,\mathrm{k\Omega}$.
+        misconception: MC-th-deactivate-open-voltage
+      - text: >-
+          Both by open circuits: removing a source is what "deactivating" means.
+        feedback: >-
+          Removing is right only for current sources. A voltage source at zero volts is a short; removing it leaves its series resistors dangling and overestimates $\Rth$.
+        misconception: MC-th-deactivate-open-voltage
+      - text: >-
+          Both by short circuits, so that no source can drive any current.
+        feedback: >-
+          Shorting a current source forces its two nodes together, which is not a source at zero current: it changes the network's resistance. A current source at zero is an open.
+
+  - id: Q-2.1-04
+    type: numeric
+    level: basic
+    objectives: [OBJ-2.1-2]
+    prompt: >-
+      A $12\,\mathrm{V}$ source drives $R_1 = 4\,\mathrm{k\Omega}$ in series, and the output is taken across $R_2 = 12\,\mathrm{k\Omega}$. What is the Thévenin resistance seen at the output (in $\mathrm{k\Omega}$)?
+    answer: 3
+    unit: kΩ
+    tolerance: 0.02
+    correctFeedback: >-
+      Short the source: $R_1$ and $R_2$ then both run from the output to ground, so $\Rth = R_1 \,\|\, R_2 = (4 \times 12)/(4 + 12) = 3.0\,\mathrm{k\Omega}$. Check: $\Vth = 9\,\mathrm{V}$ and $I_{\mathrm{sc}} = 12/4 = 3\,\mathrm{mA}$ give $9/3 = 3\,\mathrm{k\Omega}$.
+    wrongFeedback: >-
+      Set the source to zero (a short) and find the resistance between the output and ground.
+    commonWrong:
+      - value: 12
+        feedback: >-
+          $12\,\mathrm{k\Omega}$ is $R_2$ alone, what you see after **removing** the source: $R_1$ is then left hanging. A zeroed voltage source is a short, which puts $R_1$ in parallel with $R_2$: $3\,\mathrm{k\Omega}$.
+        misconception: MC-th-deactivate-open-voltage
+      - value: 16
+        feedback: >-
+          $16\,\mathrm{k\Omega} = R_1 + R_2$ is the resistance the source sees, not the output. Seen from the output with the source shorted, the two resistors are in parallel.
+
+  - id: Q-2.1-05
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.1-3]
+    prompt: >-
+      A sensor divider reads $9.00\,\mathrm{V}$ on a $10\,\mathrm{M\Omega}$ multimeter. Connected to an amplifier input of $3\,\mathrm{k\Omega}$, the same node sits at $4.5\,\mathrm{V}$. What is the most likely explanation?
+    choices:
+      - text: >-
+          The divider has a Thévenin resistance of about $3\,\mathrm{k\Omega}$; the amplifier input loads it, and the voltage halves because its input resistance equals $\Rth$.
+        correct: true
+        feedback: >-
+          Right. $V = \Vth\,\RL/(\Rth + \RL)$: the multimeter ($\RL \gg \Rth$) shows $\Vth = 9\,\mathrm{V}$; the $3\,\mathrm{k\Omega}$ input gets $9 \times 3/(3 + 3) = 4.5\,\mathrm{V}$. Both readings are correct for their loads.
+      - text: >-
+          The amplifier is faulty, because the divider's output voltage is fixed by its resistor ratio.
+        feedback: >-
+          The ratio fixes only the open-circuit voltage. Any load draws current through the divider's Thévenin resistance, and the voltage drops by $\Rth/(\Rth + \RL)$, here half.
+        misconception: MC-th-unloaded-reading
+      - text: >-
+          The multimeter is wrong: a $10\,\mathrm{M\Omega}$ input adds its own voltage to the node.
+        feedback: >-
+          A passive meter cannot add voltage. Its high input resistance is exactly what makes it show the open-circuit voltage, $\Vth$.
+      - text: >-
+          One of the divider resistors changed value when the amplifier was connected.
+        feedback: >-
+          Nothing needs to change. The same two resistors give $9\,\mathrm{V}$ open-circuit and $4.5\,\mathrm{V}$ into a load equal to their Thévenin resistance.
+        misconception: MC-th-unloaded-reading
+
+  - id: Q-2.1-06
+    type: numeric
+    level: basic
+    objectives: [OBJ-2.1-3]
+    prompt: >-
+      A source has $\Vth = 9\,\mathrm{V}$ and $\Rth = 3\,\mathrm{k\Omega}$. What voltage does a $6\,\mathrm{k\Omega}$ load receive (in $\mathrm{V}$)?
+    answer: 6
+    unit: V
+    tolerance: 0.02
+    correctFeedback: >-
+      $I = 9/(3 + 6) = 1.0\,\mathrm{mA}$ and $V = 1.0 \times 6 = 6.0\,\mathrm{V}$, or directly $V = 9 \times 6/9 = 6.0\,\mathrm{V}$. The other $3\,\mathrm{V}$ drops across $\Rth$.
+    wrongFeedback: >-
+      The load and $\Rth$ form a series loop: $V = \Vth\,\RL/(\Rth + \RL)$.
+    commonWrong:
+      - value: 9
+        feedback: >-
+          $9\,\mathrm{V}$ is the open-circuit voltage. With a load, current flows through $\Rth$ and the terminal voltage drops to $9 \times 6/(3 + 6) = 6\,\mathrm{V}$.
+        misconception: MC-th-unloaded-reading
+      - value: 3
+        feedback: >-
+          $3\,\mathrm{V}$ is the drop across $\Rth$, not the voltage across the load. The load gets the rest: $9 - 3 = 6\,\mathrm{V}$.
+
+  - id: Q-2.1-07
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.1-4]
+    prompt: >-
+      A source with Thévenin resistance $\Rth$ delivers the most power to a load when $\RL = \Rth$. What is the efficiency, the fraction of the power produced by the equivalent source that reaches the load, at that point?
+    choices:
+      - text: >-
+          $50\,\%$: the same current flows through $\Rth$ and $\RL$, and the two are equal, so they dissipate equal power.
+        correct: true
+        feedback: >-
+          Right. $\eta = \RL/(\Rth + \RL) = 1/2$. Maximum power and maximum efficiency are different goals: efficiency rises toward $100\,\%$ only as $\RL \gg \Rth$.
+      - text: >-
+          Close to $100\,\%$, because the source is working at its best.
+        feedback: >-
+          "Most power out" is not "least power wasted". At the match, exactly as much power heats $\Rth$ as reaches the load: $\eta = 50\,\%$.
+        misconception: MC-th-max-power-max-efficiency
+      - text: >-
+          $25\,\%$, because $P_{\max} = \Vth^2/(4\Rth)$ has a factor of four.
+        feedback: >-
+          The source produces $\Vth I = \Vth^2/(2\Rth)$ at the match, and the load takes $\Vth^2/(4\Rth)$ of it: half, not a quarter.
+      - text: >-
+          It depends on $\Vth$: a larger voltage gives a higher efficiency.
+        feedback: >-
+          $\eta = \RL/(\Rth + \RL)$ contains no voltage at all. It is a ratio of resistances, $50\,\%$ at the match for any $\Vth$.
+
+  - id: Q-2.1-08
+    type: numeric
+    level: basic
+    objectives: [OBJ-2.1-4]
+    prompt: >-
+      What is the largest power (in $\mathrm{mW}$) that a source with $\Vth = 9\,\mathrm{V}$ and $\Rth = 3\,\mathrm{k\Omega}$ can deliver to a resistive load?
+    answer: 6.75
+    unit: mW
+    tolerance: 0.02
+    correctFeedback: >-
+      At $\RL = \Rth = 3\,\mathrm{k\Omega}$: $P_{\max} = \Vth^2/(4\Rth) = 81/12\,000 = 6.75\,\mathrm{mW}$ ($V = 4.5\,\mathrm{V}$, $I = 1.5\,\mathrm{mA}$).
+    wrongFeedback: >-
+      Maximum power is reached at $\RL = \Rth$, where $V = \Vth/2$ and $I = \Vth/(2\Rth)$.
+    commonWrong:
+      - value: 27
+        feedback: >-
+          $27\,\mathrm{mW} = \Vth^2/\Rth$ is the power $\Rth$ would dissipate with the full $9\,\mathrm{V}$ across it (a short circuit). At the match the load has only $\Vth/2$: $P = (4.5)^2/3\,\mathrm{k\Omega} = 6.75\,\mathrm{mW}$.
+      - value: 13.5
+        feedback: >-
+          $13.5\,\mathrm{mW} = \Vth^2/(2\Rth)$ is the total power the source produces at the match; only half of it reaches the load.
+
+  - id: Q-2.1-09
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      Nodes 1 and 2 of a network are joined by an ideal $5\,\mathrm{V}$ source with no series resistance; neither node is the reference. How do you write the nodal equations for these two nodes?
+    choices:
+      - text: >-
+          One KCL equation for a supernode enclosing both nodes and the source, plus the constraint $v_2 - v_1 = 5\,\mathrm{V}$.
+        correct: true
+        feedback: >-
+          Right. Two unknowns, two equations, and the source's unknown current never has to be written down.
+      - text: >-
+          Two ordinary KCL equations, one at each node, taking the source current as $5\,\mathrm{V}/0\,\Omega$.
+        feedback: >-
+          $5/0$ has no value: an ideal source has no resistance from which its current could follow. Its current is set by the rest of the circuit.
+        misconception: MC-th-source-current-known
+      - text: >-
+          Two ordinary KCL equations with zero current in the source, since an ideal voltage source only sets a voltage.
+        feedback: >-
+          Setting a voltage does not mean carrying no current. In worked example 2 the source carries $5\,\mathrm{mA}$; leaving it out of KCL gives wrong node voltages.
+        misconception: MC-th-source-current-known
+    reasonPrompt: >-
+      Why does this work?
+    reasons:
+      - text: >-
+          The source's current is an extra unknown that appears with opposite signs at nodes 1 and 2, so adding their KCL equations cancels it; the constraint replaces the lost equation.
+        correct: true
+        feedback: >-
+          Exactly. The supernode equation is the sum of the two nodal equations, and the source current, leaving one node and entering the other, drops out.
+      - text: >-
+          An ideal voltage source draws no current, so its nodes can be treated as one.
+        feedback: >-
+          The source does carry current; the two nodes are also not one (they differ by $5\,\mathrm{V}$). The current cancels from the sum of the two KCL equations, it is not zero.
+        misconception: MC-th-source-current-known
+      - text: >-
+          The supernode equation is needed only when the source's voltage is unknown.
+        feedback: >-
+          The voltage is known; it is the current that is unknown. That is exactly why KCL cannot be written at each node separately.
+
+  - id: Q-2.1-10
+    type: numeric
+    level: mid
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      A $9\,\mathrm{V}$ source feeds node 1 through $3\,\mathrm{k\Omega}$. Node 1 has $6\,\mathrm{k\Omega}$ to ground and $2\,\mathrm{k\Omega}$ to node 2; node 2 has $4\,\mathrm{k\Omega}$ to ground. What is $v_2$ (in $\mathrm{V}$)?
+    answer: 3
+    unit: V
+    tolerance: 0.02
+    correctFeedback: >-
+      In $\mathrm{mS}$: node 1, $(1/3 + 1/6 + 1/2)\,v_1 - 0.5\,v_2 = 3$, i.e. $v_1 - 0.5\,v_2 = 3$; node 2, $-0.5\,v_1 + 0.75\,v_2 = 0$, so $v_1 = 1.5\,v_2$. Then $v_2 = 3.0\,\mathrm{V}$ and $v_1 = 4.5\,\mathrm{V}$.
+    wrongFeedback: >-
+      Write KCL at both nodes and solve the $2 \times 2$ system; the second divider loads the first, so they cannot be computed one after the other.
+    commonWrong:
+      - value: 4
+        feedback: >-
+          $4\,\mathrm{V}$ chains two unloaded dividers: $v_1 = 9 \times 6/9 = 6\,\mathrm{V}$, then $6 \times 4/6 = 4\,\mathrm{V}$. But the $2 + 4\,\mathrm{k\Omega}$ branch loads node 1 down to $4.5\,\mathrm{V}$, and $v_2 = 4.5 \times 4/6 = 3\,\mathrm{V}$.
+        misconception: MC-th-unloaded-reading
+      - value: 4.5
+        feedback: >-
+          $4.5\,\mathrm{V}$ is $v_1$. Node 2 sits below it by the drop across $2\,\mathrm{k\Omega}$: $v_2 = 4.5 \times 4/(2 + 4) = 3\,\mathrm{V}$.
+
+  - id: Q-2.1-11
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.1-2]
+    prompt: >-
+      A linear network of resistors and sources is replaced by its Thévenin equivalent ($\Vth$ in series with $\Rth$) as seen from terminals a–b. Which statements are true?
+    choices:
+      - text: >-
+          $\Rth = V_{\mathrm{oc}}/I_{\mathrm{sc}}$, and the Norton equivalent is $I_{\mathrm{sc}}$ in parallel with the same $\Rth$.
+        correct: true
+        feedback: >-
+          True. The terminal line $V = \Vth - I\Rth$ meets the axes at $V_{\mathrm{oc}}$ and $I_{\mathrm{sc}}$; both forms describe that one line.
+      - text: >-
+          For any load connected to a–b, the equivalent gives the same load voltage and current as the original network.
+        correct: true
+        feedback: >-
+          True. That is the content of the theorem: same terminal line, same crossing with any load line.
+      - text: >-
+          The power dissipated in $\Rth$ equals the power dissipated inside the original network.
+        feedback: >-
+          False. The equivalent is exact only at the terminals. With no load, the $12\,\mathrm{V}$/$4\,\mathrm{k\Omega}$/$12\,\mathrm{k\Omega}$ divider dissipates $9\,\mathrm{mW}$, its equivalent nothing.
+        misconception: MC-th-equivalent-inside
+      - text: >-
+          The current in a resistor inside the network can be read from the current in $\Rth$.
+        feedback: >-
+          False. $\Rth$ is not any physical resistor of the network; to find internal currents, go back to the network (for example with nodal analysis).
+        misconception: MC-th-equivalent-inside
+
+  - id: Q-2.1-12
+    type: numeric
+    level: mid
+    objectives: [OBJ-2.1-2]
+    prompt: >-
+      A two-terminal network measures $V_{\mathrm{oc}} = 7.5\,\mathrm{V}$ with nothing connected and $I_{\mathrm{sc}} = 2.5\,\mathrm{mA}$ through an ammeter of negligible resistance. What is its Thévenin resistance (in $\mathrm{k\Omega}$)?
+    answer: 3
+    unit: kΩ
+    tolerance: 0.02
+    correctFeedback: >-
+      $\Rth = V_{\mathrm{oc}}/I_{\mathrm{sc}} = 7.5\,\mathrm{V}/2.5\,\mathrm{mA} = 3.0\,\mathrm{k\Omega}$. The Thévenin form is $7.5\,\mathrm{V}$ behind $3\,\mathrm{k\Omega}$; the Norton form $2.5\,\mathrm{mA}$ in parallel with $3\,\mathrm{k\Omega}$.
+    wrongFeedback: >-
+      The terminal line passes through $(0, V_{\mathrm{oc}})$ and $(I_{\mathrm{sc}}, 0)$; its slope is $-\Rth$.
+    commonWrong:
+      - value: 18.75
+        feedback: >-
+          $18.75$ is the product $V_{\mathrm{oc}} I_{\mathrm{sc}}$ (in $\mathrm{mW}$), not a resistance. Divide: $\Rth = V_{\mathrm{oc}}/I_{\mathrm{sc}}$.
+      - value: 0.333
+        feedback: >-
+          $0.333$ is $I_{\mathrm{sc}}/V_{\mathrm{oc}}$ in $\mathrm{mS}$, the Norton conductance. Its reciprocal is $\Rth = 3\,\mathrm{k\Omega}$.
+
+  - id: Q-2.1-13
+    type: rank
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.1-3]
+    prompt: >-
+      The same source ($\Vth$, $\Rth$) is connected to five different loads. Rank them by the voltage across the load, from **largest** to **smallest**.
+    items:
+      - id: open
+        label: >-
+          No load (open terminals)
+      - id: ten
+        label: >-
+          $\RL = 10\,\Rth$
+      - id: match
+        label: >-
+          $\RL = \Rth$
+      - id: half
+        label: >-
+          $\RL = \Rth/2$
+      - id: short
+        label: >-
+          A wire across the terminals ($\RL = 0$)
+    order:
+      - open
+      - ten
+      - match
+      - half
+      - short
+    correctFeedback: >-
+      Right. $V/\Vth = \RL/(\Rth + \RL)$ rises monotonically with $\RL$: $1$, $10/11 = 0.909$, $1/2$, $1/3$, $0$.
+    wrongFeedback: >-
+      Evaluate $V/\Vth = \RL/(\Rth + \RL)$ for each load: the larger the load resistance, the closer the voltage to $\Vth$.
+
+  - id: Q-2.1-14
+    type: numeric
+    level: mid
+    objectives: [OBJ-2.1-3]
+    prompt: >-
+      A designer follows the rule "the input resistance should be at least ten times the source's Thévenin resistance" and uses exactly $\RL = 10\,\Rth$. By what percentage is the measured voltage below the open-circuit voltage?
+    answer: 9.09
+    unit: '%'
+    tolerance: 0.02
+    correctFeedback: >-
+      Loading error $= \Rth/(\Rth + \RL) = 1/(1 + 10) = 1/11 = 9.09\,\%$. For $1\,\%$ the input must be $99\,\Rth$; for $0.1\,\%$, $999\,\Rth$.
+    wrongFeedback: >-
+      The error is $(\Vth - V)/\Vth = \Rth/(\Rth + \RL)$; put $\RL = 10\,\Rth$.
+    commonWrong:
+      - value: 10
+        feedback: >-
+          $10\,\%$ is $\Rth/\RL$; the load and $\Rth$ are in series, so the denominator is $\Rth + \RL = 11\,\Rth$: $1/11 = 9.09\,\%$.
+      - value: 90.9
+        feedback: >-
+          $90.9\,\%$ is the fraction of $\Vth$ the load receives, $10/11$. The error is the rest, $9.09\,\%$.
+
+  - id: Q-2.1-15
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.1-4]
+    prompt: >-
+      A sensor stage has an output resistance of $1\,\mathrm{k\Omega}$. For the next stage's input resistance, a designer can choose $1\,\mathrm{k\Omega}$ or $100\,\mathrm{k\Omega}$. Which is the better design for passing the signal on?
+    choices:
+      - text: >-
+          $100\,\mathrm{k\Omega}$: the next stage receives $99\,\%$ of the signal voltage.
+        correct: true
+        feedback: >-
+          Right. $100/(1 + 100) = 99.0\,\%$ of $\Vth$, against $50\,\%$ with $1\,\mathrm{k\Omega}$.
+      - text: >-
+          $1\,\mathrm{k\Omega}$: matching the input to the source's resistance always gives the best transfer.
+        feedback: >-
+          Matching maximises **power**, and halves the voltage. Between signal stages the voltage carries the information.
+        misconception: MC-th-max-power-is-best
+      - text: >-
+          It makes no difference, since the sensor sets the signal voltage.
+        feedback: >-
+          The sensor sets the open-circuit voltage; the received voltage depends on the ratio of the input resistance to the output resistance.
+        misconception: MC-th-unloaded-reading
+    reasonPrompt: >-
+      And the reason?
+    reasons:
+      - text: >-
+          The received voltage is $\Vth\,\RL/(\Rth + \RL)$, which approaches $\Vth$ only when $\RL \gg \Rth$; maximum power ($\RL = \Rth$) comes at half the voltage and $50\,\%$ efficiency.
+        correct: true
+        feedback: >-
+          Exactly: voltage transfer wants $\RL \gg \Rth$, and so does efficiency.
+      - text: >-
+          A matched input delivers the most power, and more power always means a cleaner signal.
+        feedback: >-
+          A signal stage needs voltage, not power: a voltage amplifier's input draws almost nothing by design.
+        misconception: MC-th-max-power-is-best
+      - text: >-
+          At the matched load the efficiency is highest, so less of the signal is lost.
+        feedback: >-
+          At the match the efficiency is exactly $50\,\%$; it rises toward $100\,\%$ only for $\RL \gg \Rth$.
+        misconception: MC-th-max-power-max-efficiency
+
+  - id: Q-2.1-16
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      Node 1 has $2\,\mathrm{k\Omega}$ to ground and receives $4\,\mathrm{mA}$ from an ideal current source. Node 2 has $6\,\mathrm{k\Omega}$ to ground. An ideal $4\,\mathrm{V}$ source joins the nodes with its positive terminal at node 2, and a $3\,\mathrm{k\Omega}$ resistor is connected in parallel with that source. What is $v_2$ (in $\mathrm{V}$)?
+    answer: 9
+    unit: V
+    tolerance: 0.02
+    correctFeedback: >-
+      Supernode: $v_1/2 + v_2/6 = 4$ with $v_2 = v_1 + 4$, so $3v_1 + v_1 + 4 = 24$, $v_1 = 5.0\,\mathrm{V}$ and $v_2 = 9.0\,\mathrm{V}$. The $3\,\mathrm{k\Omega}$ resistor lies inside the supernode and cancels; it carries $4/3 = 1.33\,\mathrm{mA}$ from node 2 to node 1, and the source carries $1.5 + 1.33 = 2.83\,\mathrm{mA}$.
+    wrongFeedback: >-
+      Enclose both nodes and the source in a supernode: one KCL equation for the currents leaving through $2\,\mathrm{k\Omega}$ and $6\,\mathrm{k\Omega}$, plus $v_2 = v_1 + 4$.
+    commonWrong:
+      - value: 4.36
+        feedback: >-
+          $4.36\,\mathrm{V}$ comes from writing KCL at each node with no current in the voltage source (and then dropping its constraint). The source carries $2.83\,\mathrm{mA}$; use the supernode.
+        misconception: MC-th-source-current-known
+      - value: 3
+        feedback: >-
+          $3\,\mathrm{V}$ uses $v_2 = v_1 - 4$. The positive terminal is at node 2, so node 2 is $4\,\mathrm{V}$ **above** node 1.
+
+  - id: Q-2.1-17
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-2.1-3]
+    prompt: >-
+      A battery-sense divider is $1\,\mathrm{M\Omega}$ from the cell to the node and $330\,\mathrm{k\Omega}$ from the node to ground. The cell is at $3.70\,\mathrm{V}$. What does an instrument with $2\,\mathrm{M\Omega}$ input resistance read at the node (in $\mathrm{V}$)?
+    answer: 0.817
+    unit: V
+    tolerance: 0.02
+    correctFeedback: >-
+      $\Vth = 3.70 \times 330/1330 = 0.918\,\mathrm{V}$, $\Rth = 1\,\mathrm{M\Omega} \,\|\, 330\,\mathrm{k\Omega} = 248\,\mathrm{k\Omega}$. Then $V = 0.918 \times 2/(2 + 0.248) = 0.817\,\mathrm{V}$, $11\,\%$ low.
+    wrongFeedback: >-
+      Find the divider's Thévenin equivalent and put the $2\,\mathrm{M\Omega}$ input across it as a load.
+    commonWrong:
+      - value: 0.918
+        feedback: >-
+          $0.918\,\mathrm{V}$ is the open-circuit voltage. The $2\,\mathrm{M\Omega}$ input is only eight times $\Rth = 248\,\mathrm{k\Omega}$ and pulls the node down by $\Rth/(\Rth + \RL) = 11\,\%$.
+        misconception: MC-th-unloaded-reading
+      - value: 0.551
+        feedback: >-
+          $0.551\,\mathrm{V}$ uses $\Rth = 1.33\,\mathrm{M\Omega}$, the series sum. With the cell shorted, the two resistors are in parallel: $248\,\mathrm{k\Omega}$.
+
+  - id: Q-2.1-18
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-2.1-4]
+    prompt: >-
+      A source has $\Vth = 9\,\mathrm{V}$ and $\Rth = 3\,\mathrm{k\Omega}$. You choose the load so that the efficiency is exactly $90\,\%$. How much power (in $\mathrm{mW}$) does the load receive?
+    answer: 2.43
+    unit: mW
+    tolerance: 0.02
+    correctFeedback: >-
+      $\eta = \RL/(\Rth + \RL) = 0.9$ gives $\RL = 9\,\Rth = 27\,\mathrm{k\Omega}$. Then $I = 9/30 = 0.3\,\mathrm{mA}$ and $P = 0.3^2 \times 27 = 2.43\,\mathrm{mW}$, $36\,\%$ of $P_{\max} = 6.75\,\mathrm{mW}$.
+    wrongFeedback: >-
+      Solve $\eta = \RL/(\Rth + \RL)$ for $\RL$, then $P = \Vth^2\RL/(\Rth + \RL)^2$.
+    commonWrong:
+      - value: 6.75
+        feedback: >-
+          $6.75\,\mathrm{mW}$ is $P_{\max}$, reached at $\RL = \Rth$, where the efficiency is $50\,\%$, not $90\,\%$.
+        misconception: MC-th-max-power-max-efficiency
+      - value: 0.27
+        feedback: >-
+          $0.27\,\mathrm{mW}$ is the power lost in $\Rth$, $I^2\Rth$. The load receives nine times that: $2.43\,\mathrm{mW}$.
+      - value: 2.7
+        feedback: >-
+          $2.7\,\mathrm{mW} = \Vth I$ is the total power the equivalent source produces; $90\,\%$ of it, $2.43\,\mathrm{mW}$, reaches the load.
+
+  - id: Q-2.1-19
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-2.1-2]
+    prompt: >-
+      You need the Thévenin resistance of a powered circuit board at one of its outputs, and you cannot switch off or remove its sources. Which measurement gives $\Rth$ correctly?
+    choices:
+      - text: >-
+          Measure the open-circuit voltage with a high-resistance voltmeter, then the voltage with a known load resistor across the output; $\Rth$ follows from the two points on the terminal line.
+        correct: true
+        feedback: >-
+          Right. $\Rth = \RL(V_{\mathrm{oc}}/V_{\mathrm{L}} - 1)$; with $\RL$ chosen near the expected $\Rth$ the result is least sensitive to measurement errors (and if $V_{\mathrm{L}} = V_{\mathrm{oc}}/2$, $\RL = \Rth$ directly).
+      - text: >-
+          Connect an ohmmeter across the output with the board powered.
+        feedback: >-
+          An ohmmeter injects its own small current and assumes the only voltage is the one it produces; the board's sources corrupt the reading and can damage the meter. An ohmmeter measures $\Rth$ only with the sources deactivated.
+      - text: >-
+          Short the output through an ammeter: $\Rth = V_{\mathrm{oc}}/I_{\mathrm{sc}}$ is always safe and exact.
+        feedback: >-
+          The formula is right but the experiment is not always safe: a stiff source (small $\Rth$) can deliver a destructive short-circuit current, and a real output may limit or shut down, so $I_{\mathrm{sc}}$ would not lie on the linear terminal line.
+      - text: >-
+          Remove every voltage source from the board and measure the resistance at the output.
+        feedback: >-
+          Even when allowed, removing a voltage source leaves an open where a short belongs, and the measured resistance is too large.
+        misconception: MC-th-deactivate-open-voltage
+
+  - id: Q-2.1-20
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-2.1-4]
+    prompt: >-
+      A radio receiver's antenna input is designed as a matched $50\,\Omega$ system, while the same product's sensor front end is designed with input resistances hundreds of times its sources' resistances. Why the difference?
+    choices:
+      - text: >-
+          At radio frequency, a mismatched line reflects part of the wave and the received signal is tiny, so extracting the most power justifies $50\,\%$ efficiency; at the sensor, voltage is the signal and wants $\RL \gg \Rth$.
+        correct: true
+        feedback: >-
+          Right. Matching is a deliberate choice where reflections and weak signals rule; elsewhere voltage transfer and efficiency both favour $\RL \gg \Rth$.
+      - text: >-
+          Matching maximises efficiency, which matters for the battery-powered radio.
+        feedback: >-
+          At the match the efficiency is $50\,\%$, the worst point of the useful range. The radio accepts that to get the most power from a weak, fixed source.
+        misconception: MC-th-max-power-max-efficiency
+      - text: >-
+          Both should be matched; the sensor front end is a design error.
+        feedback: >-
+          Matching the sensor would halve its signal voltage and load it heavily. For a signal carried as a voltage, $\RL \gg \Rth$ is right.
+        misconception: MC-th-max-power-is-best
+      - text: >-
+          The antenna has no Thévenin resistance, so matching does not change its voltage.
+        feedback: >-
+          A receiving antenna does have a source resistance (mainly its radiation resistance, about $73\,\Omega$ for a half-wave dipole); that is what the receiver input is matched to.

@@ -1,0 +1,50 @@
+---
+lang: en
+chapter: 2
+title: 'Module 2 in one page: nodal analysis, Thévenin equivalents and loading'
+---
+
+## The big idea
+
+Any resistive network is solved by giving every node except one reference a voltage and writing Kirchhoff's current law at each, which turns the network into one linear system $\mathbf{G}\mathbf{v} = \mathbf{i}$ whose conductance matrix you write by inspection. Seen from two terminals, the same network is nothing more than a straight line, $V = \Vth - I\Rth$: one source and one resistor that predict everything any load can observe. The Thévenin resistance is the number that matters when circuits are connected. It decides how far the voltage sags under a load ($\Rth/(\Rth + \RL)$), why a multimeter and a low-resistance input disagree about the same node, and why maximum power transfer ($\RL = \Rth$, $50\,\%$ efficiency) is the exception in electronics: signal stages and power systems both work at $\RL \gg \Rth$, and matching is chosen on purpose only at radio frequency.
+
+## What to remember
+
+<Formula tex="\mathbf{G}\,\mathbf{v} = \mathbf{i}, \qquad \mathbf{G}_{kk} = G_{k0} + \sum_{j \ne k} G_{kj}, \qquad \mathbf{G}_{kj} = -G_{kj} \;\; (j \ne k)" label="Node-voltage equations written by inspection" />
+
+<Formula tex="V = \Vth - I\,\Rth, \qquad \Vth = V_{\mathrm{oc}}, \qquad \Rth = \frac{V_{\mathrm{oc}}}{I_{\mathrm{sc}}}" label="Thévenin's theorem: the terminal line of a linear two-terminal network" />
+
+<Formula tex="\Vth = \Ino\,\Rth, \qquad \Ino = \frac{\Vth}{\Rth}" label="Thévenin–Norton conversion" />
+
+<Formula tex="I = \frac{\Vth}{\Rth + \RL}, \qquad V = \Vth\,\frac{\RL}{\Rth + \RL}, \qquad \frac{\Vth - V}{\Vth} = \frac{\Rth}{\Rth + \RL}" label="Operating point of a load and the relative loading error" />
+
+<Formula tex="\RL = \Rth, \qquad P_{\max} = \frac{\Vth^2}{4\Rth}, \qquad \eta = \frac{\RL}{\Rth + \RL} = \frac{1}{2}" label="Maximum power transfer and its efficiency" />
+
+- **A floating voltage source makes a supernode:** its current is not set by its voltage, so enclose both of its nodes, write one KCL equation for the enclosure and add the constraint $v_b - v_a = V_{\mathrm{s}}$; find the source's current afterwards. See <LessonLink id="2.1" anchor="ex-2-1-2">the supernode example</LessonLink>.
+- **Three ways to $\Rth$:** $V_{\mathrm{oc}}/I_{\mathrm{sc}}$; deactivation (voltage sources shorted, current sources opened); or a test source, the method that still works with dependent sources. In the lab, a load that halves the open-circuit voltage equals $\Rth$. See <LessonLink id="2.1" anchor="half-voltage">the half-voltage step</LessonLink>.
+- **The equivalent is exact at the terminals only:** it predicts the voltage, current and power of any load, but not the currents or the power dissipated inside the network. See <LessonLink id="2.1" anchor="equivalent">network versus equivalent</LessonLink>.
+- **Rules of thumb with their prices:** $\RL = 10\,\Rth$ costs $1/11 \approx 9.1\,\%$; $1\,\%$ needs $99\,\Rth$, $0.1\,\%$ needs $999\,\Rth$. A high-resistance divider (the product's $248\,\mathrm{k\Omega}$ battery sense) needs a capacitor or a buffer at the ADC. See <LessonLink id="2.1" anchor="battery-sense">the battery-sense divider</LessonLink>.
+
+## Common mistakes
+
+- **"The voltage a meter shows is the voltage any load gets."** A $10\,\mathrm{M\Omega}$ meter shows (almost) the open-circuit voltage; a load gets $\Vth\RL/(\Rth + \RL)$. The thermistor divider reads $1.65\,\mathrm{V}$ on the meter and $1.10\,\mathrm{V}$ into a $10\,\mathrm{k\Omega}$ input. See <LessonLink id="2.1" anchor="battery-sense">loading a high-resistance divider</LessonLink>.
+- **Removing a voltage source to find $\Rth$.** A voltage source at zero volts is a short; only a current source at zero is an open. Removing the source of a $4\,\mathrm{k\Omega}$/$12\,\mathrm{k\Omega}$ divider gives $12\,\mathrm{k\Omega}$ instead of $3\,\mathrm{k\Omega}$. See <LessonLink id="2.1" anchor="derive">the three ways to find $\Rth$</LessonLink>.
+- **Writing a current for an ideal voltage source from its voltage.** Its current is whatever the circuit needs; use a supernode. See <LessonLink id="2.1" anchor="ex-2-1-2">the supernode example</LessonLink>.
+- **"Maximum power transfer is maximum efficiency."** At $\RL = \Rth$ the efficiency is exactly $50\,\%$. See <LessonLink id="2.1" anchor="max-power">the matched load</LessonLink>.
+- **"A good design matches every load to its source."** Matching halves the signal voltage and wastes half the power; signal and power design want $\RL \gg \Rth$, and more power comes from lowering $\Rth$. See <LessonLink id="2.1" anchor="ten-times">ten times the Thévenin resistance</LessonLink>.
+
+## How to solve
+
+1. **Nodal analysis:** pick the reference where most elements meet; convert each voltage source with a series resistor into a current $V/R$ in parallel with $R$; mark supernodes for floating ideal sources; write $\mathbf{G}$ by inspection (sum of touching conductances on the diagonal, minus the joining conductance off it) and the injected currents on the right; solve, then get branch currents from $(v_j - v_k)/R$.
+2. **Check every nodal solution:** KCL at each node, and power supplied by the sources equals power dissipated in the resistors.
+3. **Thévenin and Norton:** find $V_{\mathrm{oc}}$ with the load removed; find $\Rth$ by deactivation or as $V_{\mathrm{oc}}/I_{\mathrm{sc}}$, and do both when you can, since agreement is the check; then $\Ino = \Vth/\Rth$.
+4. **Loading questions:** compare $\RL$ with $\Rth$ first; the error is $\Rth/(\Rth + \RL)$, the required input resistance for an error $\varepsilon$ is $\Rth(1/\varepsilon - 1)$. From two loaded measurements, $\Rth = (V_1 - V_2)/(I_2 - I_1)$.
+5. **Power questions:** write $x = \RL/\Rth$; then $P/P_{\max} = 4x/(1 + x)^2$ and $\eta = x/(1 + x)$. Check the limits $x \to 0$, $x = 1$, $x \to \infty$ and the $x \leftrightarrow 1/x$ symmetry of the power (see <LessonLink id="2.1" anchor="loading-and-power">loading and maximum power</LessonLink>).
+
+## Checklist before an exam
+
+- I can write the node-voltage equations of a network by inspection, including a supernode, and solve a $2 \times 2$ or $3 \times 3$ system for every node voltage and branch current.
+- I can explain why there are $N - 1$ equations, why $\mathbf{G}$ is symmetric, and why a floating part makes it singular.
+- I can find $\Vth$, $\Rth$ and $\Ino$ by open-circuit voltage, short-circuit current and source deactivation, and convert between Thévenin and Norton.
+- I can predict the voltage, current and power of any load from the equivalent, draw the terminal line and load line, and explain why an unloaded measurement differs from a loaded one.
+- I can derive $\RL = \Rth$, $P_{\max} = \Vth^2/(4\Rth)$ and $\eta = 50\,\%$, and explain why designs work at $\RL \gg \Rth$ except at radio frequency.
