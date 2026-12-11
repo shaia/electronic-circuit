@@ -1,0 +1,15 @@
+---
+/**
+ * "On the product": the closing section of every Part B (practice) lesson. It applies the lesson to
+ * the course's running product, the battery-powered sensor node, as a design decision an engineer
+ * would actually write down: the requirement, the choice, the numbers that justify it, and what to
+ * check on the bench. lint-content requires it in practice lessons, between the examples and Check.
+ */
+import Block from './Block.astro';
+interface Props {
+  title?: string;
+  id?: string;
+}
+---
+
+<Block kind="product" {...Astro.props}><slot /></Block>

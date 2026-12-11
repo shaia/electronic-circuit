@@ -1,0 +1,117 @@
+/* "Living book" design tokens: paper, ink, a rust accent and a handwriting blue, shared with the sibling courses.
+   The circuit colour code below has the same meaning in every figure, in both themes.
+   A meaning is never colour-only: every coloured mark also carries a label or a glyph. */
+
+:root {
+  color-scheme: light;
+
+  --desk: #c9c0b1;
+  --desk-2: #b9b0a2;
+  --paper: #fbf7ee;
+  --paper-2: #f3ecdd;
+  --paper-3: #e9e1cf;
+  --paper-edge: rgba(28, 36, 51, 0.1);
+  --ink: #1c2433;
+  --ink-2: rgba(28, 36, 51, 0.68);
+  --ink-3: rgba(28, 36, 51, 0.42);
+  --rule: rgba(28, 36, 51, 0.14);
+  --accent: #9a3b2a;
+  --accent-soft: rgba(154, 59, 42, 0.12);
+  --hand: #273463;
+  --ok: #2f7a4a;
+  --ok-soft: rgba(47, 122, 74, 0.12);
+  --bad: #b3362a;
+  --bad-soft: rgba(179, 54, 42, 0.1);
+
+  /* circuit colour code: voltage (node potential, the source), current (flow), signal (a measured or
+     plotted response), power (supply rails, dissipation), ground (reference), load (what the circuit
+     drives), parasitic (the hidden R, L and C of real parts) */
+  --voltage: #c8372d;
+  --current: #b07a06;
+  --signal: #2f55b4;
+  --power: #1f8a5b;
+  --ground: #6b6f7a;
+  --load: #7a5aa6;
+  --parasitic: #d9622a;
+
+  --glass: rgba(251, 247, 238, 0.78);
+  --glass-edge: rgba(255, 255, 255, 0.55);
+  --shadow-page: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 18px 40px -18px rgba(40, 30, 20, 0.45);
+  --shadow-card: 0 10px 28px -12px rgba(28, 36, 51, 0.35);
+
+  --font-serif: 'Frank Ruhl Libre', 'Noto Serif Hebrew', 'David', Georgia, serif;
+  --font-ui: 'Heebo', 'Segoe UI', system-ui, sans-serif;
+  --font-hand: 'Playpen Sans Hebrew', 'Comic Sans MS', cursive;
+
+  --radius: 14px;
+  --radius-sm: 9px;
+  --gutter: 16px;
+  --page-max: 1320px;
+  --capsule-h: 58px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --desk: #14110e;
+    --desk-2: #0e0c0a;
+    --paper: #221f1b;
+    --paper-2: #2a2621;
+    --paper-3: #35302a;
+    --paper-edge: rgba(255, 240, 210, 0.08);
+    --ink: #ece4d4;
+    --ink-2: rgba(236, 228, 212, 0.72);
+    --ink-3: rgba(236, 228, 212, 0.45);
+    --rule: rgba(236, 228, 212, 0.14);
+    --accent: #e08a6c;
+    --accent-soft: rgba(224, 138, 108, 0.14);
+    --hand: #a9bcff;
+    --ok: #6cc28c;
+    --ok-soft: rgba(108, 194, 140, 0.14);
+    --bad: #ef7d6e;
+    --bad-soft: rgba(239, 125, 110, 0.13);
+    --voltage: #ff6b5c;
+    --current: #ffcc4d;
+    --signal: #7c9dff;
+    --power: #5fd39a;
+    --ground: #a7adb8;
+    --load: #b89be0;
+    --parasitic: #ff9a52;
+    --glass: rgba(34, 31, 27, 0.8);
+    --glass-edge: rgba(255, 255, 255, 0.08);
+    --shadow-page: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+    --shadow-card: 0 10px 28px -12px rgba(0, 0, 0, 0.7);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --desk: #14110e;
+  --desk-2: #0e0c0a;
+  --paper: #221f1b;
+  --paper-2: #2a2621;
+  --paper-3: #35302a;
+  --paper-edge: rgba(255, 240, 210, 0.08);
+  --ink: #ece4d4;
+  --ink-2: rgba(236, 228, 212, 0.72);
+  --ink-3: rgba(236, 228, 212, 0.45);
+  --rule: rgba(236, 228, 212, 0.14);
+  --accent: #e08a6c;
+  --accent-soft: rgba(224, 138, 108, 0.14);
+  --hand: #a9bcff;
+  --ok: #6cc28c;
+  --ok-soft: rgba(108, 194, 140, 0.14);
+  --bad: #ef7d6e;
+  --bad-soft: rgba(239, 125, 110, 0.13);
+  --voltage: #ff6b5c;
+  --current: #ffcc4d;
+  --signal: #7c9dff;
+  --power: #5fd39a;
+  --ground: #a7adb8;
+  --load: #b89be0;
+  --parasitic: #ff9a52;
+  --glass: rgba(34, 31, 27, 0.8);
+  --glass-edge: rgba(255, 255, 255, 0.08);
+  --shadow-page: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+  --shadow-card: 0 10px 28px -12px rgba(0, 0, 0, 0.7);
+}

@@ -1,0 +1,133 @@
+---
+/**
+ * The cover: the course in one picture. On the left a source network (V, R1, R2) drives a load;
+ * on the right the same network's terminal line V = Vth − I·Rth, the load line of the chosen
+ * load, and the operating point where they cross. Drawn at build time as inline SVG so it costs
+ * no script and follows the light/dark paper theme.
+ */
+const W = 520;
+const H = 360;
+
+// a resistor zig-zag from (x1, y) to (x2, y), or vertical when `vertical`
+const zigzag = (a: number, b: number, c: number, vertical = false, teeth = 6, amp = 8) => {
+  const pts: string[] = [];
+  const lead = (b - a) * 0.18;
+  const span = b - a - 2 * lead;
+  const P = (s: number, d: number) => (vertical ? `${c + d},${s}` : `${s},${c + d}`);
+  pts.push(`M${P(a, 0)}`, `L${P(a + lead, 0)}`);
+  for (let i = 0; i < teeth; i++) pts.push(`L${P(a + lead + ((i + 0.5) * span) / teeth, i % 2 ? amp : -amp)}`);
+  pts.push(`L${P(b - lead, 0)}`, `L${P(b, 0)}`);
+  return pts.join(' ');
+};
+
+// circuit geometry
+const top = 90;
+const bot = 270;
+const xs = 40; // source
+const xm = 150; // middle node
+const xl = 230; // load
+const R1 = zigzag(xs, xm, top);
+const R2 = zigzag(top, bot, xm, true);
+const RL = zigzag(top, bot, xl, true);
+
+// graph: Vth = 6, Rth = 2 (I in units of Vth/Rth), load RL = 3
+const gx0 = 300;
+const gy0 = 300;
+const gw = 190;
+const gh = 210;
+const Vth = 6;
+const Isc = 3;
+const RLoad = 3;
+const X = (i: number) => gx0 + (i / Isc) * gw * 0.92;
+const Y = (v: number) => gy0 - (v / Vth) * gh * 0.92;
+const Iop = Vth / (2 + RLoad);
+const Vop = Iop * RLoad;
+---
+
+<svg class="cover-art ltr-space" viewBox={`0 0 ${W} ${H}`} role="img" aria-hidden="true">
+  <g class="wires">
+    <path d={`M${xs},${top + 50} V${top} M${xs},${bot - 50} V${bot} H${xl} M${xm},${top} H${xl}`} />
+  </g>
+  <g class="src">
+    <circle cx={xs} cy={(top + bot) / 2} r="40" />
+    <text x={xs} y={(top + bot) / 2 - 8}>+</text>
+    <text x={xs} y={(top + bot) / 2 + 20}>−</text>
+  </g>
+  <path class="res" d={R1} />
+  <path class="res" d={R2} />
+  <path class="res load" d={RL} />
+  <circle class="node" cx={xm} cy={top} r="5" />
+  <circle class="node" cx={xm} cy={bot} r="5" />
+  <g class="gnd">
+    <path d={`M${xm - 14},${bot + 14} H${xm + 14} M${xm - 9},${bot + 20} H${xm + 9} M${xm - 4},${bot + 26} H${xm + 4} M${xm},${bot} V${bot + 14}`} />
+  </g>
+
+  <g class="axes">
+    <path d={`M${gx0},${gy0 - gh} V${gy0} H${gx0 + gw}`} />
+  </g>
+  <line class="source-line" x1={X(0)} y1={Y(Vth)} x2={X(Isc)} y2={Y(0)} />
+  <line class="load-line" x1={X(0)} y1={Y(0)} x2={X(Vth / RLoad)} y2={Y(Vth)} />
+  <circle class="op" cx={X(Iop)} cy={Y(Vop)} r="6" />
+  <line class="guide" x1={X(Iop)} y1={Y(Vop)} x2={X(Iop)} y2={gy0} />
+  <line class="guide" x1={X(Iop)} y1={Y(Vop)} x2={gx0} y2={Y(Vop)} />
+</svg>
+
+<style>
+  .cover-art {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .wires path,
+  .res,
+  .gnd path,
+  .axes path {
+    fill: none;
+    stroke: var(--ink-2);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .src circle {
+    fill: none;
+    stroke: var(--voltage);
+    stroke-width: 2.6;
+  }
+  .src text {
+    fill: var(--voltage);
+    font: 600 22px var(--font-ui);
+    text-anchor: middle;
+  }
+  .res.load {
+    stroke: var(--load);
+    stroke-width: 3;
+  }
+  .node {
+    fill: var(--ink);
+  }
+  .axes path {
+    stroke: var(--rule);
+    stroke-width: 1.6;
+  }
+  .source-line {
+    stroke: var(--voltage);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .load-line {
+    stroke: var(--load);
+    stroke-width: 2.4;
+    stroke-dasharray: 6 5;
+    stroke-linecap: round;
+  }
+  .guide {
+    stroke: var(--ink-3);
+    stroke-width: 1.2;
+    stroke-dasharray: 3 4;
+  }
+  .op {
+    fill: var(--current);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+</style>

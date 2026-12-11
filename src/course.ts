@@ -1,0 +1,250 @@
+/**
+ * The course map: every module of Electronic Circuit Design, in both languages, and the objectives
+ * of every written lesson.
+ *
+ * The course has two tracks. Part A (academic, modules 1–14) is a university electronics syllabus:
+ * circuit analysis, dynamics and frequency response, devices, op-amps and feedback, power and the
+ * mixed-signal interface. Part B (practice, modules 15–28) is the daily work of engineering and
+ * manufacturing a real product. Each Part B lesson teaches one industry topic and ends with an
+ * <Product> section that applies it to the course's running product, a battery-powered wireless
+ * sensor node (Li-ion cell and charger, buck regulator, microcontroller, analog sensor front end,
+ * radio).
+ *
+ * Each module is a chapter on the platform, and its lesson is <module>.1: module 2 (nodal analysis
+ * and Thévenin) is lesson 2.1, module 17 (real passives and decoupling) is lesson 17.1. Teaching
+ * order is the order of `chapters`, which is also numeric order.
+ *
+ * Objective texts are plain text (lesson header, progress), no TeX. A formula inside Hebrew is
+ * wrapped in U+2066 … U+2069 so the bidi algorithm keeps it in reading order.
+ */
+
+import type { Lang } from './i18n';
+
+export type Text = Record<Lang, string>;
+
+export interface Objective {
+  id: string;
+  text: Text;
+}
+
+export interface PlannedLesson {
+  id: string;
+  title: Text;
+  objectives: Objective[];
+}
+
+/** The two halves of the course: the theory, and the work of shipping a product. */
+export type Track = 'academic' | 'practice';
+
+export const TRACKS: Record<Track, Text> = {
+  academic: { en: 'Part A · Academic: circuit theory and design', he: 'חלק א׳ · אקדמי: תורת המעגלים ותכנונם' },
+  practice: {
+    en: 'Part B · In practice: engineering and manufacturing a product',
+    he: 'חלק ב׳ · בפועל: הנדסה וייצור של מוצר',
+  },
+};
+
+/** The sections of each track, in teaching order. */
+export type Part =
+  | 'analysis'
+  | 'dynamics'
+  | 'devices'
+  | 'amplifiers'
+  | 'powerMixed'
+  | 'definition'
+  | 'schematic'
+  | 'layout'
+  | 'bringup'
+  | 'production'
+  | 'lifecycle';
+
+export const PARTS: Record<Part, Text> = {
+  analysis: { en: 'A1 · Circuit analysis', he: 'א1 · ניתוח מעגלים' },
+  dynamics: { en: 'A2 · Energy storage, AC and frequency response', he: 'א2 · אגירת אנרגיה, זרם חילופין ותגובת תדר' },
+  devices: { en: 'A3 · Semiconductor devices', he: 'א3 · התקני מוליכים למחצה' },
+  amplifiers: { en: 'A4 · Op-amps, feedback and filters', he: 'א4 · מגברי שרת, משוב ומסננים' },
+  powerMixed: { en: 'A5 · Power conversion and the mixed-signal interface', he: 'א5 · המרת הספק והממשק המעורב' },
+  definition: { en: 'B1 · Defining the product', he: 'ב1 · הגדרת המוצר' },
+  schematic: { en: 'B2 · Schematic design', he: 'ב2 · תכנון השרטוט החשמלי' },
+  layout: { en: 'B3 · PCB layout and EMC', he: 'ב3 · תכנון מעגל מודפס ותאימות אלקטרומגנטית' },
+  bringup: { en: 'B4 · Bring-up', he: 'ב4 · הפעלה ראשונה' },
+  production: { en: 'B5 · Manufacturing and test', he: 'ב5 · ייצור ובדיקות' },
+  lifecycle: { en: 'B6 · Reliability and the product lifecycle', he: 'ב6 · אמינות ומחזור חיי המוצר' },
+};
+
+export const PART_TRACK: Record<Part, Track> = {
+  analysis: 'academic',
+  dynamics: 'academic',
+  devices: 'academic',
+  amplifiers: 'academic',
+  powerMixed: 'academic',
+  definition: 'practice',
+  schematic: 'practice',
+  layout: 'practice',
+  bringup: 'practice',
+  production: 'practice',
+  lifecycle: 'practice',
+};
+
+export interface Chapter {
+  /** the module number */
+  n: number;
+  part: Part;
+  title: Text;
+  lessons: PlannedLesson[];
+}
+
+const LRI = '⁦';
+const PDI = '⁩';
+export const f = (formula: string) => `${LRI}${formula}${PDI}`;
+
+/** A module not yet written: one planned lesson, titled like the module. */
+const planned = (n: number, part: Part, en: string, he: string): Chapter => ({
+  n,
+  part,
+  title: { en, he },
+  lessons: [{ id: `${n}.1`, title: { en, he }, objectives: [] }],
+});
+
+export const chapters: Chapter[] = [
+  /* ------------------------------------------------------------ Part A: academic */
+  planned(1, 'analysis', 'Circuit variables, sources and Kirchhoff’s laws', 'משתני מעגל, מקורות וחוקי קירכהוף'),
+  {
+    n: 2,
+    part: 'analysis',
+    title: { en: 'Nodal analysis, Thévenin equivalents and loading', he: 'ניתוח צמתים, שקול תבנן והעמסה' },
+    lessons: [
+      {
+        id: '2.1',
+        title: { en: 'Nodal analysis, Thévenin equivalents and loading', he: 'ניתוח צמתים, שקול תבנן והעמסה' },
+        objectives: [
+          {
+            id: 'OBJ-2.1-1',
+            text: {
+              en: 'Write the node-voltage equations (KCL at every non-reference node) of a resistive network with independent sources, and solve them for every node voltage and branch current.',
+              he: 'לכתוב את משוואות מתחי הצמתים (חוק הזרמים של קירכהוף בכל צומת שאינו צומת הייחוס) של רשת נגדים עם מקורות בלתי תלויים, ולפתור אותן לכל מתחי הצמתים וזרמי הענפים.',
+            },
+          },
+          {
+            id: 'OBJ-2.1-2',
+            text: {
+              en: 'Find the Thévenin and Norton equivalents of a linear two-terminal network from its open-circuit voltage, its short-circuit current, or by setting its sources to zero, and convert between them with Vth = IN Rth.',
+              he: `למצוא את שקולי תבנן ונורטון של רשת ליניארית בעלת שני הדקים מתוך מתח ההדקים הפתוחים, זרם הקצר או איפוס המקורות, ולהמיר ביניהם בעזרת ${f('Vth = IN Rth')}.`,
+            },
+          },
+          {
+            id: 'OBJ-2.1-3',
+            text: {
+              en: 'Predict the terminal voltage, current and power for any load from the equivalent circuit, and explain why a voltage measured with no load differs from the voltage under load.',
+              he: 'לחזות את מתח ההדקים, הזרם וההספק עבור כל עומס מתוך המעגל השקול, ולהסביר מדוע מתח שנמדד ללא עומס שונה מהמתח תחת עומס.',
+            },
+          },
+          {
+            id: 'OBJ-2.1-4',
+            text: {
+              en: 'Derive the maximum power transfer condition RL = Rth, and explain why most electronic designs deliberately work far from it, with RL much larger than Rth for voltage transfer and efficiency.',
+              he: `לגזור את תנאי העברת ההספק המרבית ${f('RL = Rth')}, ולהסביר מדוע רוב התכנונים האלקטרוניים עובדים במכוון רחוק ממנו, עם ${f('RL')} גדול בהרבה מ-${f('Rth')} לשם העברת מתח ונצילות.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  planned(3, 'dynamics', 'Capacitors, inductors and first-order transients', 'קבלים, סלילים ותופעות מעבר מסדר ראשון'),
+  planned(4, 'dynamics', 'Second-order RLC circuits and damping', 'מעגלי RLC מסדר שני וריסון'),
+  planned(5, 'dynamics', 'Sinusoidal steady state: phasors, impedance and AC power', 'מצב מתמיד סינוסי: פאזורים, עכבה והספק חילופין'),
+  planned(6, 'dynamics', 'Frequency response, Bode plots and passive filters', 'תגובת תדר, דיאגרמות בודה ומסננים סבילים'),
+  planned(7, 'devices', 'Diodes: models, rectifiers, clamps and Zener references', 'דיודות: מודלים, מיישרים, מקבעים ומקורות ייחוס זנר'),
+  planned(8, 'devices', 'The bipolar transistor: biasing, small-signal model and amplifier stages', 'הטרנזיסטור הדו-קוטבי: קיטוב, מודל אות קטן ודרגות הגברה'),
+  planned(9, 'devices', 'The MOSFET: regions, switch, amplifier and CMOS', 'טרנזיסטור MOSFET: תחומי עבודה, מתג, מגבר ו-CMOS'),
+  planned(10, 'amplifiers', 'Ideal op-amp circuits', 'מעגלי מגבר שרת אידאלי'),
+  planned(11, 'amplifiers', 'Real op-amps, feedback and stability', 'מגברי שרת ממשיים, משוב ויציבות'),
+  planned(12, 'amplifiers', 'Active filters and oscillators', 'מסננים פעילים ומתנדים'),
+  planned(13, 'powerMixed', 'Power conversion: linear regulators and switching converters', 'המרת הספק: מייצבים ליניאריים וממירים ממותגים'),
+  planned(14, 'powerMixed', 'The mixed-signal interface: logic levels, sampling, ADC, DAC and noise', 'הממשק המעורב: רמות לוגיות, דגימה, ממירי ADC ו-DAC ורעש'),
+
+  /* ------------------------------------------------------------ Part B: in practice */
+  planned(15, 'definition', 'From requirements to architecture: specifications, block diagram and budgets', 'מדרישות לארכיטקטורה: מפרט, תרשים מלבנים ותקציבים'),
+  planned(16, 'definition', 'Datasheets and component selection: tolerance, derating and worst case', 'דפי נתונים ובחירת רכיבים: סבולת, הורדת עומס ומקרה גרוע'),
+  {
+    n: 17,
+    part: 'schematic',
+    title: { en: 'Real passives and decoupling', he: 'רכיבים סבילים ממשיים וניתוק' },
+    lessons: [
+      {
+        id: '17.1',
+        title: { en: 'Real passives and decoupling', he: 'רכיבים סבילים ממשיים וניתוק' },
+        objectives: [
+          {
+            id: 'OBJ-17.1-1',
+            text: {
+              en: 'Model a real capacitor as C in series with ESR and ESL, compute its impedance magnitude |Z(f)| and self-resonant frequency f_SR = 1 / (2 pi sqrt(ESL C)), and name the capacitive, resistive and inductive regions of its curve.',
+              he: `למדל קבל ממשי כקיבול ${f('C')} בטור עם ${f('ESR')} ו-${f('ESL')}, לחשב את גודל העכבה ${f('|Z(f)|')} ואת תדר התהודה העצמית ${f('f_SR = 1 / (2 pi sqrt(ESL C))')}, ולזהות את התחום הקיבולי, ההתנגדותי והשראותי בעקומה.`,
+            },
+          },
+          {
+            id: 'OBJ-17.1-2',
+            text: {
+              en: 'Explain how a decoupling capacitor supplies a load’s fast current steps locally, and size a decoupling network from a target impedance Z_target = dV / dI over the frequency band where the load draws current.',
+              he: `להסביר כיצד קבל ניתוק מספק מקרוב את קפיצות הזרם המהירות של עומס, ולתכנן רשת ניתוק מתוך עכבת יעד ${f('Z_target = dV / dI')} לאורך תחום התדרים שבו העומס צורך זרם.`,
+            },
+          },
+          {
+            id: 'OBJ-17.1-3',
+            text: {
+              en: 'Predict the anti-resonance peak of two different capacitors in parallel, and explain how ESR and the mounting inductance of pads, vias and traces set the impedance floor.',
+              he: 'לחזות את שיא התהודה הנגדית של שני קבלים שונים במקביל, ולהסביר כיצד ה-ESR וההשראות של ההרכבה (רפידות, מעברים ומסלולים) קובעים את רצפת העכבה.',
+            },
+          },
+          {
+            id: 'OBJ-17.1-4',
+            text: {
+              en: 'Account for the DC-bias, temperature and tolerance derating of class II ceramic capacitors (X5R, X7R) when choosing a part, and apply it to the decoupling of the sensor node’s microcontroller and buck regulator output.',
+              he: `להביא בחשבון את הירידה בקיבול של קבלים קרמיים מסוג II ‏(${f('X5R, X7R')}) עם מתח ישר, טמפרטורה וסבולת בבחירת רכיב, וליישם זאת בניתוק המיקרו-בקר ומוצא ממיר ההורדה של צומת החיישן.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  planned(18, 'schematic', 'Schematic capture and design review: conventions, ERC and protection', 'שרטוט חשמלי וסקר תכנון: מוסכמות, בדיקת חוקים והגנות'),
+  planned(19, 'schematic', 'The power tree: regulator choice, sequencing and thermal design', 'עץ ההספק: בחירת מייצבים, סדר הדלקה ותכנון תרמי'),
+  planned(20, 'layout', 'PCB layout I: stack-up, return paths, grounding and placement', 'תכנון מעגל מודפס א׳: מבנה שכבות, מסלולי חזרה, הארקה ומיקום רכיבים'),
+  planned(21, 'layout', 'PCB layout II: signal integrity and mixed-signal partitioning', 'תכנון מעגל מודפס ב׳: שלמות אותות וחלוקה בין אנלוגי לדיגיטלי'),
+  planned(22, 'layout', 'EMC and compliance: emissions, immunity and pre-compliance testing', 'תאימות אלקטרומגנטית ותקינה: פליטה, חסינות ובדיקות מקדימות'),
+  planned(23, 'bringup', 'Bring-up and debugging: instruments, probing and a bring-up plan', 'הפעלה ראשונה וניפוי תקלות: מכשירי מדידה, מדידה נכונה ותוכנית הפעלה'),
+  planned(24, 'production', 'Design for manufacturing and assembly: fabrication, SMT and output files', 'תכנון לייצור ולהרכבה: ייצור מעגלים, הרכבה משטחית וקובצי ייצור'),
+  planned(25, 'production', 'Design for test: test points, in-circuit and functional test, yield', 'תכנון לבדיקות: נקודות בדיקה, בדיקה במעגל ובדיקה תפקודית, תפוקה'),
+  planned(26, 'production', 'BOM cost, supply chain, component lifecycle and second sources', 'עלות רשימת החלקים, שרשרת אספקה, מחזור חיי רכיבים ומקורות חלופיים'),
+  planned(27, 'lifecycle', 'Reliability and failure analysis: stress testing, field returns and ECOs', 'אמינות וניתוח כשלים: בדיקות עמידות, החזרות מהשטח ושינויים הנדסיים'),
+  planned(28, 'lifecycle', 'EVT, DVT, PVT and mass production: documentation and the contract manufacturer', 'שלבי EVT,‏ DVT,‏ PVT וייצור סדרתי: תיעוד ועבודה עם קבלן ייצור'),
+];
+
+/** "2.1" → "2-1", the lesson's path segment. */
+export const lessonSlug = (id: string) => id.replace('.', '-');
+
+/** A module number as the course prints it: 4 → "04". */
+export const moduleNumber = (n: number) => String(n).padStart(2, '0');
+
+export function chapterOf(id: string): Chapter | undefined {
+  const n = Number(id.split('.')[0]);
+  return chapters.find((c) => c.n === n);
+}
+
+/** The track a lesson belongs to: practice lessons end with an <Product> section. */
+export const trackOf = (id: string): Track | undefined => {
+  const c = chapterOf(id);
+  return c ? PART_TRACK[c.part] : undefined;
+};
+
+/** All planned lessons in course order. */
+export const lessonOrder: PlannedLesson[] = chapters.flatMap((c) => c.lessons);
+
+/** Every objective of the course, by id. */
+export const objectiveById: Map<string, Objective & { lesson: string }> = new Map(
+  lessonOrder.flatMap((l) => l.objectives.map((o) => [o.id, { ...o, lesson: l.id }] as const)),
+);
+
+/** The objectives of one chapter, in course order. */
+export const chapterObjectives = (n: number): Objective[] =>
+  (chapters.find((c) => c.n === n)?.lessons ?? []).flatMap((l) => l.objectives);
