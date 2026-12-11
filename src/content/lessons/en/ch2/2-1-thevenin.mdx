@@ -442,7 +442,7 @@ $$
 - **Loading is the ratio $\Rth/(\Rth + \RL)$:** a high-resistance meter shows the open-circuit voltage, a low-resistance input sees less. The ten-times rule costs $1/11 \approx 9.1\,\%$; $1\,\%$ needs $\RL \ge 99\,\Rth$. The thermistor divider ($\Rth = 5\,\mathrm{k\Omega}$) read $1.10\,\mathrm{V}$ into $10\,\mathrm{k\Omega}$ for that reason, and the $248\,\mathrm{k\Omega}$ battery-sense divider needs a capacitor or a buffer at the ADC.
 - **Maximum power transfer is $\RL = \Rth$, at $\eta = 50\,\%$:** $P_{\max} = \Vth^2/(4\Rth)$. Electronics mostly works far from it: signal stages want $\RL \gg \Rth$ for voltage transfer, power systems want it for efficiency, and to deliver more power you lower $\Rth$. Matching is the right choice where reflections and weak signals rule, at radio frequency.
 
-**Where this goes next:** every later module reuses this lesson's two tools. Capacitors and inductors (module 3) add energy storage, and the Thévenin resistance becomes the $R$ in every time constant $RC$; at sinusoidal steady state (module 5) it becomes an impedance, and loading turns frequency dependent. Transistor and op-amp stages are described by their input and output resistances, which is this lesson's loading question asked about every stage.
+**Where this goes next:** every later module reuses this lesson's two tools. Capacitors and inductors (module 4, first-order circuits) add energy storage, and the Thévenin resistance becomes the $R$ in every time constant $RC$; at sinusoidal steady state (module 7) it becomes an impedance, and loading turns frequency dependent. Transistor and op-amp stages are described by their input and output resistances, which is this lesson's loading question asked about every stage.
 
 <Revisit id="pred-2-1" />
 

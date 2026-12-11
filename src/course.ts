@@ -2,9 +2,11 @@
  * The course map: every module of Electronic Circuit Design, in both languages, and the objectives
  * of every written lesson.
  *
- * The course has two tracks. Part A (academic, modules 1–14) is a university electronics syllabus:
- * circuit analysis, dynamics and frequency response, devices, op-amps and feedback, power and the
- * mixed-signal interface. Part B (practice, modules 15–28) is the daily work of engineering and
+ * The course has two tracks. Part A (academic, modules 1–14) follows the circuits-and-electronics
+ * sequence of the Hebrew University of Jerusalem's engineering programme (docs/huji-alignment.md):
+ * modules 1–9 the topics of 83335 Introduction to Electrical Engineering in syllabus order, 10–12 the
+ * analog electronics of 83340 (BJT, MOSFET/CMOS, op-amps), 13–14 the digital electronics and A/D–D/A
+ * conversion of 83394. Part B (practice, modules 15–28) is the daily work of engineering and
  * manufacturing a real product. Each Part B lesson teaches one industry topic and ends with an
  * <Product> section that applies it to the course's running product, a battery-powered wireless
  * sensor node (Li-ion cell and charger, buck regulator, microcontroller, analog sensor front end,
@@ -46,11 +48,10 @@ export const TRACKS: Record<Track, Text> = {
 
 /** The sections of each track, in teaching order. */
 export type Part =
-  | 'analysis'
-  | 'dynamics'
-  | 'devices'
-  | 'amplifiers'
-  | 'powerMixed'
+  | 'circuitsI'
+  | 'circuitsII'
+  | 'analog'
+  | 'digital'
   | 'definition'
   | 'schematic'
   | 'layout'
@@ -59,11 +60,10 @@ export type Part =
   | 'lifecycle';
 
 export const PARTS: Record<Part, Text> = {
-  analysis: { en: 'A1 · Circuit analysis', he: 'א1 · ניתוח מעגלים' },
-  dynamics: { en: 'A2 · Energy storage, AC and frequency response', he: 'א2 · אגירת אנרגיה, זרם חילופין ותגובת תדר' },
-  devices: { en: 'A3 · Semiconductor devices', he: 'א3 · התקני מוליכים למחצה' },
-  amplifiers: { en: 'A4 · Op-amps, feedback and filters', he: 'א4 · מגברי שרת, משוב ומסננים' },
-  powerMixed: { en: 'A5 · Power conversion and the mixed-signal interface', he: 'א5 · המרת הספק והממשק המעורב' },
+  circuitsI: { en: 'A1 · Circuit theory I: resistive and nonlinear circuits', he: 'א1 · תורת המעגלים א׳: מעגלים התנגדותיים ולא-ליניאריים' },
+  circuitsII: { en: 'A2 · Circuit theory II: dynamic circuits and AC', he: 'א2 · תורת המעגלים ב׳: מעגלים דינמיים וזרם חילופין' },
+  analog: { en: 'A3 · Analog electronics', he: 'א3 · אלקטרוניקה אנלוגית' },
+  digital: { en: 'A4 · Digital electronics and conversion', he: 'א4 · אלקטרוניקה ספרתית והמרה' },
   definition: { en: 'B1 · Defining the product', he: 'ב1 · הגדרת המוצר' },
   schematic: { en: 'B2 · Schematic design', he: 'ב2 · תכנון השרטוט החשמלי' },
   layout: { en: 'B3 · PCB layout and EMC', he: 'ב3 · תכנון מעגל מודפס ותאימות אלקטרומגנטית' },
@@ -73,11 +73,10 @@ export const PARTS: Record<Part, Text> = {
 };
 
 export const PART_TRACK: Record<Part, Track> = {
-  analysis: 'academic',
-  dynamics: 'academic',
-  devices: 'academic',
-  amplifiers: 'academic',
-  powerMixed: 'academic',
+  circuitsI: 'academic',
+  circuitsII: 'academic',
+  analog: 'academic',
+  digital: 'academic',
   definition: 'practice',
   schematic: 'practice',
   layout: 'practice',
@@ -108,10 +107,10 @@ const planned = (n: number, part: Part, en: string, he: string): Chapter => ({
 
 export const chapters: Chapter[] = [
   /* ------------------------------------------------------------ Part A: academic */
-  planned(1, 'analysis', 'Circuit variables, sources and Kirchhoff’s laws', 'משתני מעגל, מקורות וחוקי קירכהוף'),
+  planned(1, 'circuitsI', 'Lumped circuits, elements and Kirchhoff’s laws', 'מעגלים מרוכזים, רכיבים וחוקי קירכהוף'),
   {
     n: 2,
-    part: 'analysis',
+    part: 'circuitsI',
     title: { en: 'Nodal analysis, Thévenin equivalents and loading', he: 'ניתוח צמתים, שקול תבנן והעמסה' },
     lessons: [
       {
@@ -150,18 +149,18 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  planned(3, 'dynamics', 'Capacitors, inductors and first-order transients', 'קבלים, סלילים ותופעות מעבר מסדר ראשון'),
-  planned(4, 'dynamics', 'Second-order RLC circuits and damping', 'מעגלי RLC מסדר שני וריסון'),
-  planned(5, 'dynamics', 'Sinusoidal steady state: phasors, impedance and AC power', 'מצב מתמיד סינוסי: פאזורים, עכבה והספק חילופין'),
-  planned(6, 'dynamics', 'Frequency response, Bode plots and passive filters', 'תגובת תדר, דיאגרמות בודה ומסננים סבילים'),
-  planned(7, 'devices', 'Diodes: models, rectifiers, clamps and Zener references', 'דיודות: מודלים, מיישרים, מקבעים ומקורות ייחוס זנר'),
-  planned(8, 'devices', 'The bipolar transistor: biasing, small-signal model and amplifier stages', 'הטרנזיסטור הדו-קוטבי: קיטוב, מודל אות קטן ודרגות הגברה'),
-  planned(9, 'devices', 'The MOSFET: regions, switch, amplifier and CMOS', 'טרנזיסטור MOSFET: תחומי עבודה, מתג, מגבר ו-CMOS'),
-  planned(10, 'amplifiers', 'Ideal op-amp circuits', 'מעגלי מגבר שרת אידאלי'),
-  planned(11, 'amplifiers', 'Real op-amps, feedback and stability', 'מגברי שרת ממשיים, משוב ויציבות'),
-  planned(12, 'amplifiers', 'Active filters and oscillators', 'מסננים פעילים ומתנדים'),
-  planned(13, 'powerMixed', 'Power conversion: linear regulators and switching converters', 'המרת הספק: מייצבים ליניאריים וממירים ממותגים'),
-  planned(14, 'powerMixed', 'The mixed-signal interface: logic levels, sampling, ADC, DAC and noise', 'הממשק המעורב: רמות לוגיות, דגימה, ממירי ADC ו-DAC ורעש'),
+  planned(3, 'circuitsI', 'Nonlinear elements and small-signal analysis', 'רכיבים לא-ליניאריים וניתוח אות קטן'),
+  planned(4, 'circuitsII', 'First-order circuits: zero-input and zero-state response', 'מעגלים מסדר ראשון: תגובת כניסה אפס ותגובת מצב אפס'),
+  planned(5, 'circuitsII', 'Second-order circuits: zero-input and zero-state response', 'מעגלים מסדר שני: תגובת כניסה אפס ותגובת מצב אפס'),
+  planned(6, 'circuitsII', 'Higher-order circuits: the Laplace method, linear time-invariant circuits and convolution', 'מעגלים מסדר גבוה: שיטת לפלס, מעגלים ליניאריים קבועים בזמן וקונבולוציה'),
+  planned(7, 'circuitsII', 'Phasors, sinusoidal steady state and resonant circuits', 'פאזורים, מצב מתמיד סינוסי ומעגלי תהודה'),
+  planned(8, 'circuitsII', 'Coupling elements: coupled inductors, transformers and controlled sources', 'רכיבי צימוד: סלילים מצומדים, שנאים ומקורות מבוקרים'),
+  planned(9, 'analog', 'Introduction to diodes', 'מבוא לדיודות'),
+  planned(10, 'analog', 'Bipolar transistors: DC operating point and AC operation', 'טרנזיסטורים דו-קוטביים: נקודת עבודה ופעולה בזרם חילופין'),
+  planned(11, 'analog', 'MOSFETs and CMOS circuits', 'טרנזיסטורי MOSFET ומעגלי CMOS'),
+  planned(12, 'analog', 'Operational amplifiers', 'מגברי שרת'),
+  planned(13, 'digital', 'Digital building blocks: logic gates, flip-flops, multivibrators, state machines and programmable logic', 'אבני בניין ספרתיות: שערים לוגיים, פליפלופים, רבי-רטט, מכונות מצבים ורכיבים מתכנתים'),
+  planned(14, 'digital', 'Between analog and digital: A/D and D/A converters', 'בין אנלוגי לספרתי: ממירי A/D ו-D/A'),
 
   /* ------------------------------------------------------------ Part B: in practice */
   planned(15, 'definition', 'From requirements to architecture: specifications, block diagram and budgets', 'מדרישות לארכיטקטורה: מפרט, תרשים מלבנים ותקציבים'),

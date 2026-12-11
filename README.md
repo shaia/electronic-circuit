@@ -7,8 +7,10 @@ review problems and a module summary.
 
 The course has two parts:
 
-- **Part A · Academic (modules 1–14):** circuit theory and design at university level, from
-  Kirchhoff's laws to op-amps, feedback, power conversion and the mixed-signal interface.
+- **Part A · Academic (modules 1–14):** circuit theory and electronics at university level,
+  following the Hebrew University of Jerusalem's sequence: 83335 Introduction to Electrical
+  Engineering, 83340 Analog Electronics Lab and 83394 Digital Electronics Lab
+  ([docs/huji-alignment.md](docs/huji-alignment.md)).
 - **Part B · In practice (modules 15–28):** the day-to-day work of engineering and manufacturing a
   real product: requirements, component selection, real passives, schematic review, layout, EMC,
   bring-up, design for manufacturing and test, supply chain, reliability and mass production. Each
@@ -19,20 +21,20 @@ The course has two parts:
 
 | Part | # | Module | Status |
 |---|---|---|---|
-| A1 Circuit analysis | 1 | Circuit variables, sources and Kirchhoff's laws | planned |
+| A1 Circuit theory I (HUJI 83335) | 1 | Lumped circuits, elements and Kirchhoff's laws | planned |
 | | 2 | Nodal analysis, Thévenin equivalents and loading | **written** |
-| A2 Energy storage, AC, frequency response | 3 | Capacitors, inductors and first-order transients | planned |
-| | 4 | Second-order RLC circuits and damping | planned |
-| | 5 | Sinusoidal steady state: phasors, impedance and AC power | planned |
-| | 6 | Frequency response, Bode plots and passive filters | planned |
-| A3 Semiconductor devices | 7 | Diodes | planned |
-| | 8 | The bipolar transistor | planned |
-| | 9 | The MOSFET | planned |
-| A4 Op-amps, feedback, filters | 10 | Ideal op-amp circuits | planned |
-| | 11 | Real op-amps, feedback and stability | planned |
-| | 12 | Active filters and oscillators | planned |
-| A5 Power and mixed signal | 13 | Linear regulators and switching converters | planned |
-| | 14 | Logic levels, sampling, ADC, DAC and noise | planned |
+| | 3 | Nonlinear elements and small-signal analysis | planned |
+| A2 Circuit theory II (HUJI 83335) | 4 | First-order circuits: zero-input and zero-state response | planned |
+| | 5 | Second-order circuits: zero-input and zero-state response | planned |
+| | 6 | Higher-order circuits: Laplace, LTI circuits, convolution | planned |
+| | 7 | Phasors, sinusoidal steady state and resonant circuits | planned |
+| | 8 | Coupling elements: coupled inductors, transformers, controlled sources | planned |
+| A3 Analog electronics (HUJI 83335, 83340) | 9 | Introduction to diodes | planned |
+| | 10 | Bipolar transistors: DC operating point and AC operation | planned |
+| | 11 | MOSFETs and CMOS circuits | planned |
+| | 12 | Operational amplifiers | planned |
+| A4 Digital electronics (HUJI 83394) | 13 | Gates, flip-flops, multivibrators, state machines, programmable logic | planned |
+| | 14 | A/D and D/A converters | planned |
 | B1 Defining the product | 15 | Requirements, architecture and budgets | planned |
 | | 16 | Datasheets and component selection | planned |
 | B2 Schematic design | 17 | Real passives and decoupling | **written** |

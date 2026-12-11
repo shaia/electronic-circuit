@@ -160,7 +160,7 @@ const en = {
   home: {
     kicker: 'Electronics · undergraduate and industry · English and Hebrew',
     sub: 'A living textbook of electronic circuit design in two parts: the academic theory, derived and tested against live circuits, and the daily work of engineering and manufacturing a product that has to work on the bench, pass compliance and ship.',
-    note: 'Part A follows a university electronics syllabus; Part B follows one product, a battery-powered sensor node, from requirements to mass production. Modules not yet written are listed in place.',
+    note: 'Part A follows the circuits-and-electronics sequence of the Hebrew University of Jerusalem (courses 83335, 83340 and 83394); Part B follows one product, a battery-powered sensor node, from requirements to mass production. Modules not yet written are listed in place.',
     open: 'Open the book',
     practice: 'Practice',
     test: 'Module test',
@@ -298,7 +298,7 @@ const he: Strings = {
   home: {
     kicker: 'אלקטרוניקה · תואר ראשון ותעשייה · עברית ואנגלית',
     sub: 'ספר לימוד חי בתכנון מעגלים אלקטרוניים, בשני חלקים: התאוריה האקדמית, נגזרת ונבדקת מול מעגלים חיים, ועבודת היום-יום של הנדסה וייצור של מוצר שצריך לעבוד על השולחן, לעבור תקינה ולצאת לשוק.',
-    note: 'חלק א׳ בנוי לפי סילבוס אוניברסיטאי באלקטרוניקה; חלק ב׳ מלווה מוצר אחד, צומת חיישן על סוללה, מהדרישות ועד ייצור סדרתי. מודולים שטרם נכתבו מופיעים במקומם.',
+    note: 'חלק א׳ בנוי לפי רצף המעגלים והאלקטרוניקה של האוניברסיטה העברית בירושלים (הקורסים 83335, 83340 ו-83394); חלק ב׳ מלווה מוצר אחד, צומת חיישן על סוללה, מהדרישות ועד ייצור סדרתי. מודולים שטרם נכתבו מופיעים במקומם.',
     open: 'פתחו את הספר',
     practice: 'תרגול',
     test: 'מבחן מודול',
