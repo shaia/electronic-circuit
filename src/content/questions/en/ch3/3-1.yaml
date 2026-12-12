@@ -1,0 +1,168 @@
+lang: en
+chapter: 3
+questions:
+  - id: Q-3.1-01
+    objectives:
+      - OBJ-3.1-1
+    level: basic
+    prompt: The model holds for $v\ge0$. A loop equation yields −3 V and 2 V. Which root can represent Q?
+    type: mc
+    qualitative: true
+    choices:
+      - text: 2 V
+        correct: true
+        feedback: Only the positive root lies in the domain.
+      - text: Both
+        feedback: The negative voltage lies outside the model.
+        misconception: MC-nl-root
+      - text: −3 V
+        feedback: Squaring a negative number does not extend the domain.
+  - id: Q-3.1-02
+    objectives:
+      - OBJ-3.1-1
+    level: mid
+    prompt: What is the short-circuit intercept of a 9 V source with 1.5 kΩ series resistance?
+    type: numeric
+    answer: 6
+    unit: mA
+    hints:
+      - Set terminal voltage to zero.
+    correctFeedback: $9/1.5=6$ mA.
+    wrongFeedback: Set terminal voltage to zero. $9/1.5=6$ mA.
+  - id: Q-3.1-03
+    objectives:
+      - OBJ-3.1-1
+    level: bagrut
+    prompt: With V, mA and kΩ as units, $i=v^2$. Find the nonnegative device voltage for a 10 V supply and 2 kΩ
+      feed.
+    type: numeric
+    answer: 2
+    unit: V
+    hints:
+      - Use $10=v+2v^2$.
+    correctFeedback: $2+2(4)=10$.
+    wrongFeedback: Use $10=v+2v^2$. $2+2(4)=10$.
+  - id: Q-3.1-04
+    objectives:
+      - OBJ-3.1-2
+    level: basic
+    prompt: Which line gives the resistance for tiny changes at Q on a graph of i versus v?
+    type: mc
+    qualitative: true
+    choices:
+      - text: Tangent at Q
+        correct: true
+        feedback: Invert its slope to obtain resistance.
+      - text: Line from the origin to Q
+        feedback: That gives the static ratio after inversion.
+        misconception: MC-nl-chord
+      - text: Source line
+        feedback: Its slope is set by the external resistor.
+  - id: Q-3.1-05
+    objectives:
+      - OBJ-3.1-2
+    level: mid
+    prompt: Current increases by 60 μA over a 12 mV interval around Q. Estimate differential resistance.
+    type: numeric
+    answer: 200
+    unit: Ω
+    hints:
+      - Divide voltage change by current change in SI units.
+    correctFeedback: $0.012/0.00006=200$ Ω.
+    wrongFeedback: Divide voltage change by current change in SI units. $0.012/0.00006=200$ Ω.
+  - id: Q-3.1-06
+    objectives:
+      - OBJ-3.1-2
+    level: bagrut
+    prompt: For $i=2v^2$ in mA and V, find differential resistance at 2 V.
+    type: numeric
+    answer: 125
+    unit: Ω
+    hints:
+      - Differentiate first.
+    correctFeedback: $g_d=4(2)=8$ mS, $r_d=125$ Ω.
+    wrongFeedback: Differentiate first. $g_d=4(2)=8$ mS, $r_d=125$ Ω.
+  - id: Q-3.1-07
+    objectives:
+      - OBJ-3.1-3
+    level: basic
+    prompt: How is a fixed ideal DC voltage supply treated in a small-signal circuit?
+    type: mc
+    qualitative: true
+    choices:
+      - text: Short it after finding Q
+        correct: true
+        feedback: Its voltage increment is zero.
+      - text: Short it before finding Q
+        feedback: That changes the bias and the slope.
+        misconception: MC-nl-bias
+      - text: Open it
+        feedback: An open enforces zero current change.
+  - id: Q-3.1-08
+    objectives:
+      - OBJ-3.1-3
+    level: mid
+    prompt: A source rises 30 mV through 2 kΩ into a device with 1 kΩ differential resistance. Estimate the
+      device voltage increase.
+    type: numeric
+    answer: 10
+    unit: mV
+    hints:
+      - Use the incremental divider.
+    correctFeedback: $30/(2+1)=10$ mV.
+    wrongFeedback: Use the incremental divider. $30/(2+1)=10$ mV.
+  - id: Q-3.1-09
+    objectives:
+      - OBJ-3.1-3
+    level: bagrut
+    prompt: A 120 μA increment feeds a 500 Ω resistor in parallel with a device of conductance 4 mS. Estimate
+      voltage rise.
+    type: numeric
+    answer: 20
+    unit: mV
+    hints:
+      - Add conductances.
+    correctFeedback: $120/(2+4)=20$ mV.
+    wrongFeedback: Add conductances. $120/(2+4)=20$ mV.
+  - id: Q-3.1-10
+    objectives:
+      - OBJ-3.1-4
+    level: basic
+    prompt: A small nonzero sine is added directly to positive bias within the square-law domain. What happens
+      to mean current?
+    type: mc
+    qualitative: true
+    choices:
+      - text: It rises
+        correct: true
+        feedback: The square contributes a positive mean.
+      - text: It stays fixed
+        feedback: The sine averages to zero but its square does not.
+        misconception: MC-nl-mean
+      - text: It falls
+        feedback: Curvature is positive here.
+  - id: Q-3.1-11
+    objectives:
+      - OBJ-3.1-4
+    level: mid
+    prompt: A square-law element at 1 V bias receives 0.2 V peak directly. Give HD₂ as a percentage.
+    type: numeric
+    answer: 5
+    unit: "%"
+    hints:
+      - Divide peak voltage by four times the bias.
+    correctFeedback: $100(0.2)/4=5$.
+    wrongFeedback: Divide peak voltage by four times the bias. $100(0.2)/4=5$.
+  - id: Q-3.1-12
+    objectives:
+      - OBJ-3.1-4
+    level: bagrut
+    prompt: For direct sinusoidal voltage and a square law at 3 V bias, what peak amplitude gives a maximum
+      tangent error of 1% of the fundamental amplitude?
+    type: numeric
+    answer: 60
+    unit: mV
+    hints:
+      - Use peak error, $A/(2V_Q)$.
+    correctFeedback: $2(3)(0.01)=0.06$ V.
+    wrongFeedback: Use peak error, $A/(2V_Q)$. $2(3)(0.01)=0.06$ V.

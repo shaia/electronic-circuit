@@ -195,7 +195,53 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  planned(3, 'circuitsI', 'Nonlinear elements and small-signal analysis', 'רכיבים לא-ליניאריים וניתוח אות קטן'),
+  {
+    n: 3,
+    part: 'circuitsI',
+    title: {
+      en: 'Nonlinear elements and small-signal analysis',
+      he: 'רכיבים לא-ליניאריים וניתוח אות קטן'
+    },
+    lessons: [
+      {
+        id: '3.1',
+        title: {
+          en: 'Nonlinear elements and small-signal analysis',
+          he: 'רכיבים לא-ליניאריים וניתוח אות קטן'
+        },
+        objectives: [
+          {
+            id: 'OBJ-3.1-1',
+            text: {
+              en: 'Construct a load line, find its intersection with a nonlinear characteristic and check that the operating point is physically admissible.',
+              he: 'לבנות קו עומס, למצוא את חיתוכו עם אופיין לא־ליניארי ולבדוק שנקודת העבודה אפשרית מבחינה פיזיקלית.'
+            }
+          },
+          {
+            id: 'OBJ-3.1-2',
+            text: {
+              en: 'Distinguish static and differential resistance and estimate the local slope from a device law or measured data.',
+              he: 'להבחין בין התנגדות סטטית להתנגדות דיפרנציאלית ולחשב שיפוע מקומי מחוק הרכיב או מנתוני מדידה.'
+            }
+          },
+          {
+            id: 'OBJ-3.1-3',
+            text: {
+              en: 'Linearize a device about its DC bias and solve the incremental circuit for a change in the source.',
+              he: 'לקרב את אופיין הרכיב בקירוב ליניארי סביב נקודת העבודה ולחשב את התגובה לשינוי במקור בעזרת מעגל אות קטן.'
+            }
+          },
+          {
+            id: 'OBJ-3.1-4',
+            text: {
+              en: 'Quantify approximation error, DC shift and second-harmonic distortion, and select a signal amplitude that meets a specification.',
+              he: 'לחשב שגיאת קירוב, שינוי בערך הממוצע ועיוות בהרמוניה השנייה ולבחור משרעת אות שעומדת בדרישה.'
+            }
+          }
+        ]
+      }
+    ]
+  },
   planned(4, 'circuitsII', 'First-order circuits: zero-input and zero-state response', 'מעגלים מסדר ראשון: תגובת כניסה אפס ותגובת מצב אפס'),
   planned(5, 'circuitsII', 'Second-order circuits: zero-input and zero-state response', 'מעגלים מסדר שני: תגובת כניסה אפס ותגובת מצב אפס'),
   planned(6, 'circuitsII', 'Higher-order circuits: the Laplace method, linear time-invariant circuits and convolution', 'מעגלים מסדר גבוה: שיטת לפלס, מעגלים ליניאריים קבועים בזמן וקונבולוציה'),

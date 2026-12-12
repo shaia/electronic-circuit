@@ -1,0 +1,10 @@
+---
+import Nonlinear from './Nonlinear';
+interface Props {
+  id: string;
+  lang: 'en' | 'he';
+  mode: 'bias' | 'signal';
+}
+---
+
+<Nonlinear client:visible {...Astro.props} />

@@ -1,0 +1,64 @@
+- id: MC-nl-root
+  title:
+    en: Choosing a root
+    he: בחירת שורש
+  belief:
+    en: Every algebraic root is an operating point.
+    he: כל שורש אלגברי הוא נקודת עבודה.
+  truth:
+    en: Check the model domain and both circuit laws before accepting a root.
+    he: יש לבדוק את תחום המודל ואת שני חוקי המעגל לפני קבלת שורש.
+  remedy:
+    lesson: "3.1"
+    anchor: root
+    label:
+      en: Choosing a root
+      he: בחירת שורש
+- id: MC-nl-chord
+  title:
+    en: Chord versus tangent
+    he: מיתר לעומת משיק
+  belief:
+    en: The DC ratio predicts small changes.
+    he: היחס במצב המתמיד מנבא שינויים קטנים.
+  truth:
+    en: The tangent determines small changes. The chord gives the DC ratio.
+    he: המשיק קובע את התגובה לשינויים קטנים. המיתר נותן את היחס במצב המתמיד.
+  remedy:
+    lesson: "3.1"
+    anchor: chord
+    label:
+      en: Chord versus tangent
+      he: מיתר לעומת משיק
+- id: MC-nl-bias
+  title:
+    en: Losing the bias
+    he: איבוד נקודת העבודה
+  belief:
+    en: Zeroing a fixed source means evaluating the slope at zero.
+    he: איפוס מקור קבוע מחייב חישוב שיפוע באפס.
+  truth:
+    en: Keep the original bias in the derivative. Only the source increment is zero.
+    he: בנגזרת שומרים על נקודת העבודה המקורית. רק השינוי במקור מתאפס.
+  remedy:
+    lesson: "3.1"
+    anchor: bias
+    label:
+      en: Losing the bias
+      he: איבוד נקודת העבודה
+- id: MC-nl-mean
+  title:
+    en: Mean current
+    he: זרם ממוצע
+  belief:
+    en: A zero-mean voltage signal never shifts the average current.
+    he: אות מתח שממוצעו אפס לעולם אינו משנה את הזרם הממוצע.
+  truth:
+    en: A quadratic term has a nonzero mean for a nonzero sinusoid.
+    he: לאיבר ריבועי יש ממוצע שונה מאפס עבור אות סינוסי שאינו אפס.
+  remedy:
+    lesson: "3.1"
+    anchor: mean
+    label:
+      en: Mean current
+      he: זרם ממוצע

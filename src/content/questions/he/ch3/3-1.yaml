@@ -1,0 +1,168 @@
+lang: he
+chapter: 3
+questions:
+  - id: Q-3.1-01
+    objectives:
+      - OBJ-3.1-1
+    level: basic
+    prompt: המודל תקף עבור $v\ge0$. משוואת הלולאה נותנת מינוס שלושה וולט ושני וולט. איזה שורש יכול לייצג נקודת
+      עבודה?
+    type: mc
+    qualitative: true
+    choices:
+      - text: שני וולט
+        correct: true
+        feedback: רק השורש החיובי בתחום.
+      - text: שניהם
+        feedback: המתח השלילי מחוץ למודל.
+        misconception: MC-nl-root
+      - text: מינוס שלושה וולט
+        feedback: העלאה בריבוע אינה מרחיבה את התחום.
+  - id: Q-3.1-02
+    objectives:
+      - OBJ-3.1-1
+    level: mid
+    prompt: מהו זרם הקצר של מקור 9 וולט עם התנגדות טורית של 1.5 קילו־אוהם?
+    type: numeric
+    answer: 6
+    unit: mA
+    hints:
+      - אפסו את מתח ההדקים.
+    correctFeedback: $9/1.5=6$ מיליאמפר.
+    wrongFeedback: אפסו את מתח ההדקים. $9/1.5=6$ מיליאמפר.
+  - id: Q-3.1-03
+    objectives:
+      - OBJ-3.1-1
+    level: bagrut
+    prompt: ביחידות וולט, מיליאמפר וקילו־אוהם $i=v^2$. מצאו את המתח האי־שלילי על הרכיב למקור של 10 וולט ונגד
+      טורי של 2 קילו־אוהם.
+    type: numeric
+    answer: 2
+    unit: V
+    hints:
+      - השתמשו ב־$10=v+2v^2$.
+    correctFeedback: $2+2(4)=10$.
+    wrongFeedback: השתמשו ב־$10=v+2v^2$. $2+2(4)=10$.
+  - id: Q-3.1-04
+    objectives:
+      - OBJ-3.1-2
+    level: basic
+    prompt: איזה קו קובע את ההתנגדות לשינויים זעירים בנקודת העבודה בגרף הזרם כתלות במתח?
+    type: mc
+    qualitative: true
+    choices:
+      - text: המשיק בנקודה
+        correct: true
+        feedback: הופכים את השיפוע לקבלת התנגדות.
+      - text: ישר מהראשית לנקודה
+        feedback: הופכי השיפוע הזה נותן את היחס הסטטי.
+        misconception: MC-nl-chord
+      - text: קו המקור
+        feedback: שיפועו נקבע בנגד החיצוני.
+  - id: Q-3.1-05
+    objectives:
+      - OBJ-3.1-2
+    level: mid
+    prompt: הזרם גדל ב־60 מיקרואמפר במרווח של 12 מיליוולט סביב נקודת העבודה. אמדו את ההתנגדות הדיפרנציאלית.
+    type: numeric
+    answer: 200
+    unit: Ω
+    hints:
+      - חלקו שינוי מתח בשינוי זרם ביחידות תקניות.
+    correctFeedback: $0.012/0.00006=200$ אוהם.
+    wrongFeedback: חלקו שינוי מתח בשינוי זרם ביחידות תקניות. $0.012/0.00006=200$ אוהם.
+  - id: Q-3.1-06
+    objectives:
+      - OBJ-3.1-2
+    level: bagrut
+    prompt: עבור $i=2v^2$ במיליאמפר ובוולט מצאו התנגדות דיפרנציאלית בשני וולט.
+    type: numeric
+    answer: 125
+    unit: Ω
+    hints:
+      - גזרו תחילה.
+    correctFeedback: $g_d=4(2)=8$ מיליסימנס ולכן $r_d=125$ אוהם.
+    wrongFeedback: גזרו תחילה. $g_d=4(2)=8$ מיליסימנס ולכן $r_d=125$ אוהם.
+  - id: Q-3.1-07
+    objectives:
+      - OBJ-3.1-3
+    level: basic
+    prompt: כיצד מייצגים מקור מתח ישר אידאלי קבוע במעגל אות קטן?
+    type: mc
+    qualitative: true
+    choices:
+      - text: מקצרים לאחר מציאת נקודת העבודה
+        correct: true
+        feedback: שינוי המתח שלו אפס.
+      - text: מקצרים לפני מציאת נקודת העבודה
+        feedback: כך משנים את הממתח ואת השיפוע.
+        misconception: MC-nl-bias
+      - text: מנתקים אותו
+        feedback: נתק כופה שינוי זרם אפס.
+  - id: Q-3.1-08
+    objectives:
+      - OBJ-3.1-3
+    level: mid
+    prompt: מקור עולה ב־30 מיליוולט דרך 2 קילו־אוהם אל רכיב שהתנגדותו הדיפרנציאלית קילו־אוהם אחד. אמדו את העלייה
+      במתח הרכיב.
+    type: numeric
+    answer: 10
+    unit: mV
+    hints:
+      - השתמשו במחלק לאות קטן.
+    correctFeedback: $30/(2+1)=10$ מיליוולט.
+    wrongFeedback: השתמשו במחלק לאות קטן. $30/(2+1)=10$ מיליוולט.
+  - id: Q-3.1-09
+    objectives:
+      - OBJ-3.1-3
+    level: bagrut
+    prompt: תוספת זרם של 120 מיקרואמפר מזינה נגד של 500 אוהם במקביל לרכיב שמוליכותו הדיפרנציאלית 4 מיליסימנס.
+      אמדו את עליית המתח.
+    type: numeric
+    answer: 20
+    unit: mV
+    hints:
+      - חברו מוליכויות.
+    correctFeedback: $120/(2+4)=20$ מיליוולט.
+    wrongFeedback: חברו מוליכויות. $120/(2+4)=20$ מיליוולט.
+  - id: Q-3.1-10
+    objectives:
+      - OBJ-3.1-4
+    level: basic
+    prompt: מוסיפים ישירות לממתח חיובי אות סינוסי קטן שאינו אפס בתחום חוק הריבוע. מה קורה לממוצע הזרם?
+    type: mc
+    qualitative: true
+    choices:
+      - text: עולה
+        correct: true
+        feedback: הריבוע תורם ממוצע חיובי.
+      - text: נשאר קבוע
+        feedback: ממוצע הסינוס אפס אך ממוצע ריבועו חיובי.
+        misconception: MC-nl-mean
+      - text: יורד
+        feedback: העקמומיות כאן חיובית.
+  - id: Q-3.1-11
+    objectives:
+      - OBJ-3.1-4
+    level: mid
+    prompt: רכיב ריבועי בממתח של וולט אחד מקבל ישירות אות במשרעת 0.2 וולט. חשבו את יחס ההרמוניה השנייה באחוזים.
+    type: numeric
+    answer: 5
+    unit: "%"
+    hints:
+      - חלקו את משרעת השיא בארבע פעמים הממתח.
+    correctFeedback: $100(0.2)/4=5$.
+    wrongFeedback: חלקו את משרעת השיא בארבע פעמים הממתח. $100(0.2)/4=5$.
+  - id: Q-3.1-12
+    objectives:
+      - OBJ-3.1-4
+    level: bagrut
+    prompt: במתח סינוסי ישיר ובחוק ריבועי בממתח של 3 וולט, באיזו משרעת שיא שגיאת המשיק המרבית היא אחוז אחד
+      ממשרעת היסוד?
+    type: numeric
+    answer: 60
+    unit: mV
+    hints:
+      - השתמשו בשגיאת השיא $A/(2V_Q)$.
+    correctFeedback: $2(3)(0.01)=0.06$ וולט.
+    wrongFeedback: השתמשו בשגיאת השיא $A/(2V_Q)$. $2(3)(0.01)=0.06$ וולט.

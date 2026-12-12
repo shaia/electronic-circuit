@@ -1,0 +1,282 @@
+---
+lang: en
+id: "3.1"
+chapter: 3
+order: 1
+title: Nonlinear elements and small-signal analysis
+subtitle: A device reads 500 Ω at its operating point. Why does a small signal
+  see only 250 Ω?
+minutes: 80
+objectives:
+  - id: OBJ-3.1-1
+    text: Construct a load line, find its intersection with a nonlinear
+      characteristic and check that the operating point is physically
+      admissible.
+  - id: OBJ-3.1-2
+    text: Distinguish static and differential resistance and estimate the local
+      slope from a device law or measured data.
+  - id: OBJ-3.1-3
+    text: Linearize a device about its DC bias and solve the incremental circuit for
+      a change in the source.
+  - id: OBJ-3.1-4
+    text: Quantify approximation error, DC shift and second-harmonic distortion, and
+      select a signal amplitude that meets a specification.
+prerequisites:
+  - "1.1"
+  - "2.1"
+figures:
+  - fig-3-1a
+  - fig-3-1b
+---
+
+import Nonlinear from '~/sims/Nonlinear.astro';
+
+<Spread fig="fig-3-1a" n="3.1a" figure={Nonlinear} figureProps={{ mode: 'bias' }} caption="The solid device curve meets the dashed source line at Q. Turn on the dotted tangent to read the local slope.">
+
+<Hook title="Two measurements on the same component">
+
+A two-terminal element carries $4\,\mathrm{mA}$ at $2\,\mathrm V$. Dividing the readings gives $500\,\Omega$. Now hold its terminals at $1.99\,\mathrm V$ and then $2.01\,\mathrm V$. The measured currents are $3.9601$ and $4.0401\,\mathrm{mA}$. The voltage difference divided by the current difference gives $250\,\Omega$.
+
+A sensor produces a tiny voltage change in series with the supply. Which resistance belongs in the divider that predicts how much of that change reaches the element?
+
+</Hook>
+
+<Predict id="pred-3-1" title="Predict the signal" prompt="A 6 V source feeds the element through 1 kΩ at the measured operating point. If the source rises by 10 mV, approximately how much does the device voltage rise?"
+choices={[
+  '10 mV',
+  '3.33 mV',
+  '2 mV',
+  '0 mV',
+]} answer={2}>
+
+Keep both resistance estimates. Each answers a different measurement question.
+
+</Predict>
+
+<Explore title="One circuit, two constraints">
+
+Connect the positive terminal of $V_s$ through $R$ to the top of the device. Connect the bottom to the negative terminal. Measure $v$ from bottom to top and direct $i$ into the top. The graph puts voltage on the horizontal axis and current on the vertical axis, reversing the axes used for the terminal line in Lesson 2.1.
+
+<Step fig="fig-3-1a" set={{ vs: 6, R: 1, tangent: false }} id="nominal">
+
+**Start at 6 V.** Follow the dashed line from $6\,\mathrm{mA}$ at zero volts to $6\,\mathrm V$ at zero current. The dot is the only pair allowed by both curves. Read $2\,\mathrm V$ across the element and $4\,\mathrm{mA}$ through it. Where are the other four volts?
+
+</Step>
+
+<Step fig="fig-3-1a" set={{ vs: 2, R: 1, tangent: true }} id="low">
+
+**Lower the source to 2 V.** The line shifts parallel to itself. At $1\,\mathrm V$ the current is $1\,\mathrm{mA}$. Halving the device voltage has divided the current by four. Compare the tangent with the one at the next step.
+
+</Step>
+
+<Step fig="fig-3-1a" set={{ vs: 6, R: 1, tangent: true }} id="chord">
+
+**Restore 6 V.** Imagine a straight line from the origin to the dot. Its slope is $2\,\mathrm{mA/V}$. The dotted tangent rises twice as fast. The two resistance readings are the reciprocals of these slopes.
+
+</Step>
+
+<Step fig="fig-3-1a" set={{ vs: 6, R: 4, tangent: true }} id="rotate">
+
+**Increase the series resistance.** The voltage intercept stays at 6 V. The current intercept falls to 1.5 mA. The intersection moves to about 1.106 V and 1.223 mA. The device law has stayed fixed while its local resistance has changed.
+
+</Step>
+
+</Explore>
+
+<Explain title="Find the bias before taking a derivative">
+
+### A curve in place of a resistor
+
+For a linear resistor $f(v)=Gv$, scaling the input scales the output by the same factor and $f(u+v)=f(u)+f(v)$. A line with a nonzero intercept is affine and already fails the zero-input test. Our <Term id="iv-curve">current–voltage characteristic</Term> is curved. We use a deliberately simple memoryless law so that its approximation error can be calculated exactly.
+
+<Formula tex="i=f(v)=kv^2,\quad k=1\,\mathrm{mA/V^2},\quad v\ge 0" label="Teaching element on its specified branch" />
+
+The current depends only on the present voltage. The model omits stored charge, heating and reverse operation. A real device needs its own measured or specified law. Superposition still applies inside the linear source network, so we can replace it by its Thévenin equivalent before connecting the nonlinear element.
+
+Kirchhoff’s voltage law gives $V_s=Ri+v$. Rearranging produces the <Term id="load-line">load line</Term>. Its slope in these axes is $-1/R$. At the <Term id="operating-point">operating point</Term> Q, the same current must satisfy the device law. The steady excitation is the <Term id="bias">DC bias</Term>.
+
+<Formula tex="i=\frac{V_s-v}{R},\qquad kRV_Q^2+V_Q-V_s=0" label="The source constraint and bias equation" />
+
+<Note id="root">
+
+Use volts, milliamps and kilohms throughout. With $V_s=6$ and $R=1$, the numerical equation is $v^2+v-6=(v-2)(v+3)=0$. Reject $-3$ because the device law only covers nonnegative voltages. At $2\,\mathrm V$ the resistor drops $4\,\mathrm V$, exactly accounting for the source.
+
+</Note>
+
+For positive $R,V_s$, the residual $F(v)=v+Rf(v)-V_s$ changes sign between zero and $V_s$. It rises strictly here, so there is one root. For measured data, bisect that interval, keeping the endpoints with opposite signs. Stop when the bracket is narrower than the required voltage resolution. A falling region of a different characteristic can allow several intersections. The graph alone cannot establish dynamic stability.
+
+### Two slopes at Q
+
+The line from the origin gives $I_Q/V_Q$. Its reciprocal is the <Term id="static-r">static resistance</Term>. For a small displacement, use the tangent. Its slope is differential conductance $g_d$ in siemens. Its reciprocal is <Term id="diff-r">differential resistance</Term>.
+
+<Formula tex="R_{\rm DC}=\frac{V_Q}{I_Q},\quad g_d=f'(V_Q),\quad r_d=\frac{1}{g_d}" label="DC ratio and local slope for nonzero current and slope" />
+
+Here $g_d=2kV_Q=4\,\mathrm{mS}$. Hence $r_d=250\,\Omega$, half of $R_{\rm DC}$. The factor of two comes from differentiating a square and changes for other laws. With measured data use the slope between samples on either side of Q. Too wide a spacing includes curvature, while too narrow a spacing amplifies the effect of measurement noise.
+
+</Explain>
+
+</Spread>
+
+<Spread fig="fig-3-1b" n="3.1b" figure={Nonlinear} figureProps={{ mode: 'signal' }} caption="At fixed 2 V bias the solid curve shows exact current. The dashed curve is the tangent prediction. A is peak voltage directly across the device. The vertical scale follows the signal.">
+
+<Explain title="How small is small?">
+
+Write $v=V_Q+x$ and $i=I_Q+y$. The <Term id="increment">increment</Term> $x$ can be negative even when the total voltage is positive. For a smooth law, Taylor expansion separates the constant, slope and curvature terms.
+
+$$
+f(V_Q+x)=I_Q+g_dx+\frac{f''(V_Q)}{2}x^2+\cdots
+$$
+
+Keeping the first two terms is <Term id="linearization">linearization</Term>. For the square law the expansion stops at second order, giving $y=2kV_Qx+kx^2$. The discarded term is positive for either sign of $x$. At the positive peak the tangent underestimates the rise. At the negative peak it overestimates the fall.
+
+### A signal at the source
+
+Let $u$ be a small voltage in series with the DC supply. Write the full loop equation $V_s+u=R(I_Q+y)+V_Q+x$ and subtract the bias equation $V_s=RI_Q+V_Q$. This leaves $u=Ry+x$. Replace $y$ by $g_dx$ to obtain a linear voltage divider.
+
+<Formula tex="x\simeq\frac{r_d}{R+r_d}u=\frac{u}{1+Rg_d},\qquad y\simeq\frac{u}{R+r_d}" label="Small changes driven at the source" />
+
+<Note id="bias">
+
+First solve DC with the fixed sources present. Then draw a separate circuit for changes. A fixed ideal voltage source has zero voltage change and becomes a short. A fixed ideal current source has zero current change and becomes an open. Retain the signal source, dependent sources and resistors. Replace this device by $r_d$ evaluated at the original Q. Restore the DC values when reporting totals.
+
+</Note>
+
+For the prediction, the divider fraction is $250/(1000+250)=0.2$. The change is $2\,\mathrm{mV}$ and the total is approximately $2.002\,\mathrm V$. Using $500\,\Omega$ instead would predict $3.33\,\mathrm{mV}$.
+
+### A signal imposed across the device
+
+For this second experiment disconnect the series network. An ideal generator sets $v=2\,\mathrm V+A\cos(\omega t)$ directly, independently of the first figure. Here $A$ is peak amplitude, half the peak-to-peak swing. Look at the same phase on both traces.
+
+<Step fig="fig-3-1b" set={{ a: 0.2 }} id="small">
+
+**200 mV peak.** The tangent swings between 3.2 and 4.8 mA. The exact current swings between 3.24 and 4.84 mA. At one quarter of a cycle $x=0$ and the curves touch. At either extreme the error is $0.04\,\mathrm{mA}$.
+
+</Step>
+
+<Step fig="fig-3-1b" set={{ a: 1 }} id="large">
+
+**1 V peak.** The exact minimum is 1 mA. The tangent predicts zero. Raise the amplitude further and it even predicts negative current, impossible under this law. Returning the voltage to its bias restores agreement immediately because the model has no memory.
+
+</Step>
+
+### What a spectrum analyzer would measure
+
+Use $\cos^2 z=(1+\cos 2z)/2$. The discarded square produces both a DC shift and a <Term id="second-harmonic">second harmonic</Term>. The current contains exactly three terms for this particular drive and device law.
+
+<Formula tex="i=I_Q+\frac{kA^2}{2}+2kV_QA\cos\omega t+\frac{kA^2}{2}\cos 2\omega t" label="Mean current, fundamental and second harmonic" />
+
+<Note id="mean">
+
+The mean rises by $kA^2/2$ even though the added voltage averages to zero. The plot reports peak amplitudes $I_1$ at the drive frequency and $I_2$ at twice that frequency. Doubling $A$ doubles $I_1$, quadruples $I_2$ and doubles their ratio. These expressions assume $0<A\le V_Q$ so that the entire swing stays in the model domain.
+
+</Note>
+
+<Formula tex="\mathrm{HD}_2=\frac{I_2}{I_1}=\frac{A}{4V_Q},\quad \frac{\max\lvert i-i_{\rm lin}\rvert}{I_1}=\frac{A}{2V_Q}" label="Harmonic ratio and peak error relative to the fundamental" />
+
+<Step fig="fig-3-1b" set={{ a: 0.08 }} id="one-percent">
+
+**Design for 1% second harmonic.** At 2 V bias the allowed peak is $4(2)(0.01)=0.08$ V. Check that $I_1=0.32\,\mathrm{mA}$ and $I_2=3.2\,\mu\mathrm A$. The peak error is still 2% of the fundamental. To meet a 1% peak error limit, halve the amplitude once more.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-3-1-1" title="A nonlinear load on a divider">
+
+A 12 V divider has two 2 kΩ resistors. Connect the lesson element across the lower resistor. Find its voltage and check all branch currents.
+
+<Solution>
+
+Remove only the device. The divider gives 6 V open. Shorting the ideal supply gives two parallel resistors, hence 1 kΩ. Reconnect the device and solve $6=v+v^2$ in V, mA and kΩ. The allowed root is 2 V. The upper resistor carries $(12-2)/2=5$ mA, the lower carries $2/2=1$ mA and the device takes 4 mA. KCL closes.
+
+**Limit check:** As k tends to zero the device draws no current and the output returns to 6 V.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-1-2" title="Work backward from a target">
+
+Choose the series resistance for a 5 V supply to bias the same element at 1.5 V. Find the resistor power.
+
+<Solution>
+
+The law sets $I_Q=1.5^2=2.25$ mA. The resistor must drop 3.5 V. Thus $R=3.5/2.25=1.556$ kΩ approximately and $P_R=3.5(2.25)=7.875$ mW. A target above the supply would require negative R in this circuit.
+
+**Limit check:** As the positive target approaches 5 V the required resistance and its dissipation tend to zero.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-1-3" title="Estimate a slope from a table">
+
+Another device draws 2.76, 3.00 and 3.26 mA at 0.59, 0.60 and 0.61 V respectively. Estimate both resistances at 0.60 V and the change for a 2 mV rise.
+
+<Solution>
+
+The middle sample gives $0.60/0.003=200$ Ω. The central difference gives $g_d=(3.26-2.76)/0.02=25$ mS, so $r_d=40$ Ω. The predicted increase is $0.002/40=0.00005$ A, or 50 μA. The two one-sided slopes, 24 and 26 mS, reveal a changing slope.
+
+**Limit check:** For smooth noiseless data the two one-sided slopes converge as spacing tends to zero.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-1-4" title="A finite step tests the divider">
+
+Raise the 6 V source to 6.51 V with the original 1 kΩ feed. Compare the tangent estimate and the exact new bias.
+
+<Solution>
+
+The initial gain is 0.2, so the estimate is $2+0.2(0.51)=2.102$ V. In the exact equation $2.1+2.1^2=6.51$, hence the new voltage is 2.100 V. The 2 mV overestimate is 2% of the actual 100 mV change. The increasing conductance draws extra current through the feed.
+
+**Limit check:** As the step shrinks the two predictions agree to first order.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-1-5" title="Parallel bias and signal sources">
+
+An ideal 6 mA DC source injects current into a parallel combination of a 1 kΩ resistor and the square-law device. A second source adds 50 μA. Estimate the voltage change.
+
+<Solution>
+
+DC gives $6=v+v^2$, hence 2 V. In the incremental circuit the fixed current source opens. The resistor contributes 1 mS and the device 4 mS. The combined 5 mS gives $50/5=10$ mV when dividing μA by mS. The additional currents are 10 and 40 μA.
+
+**Limit check:** With bias held fixed, removing the parallel conductance from the signal model raises the incremental resistance to 250 Ω.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-1-6" title="Two specifications on one sine wave">
+
+At 2 V bias, a generator drives the device directly at 3 kHz. Require HD₂ at most 2% and mean current increase at most 5 μA. Find the largest peak voltage and the unwanted frequency.
+
+<Solution>
+
+The harmonic limit gives $A\le4(2)(0.02)=0.16$ V. The mean condition in mA gives $A^2/2\le0.005$, hence $A\le0.1$ V. Choose 100 mV peak. At 6 kHz the component is 5 μA versus 400 μA at 3 kHz, a ratio of 1.25%.
+
+**Limit check:** Halving the amplitude quarters the mean shift and halves the harmonic ratio.
+
+</Solution>
+
+</Example>
+
+<Check title="Check your understanding" ids={['Q-3.1-01', 'Q-3.1-05', 'Q-3.1-08', 'Q-3.1-11']} />
+
+<Summary title="Back to the meters">
+
+The 500 Ω ratio reproduces the DC current at Q. The 250 Ω tangent predicts the response to a small change. Solve for Q, calculate the slope there, then check the expected swing against the error your design allows. Next we add energy storage and ask how quickly a circuit reaches its new state.
+
+<Revisit id="pred-3-1" />
+
+</Summary>
+
+</Page>

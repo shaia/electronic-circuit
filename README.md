@@ -23,7 +23,7 @@ The course has two parts:
 |---|---|---|---|
 | A1 Circuit theory I (HUJI 83335) | 1 | Lumped circuits, elements and Kirchhoff's laws | **written** |
 | | 2 | Nodal analysis, Thévenin equivalents and loading | **written** |
-| | 3 | Nonlinear elements and small-signal analysis | planned |
+| | 3 | Nonlinear elements and small-signal analysis | **written** |
 | A2 Circuit theory II (HUJI 83335) | 4 | First-order circuits: zero-input and zero-state response | planned |
 | | 5 | Second-order circuits: zero-input and zero-state response | planned |
 | | 6 | Higher-order circuits: Laplace, LTI circuits, convolution | planned |

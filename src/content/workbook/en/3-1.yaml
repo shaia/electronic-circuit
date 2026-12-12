@@ -1,0 +1,193 @@
+lang: en
+lesson: "3.1"
+practice:
+  - id: W-3.1-01
+    objectives:
+      - OBJ-3.1-1
+    prompt: A device obeys $i=2v+1$ in mA and V. Does it satisfy superposition? Explain.
+    answer: The full law is affine. Its increments are linear.
+    solution:
+      - kind: law
+        text: A linear law must map zero to zero.
+      - kind: reasoning
+        text: At zero volts the device carries 1 mA. Subtracting a bias cancels the constant.
+      - kind: result
+        text: The full law is affine. Its increments are linear.
+    level: basic
+    qualitative: true
+  - id: W-3.1-02
+    objectives:
+      - OBJ-3.1-1
+    prompt: How does doubling R at fixed positive supply move the source line on an i versus v graph?
+    answer: The voltage intercept stays fixed. The current intercept halves.
+    solution:
+      - kind: law
+        text: $i=(V_s-v)/R$
+      - kind: reasoning
+        text: At zero current $v=V_s$. At zero voltage $i=V_s/R$.
+      - kind: result
+        text: The voltage intercept stays fixed. The current intercept halves.
+    level: basic
+    qualitative: true
+  - id: W-3.1-03
+    objectives:
+      - OBJ-3.1-2
+    prompt: A device carries 5 mA at 0.5 V and its slope is 50 mS. Find both resistances.
+    answer: 100 Ω static, 20 Ω differential.
+    solution:
+      - kind: law
+        text: $R_{DC}=V_Q/I_Q,\ r_d=1/g_d$
+      - kind: reasoning
+        text: $0.5/0.005=100,\ 1/0.05=20$.
+      - kind: result
+        text: 100 Ω static, 20 Ω differential.
+    level: basic
+    qualitative: false
+  - id: W-3.1-04
+    objectives:
+      - OBJ-3.1-1
+    prompt: For $i=v^2$ in mA and V, bracket the positive root for a 4 V supply and 1 kΩ feed to within 0.1 V.
+    answer: Between 1.5 and 1.6 V.
+    solution:
+      - kind: law
+        text: $F(v)=v+v^2-4$
+      - kind: reasoning
+        text: The residual increases for positive v. $F(1.5)=-0.25$ and $F(1.6)=0.16$.
+      - kind: result
+        text: Between 1.5 and 1.6 V.
+    level: mid
+    qualitative: false
+  - id: W-3.1-05
+    objectives:
+      - OBJ-3.1-3
+    prompt: A colleague removes the bias current source and then computes the device slope at zero. What went
+      wrong?
+    answer: Find Q first. Open the fixed source only for increments.
+    solution:
+      - kind: law
+        text: The derivative is evaluated at Q.
+      - kind: reasoning
+        text: The fixed current has zero increment but sets the original device voltage.
+      - kind: result
+        text: Find Q first. Open the fixed source only for increments.
+    level: mid
+    qualitative: true
+  - id: W-3.1-06
+    objectives:
+      - OBJ-3.1-2
+    prompt: For $i=v^3$ in mA and V at 2 V, find the static and differential resistances. Is their ratio two?
+    answer: 250 Ω and about 83.33 Ω. The ratio is three.
+    solution:
+      - kind: law
+        text: $g_d=3v^2$
+      - kind: reasoning
+        text: At 2 V the current is 8 mA and conductance 12 mS.
+      - kind: result
+        text: 250 Ω and about 83.33 Ω. The ratio is three.
+    level: mid
+    qualitative: false
+  - id: W-3.1-07
+    objectives:
+      - OBJ-3.1-3
+    prompt: A 1 mS device is driven through 3 kΩ. The supply falls 40 mV. Find both signed increments.
+    answer: −10 mV and −10 μA.
+    solution:
+      - kind: law
+        text: $x=u/(1+Rg_d)$
+      - kind: reasoning
+        text: $x=-40/4$ mV and $y=g_dx$.
+      - kind: result
+        text: −10 mV and −10 μA.
+    level: mid
+    qualitative: false
+  - id: W-3.1-08
+    objectives:
+      - OBJ-3.1-3
+    prompt: An 8 V divider uses two 2 kΩ resistors. Its load has 500 Ω differential resistance at Q. Estimate
+      the output change if the supply rises 90 mV.
+    answer: 15 mV
+    solution:
+      - kind: law
+        text: Use the Thévenin circuit for increments.
+      - kind: reasoning
+        text: The open change is 45 mV and the equivalent resistance is 1 kΩ. Multiply by $500/1500$.
+      - kind: result
+        text: 15 mV
+    level: bagrut
+    qualitative: false
+  - id: W-3.1-09
+    objectives:
+      - OBJ-3.1-4
+    prompt: At 1.5 V bias, a square-law device with $k=1$ mA/V² receives a direct 0.6 V peak-to-peak sinusoid.
+      Find HD₂ and the mean shift.
+    answer: 5% and 45 μA.
+    solution:
+      - kind: law
+        text: $A=V_{pp}/2$
+      - kind: reasoning
+        text: $A=0.3$ V. The ratio is $0.3/6$ and the shift is $0.3^2/2$ mA.
+      - kind: result
+        text: 5% and 45 μA.
+    level: bagrut
+    qualitative: false
+  - id: W-3.1-10
+    objectives:
+      - OBJ-3.1-4
+    prompt: A square-law element must accept a direct 120 mV peak sine with HD₂ at most 1.5%. Find the minimum
+      positive bias and check the lowest voltage.
+    answer: 2 V bias, 1.88 V minimum, inside the model domain.
+    solution:
+      - kind: law
+        text: $A/(4V_Q)\le0.015$
+      - kind: reasoning
+        text: $V_Q\ge0.12/0.06=2$ V. Subtract the peak from the bias.
+      - kind: result
+        text: 2 V bias, 1.88 V minimum, inside the model domain.
+    level: bagrut
+    qualitative: false
+challenge:
+  - id: W-3.1-c1
+    objectives:
+      - OBJ-3.1-2
+    prompt: Model a warmed filament in steady state by $v=i+i^3$ in V and A. At 2 V find current, both
+      resistances and the change for a slow 40 mV rise. Explain why a fast pulse may differ.
+    answer: 1 A, 2 Ω static, 4 Ω differential, about 10 mA increase.
+    solution:
+      - kind: law
+        text: $r_d=dv/di=1+3i^2$
+      - kind: reasoning
+        text: At 1 A the voltage is 2 V. The positive derivative ensures uniqueness. Divide 40 mV by 4 Ω. A fast
+          pulse can leave the filament temperature nearly fixed, outside this steady-state model.
+      - kind: result
+        text: 1 A, 2 Ω static, 4 Ω differential, about 10 mA increase.
+    stars: 1
+    source:
+      name: OpenStax, College Physics (CC BY 4.0)
+      year: 2012
+      problem: §20.2, hot bulb exercise 1 with a new steady-state law
+      url: https://pressbooks.bccampus.ca/collegephysics/chapter/ohms-law-resistance-and-simple-circuits/
+      verified: 2026-12-12
+      adapted: true
+  - id: W-3.1-c2
+    objectives:
+      - OBJ-3.1-3
+    prompt: A 7 V supply feeds a 1 kΩ cable and then two parallel loads, 2 kΩ and a device with $i=v^2$ in mA
+      and V for nonnegative voltage. Find Q, then estimate the extra current in each load for a 55 mV supply
+      rise. Check KCL.
+    answer: Device Q is 2 V and 4 mA. The device gains 40 μA and the resistor 5 μA, totaling 45 μA.
+    solution:
+      - kind: law
+        text: $7-v=v/2+v^2$
+      - kind: reasoning
+        text: The positive root is 2 V. The device takes 4 mA and the resistor 1 mA. Incremental conductances add to
+          4.5 mS. Thus $x=55/(1+4.5)=10$ mV. The cable increment is $(55-10)/1=45$ μA.
+      - kind: result
+        text: Device Q is 2 V and 4 mA. The device gains 40 μA and the resistor 5 μA, totaling 45 μA.
+    stars: 2
+    source:
+      name: OpenStax, College Physics (CC BY 4.0)
+      year: 2012
+      problem: §21.1 Example 3, with a nonlinear branch and a supply perturbation
+      url: https://pressbooks.bccampus.ca/collegephysics/chapter/resistors-in-series-and-parallel/
+      verified: 2026-12-12
+      adapted: true

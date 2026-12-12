@@ -1,0 +1,41 @@
+---
+lang: en
+chapter: 3
+title: Nonlinear circuits in one page
+---
+
+## The big idea
+
+The intersection gives the steady readings. The tangent at that intersection predicts the change. Curvature determines how quickly that prediction deteriorates.
+
+## What to remember
+
+<Formula tex="V_s=V_Q+RI_Q,\qquad I_Q=f(V_Q)" label="Solve the two constraints together" />
+
+<Formula tex="R_{\rm DC}=V_Q/I_Q,\quad r_d=1/f'(V_Q)" label="Static and local resistance" />
+
+<Formula tex="\Delta v\simeq\Delta V_s\frac{r_d}{R+r_d},\quad \Delta i\simeq\frac{\Delta v}{r_d}" label="Source-driven changes" />
+
+For $i=kv^2$ driven directly by $v=V_Q+A\cos\omega t$ with $0<A\le V_Q$, use peak amplitudes.
+
+<Formula tex="\Delta I_{\rm avg}=I_2=kA^2/2,\quad I_1=2kV_QA,\quad \mathrm{HD}_2=A/(4V_Q)" label="Direct sinusoidal drive of the square-law device" />
+
+## Common mistakes
+
+- <LessonLink id="3.1" anchor="root">Check the model domain</LessonLink> before accepting a root.
+- <LessonLink id="3.1" anchor="chord">Invert the tangent slope</LessonLink> on a current versus voltage graph to obtain local resistance.
+- <LessonLink id="3.1" anchor="mean">A zero-mean input</LessonLink> can shift average output current.
+
+## How to solve
+
+1. Replace the linear supply network by its Thévenin equivalent. Intersect its line with the device law.
+2. Evaluate the derivative at Q. <LessonLink id="3.1" anchor="bias">Build the incremental circuit</LessonLink> and solve for changes.
+3. Add back the bias for total readings. Check the full law at both peaks.
+
+For the 6 V source and 1 kΩ feed, Q is 2 V and 4 mA. A 10 mV source rise gives about 2 mV at the device because the local resistance is 250 Ω.
+
+## Checklist before an exam
+
+- Did I label the axes, units and sign of the source slope?
+- Is the given signal at the source or across the device?
+- Does the specification refer to peak error, mean shift or harmonic ratio?

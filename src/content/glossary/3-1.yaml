@@ -1,0 +1,56 @@
+- id: iv-curve
+  term:
+    en: current–voltage characteristic
+    he: אופיין זרם־מתח
+  definition:
+    en: The set of voltage and current pairs permitted by the device law under stated conditions.
+    he: אוסף זוגות המתח והזרם שחוק הרכיב מתיר בתנאים נתונים.
+  lesson: "3.1"
+- id: bias
+  term:
+    en: DC bias
+    he: ממתח
+  definition:
+    en: Steady excitation that establishes the operating point before a signal is applied.
+    he: העירור הקבוע שקובע את נקודת העבודה לפני הפעלת האות.
+  lesson: "3.1"
+- id: static-r
+  term:
+    en: static resistance
+    he: התנגדות סטטית
+  definition:
+    en: The ratio of terminal voltage to current at a point with nonzero current.
+    he: היחס בין מתח ההדקים לזרם בנקודה שבה הזרם שונה מאפס.
+  lesson: "3.1"
+- id: diff-r
+  term:
+    en: differential resistance
+    he: התנגדות דיפרנציאלית
+  definition:
+    en: The local derivative of voltage with respect to current at the operating point.
+    he: הנגזרת המקומית של המתח לפי הזרם בנקודת העבודה.
+  lesson: "3.1"
+- id: linearization
+  term:
+    en: linearization
+    he: קירוב ליניארי
+  definition:
+    en: Replacing a smooth curve locally by its tangent.
+    he: החלפת עקום חלק במשיק לו בסביבה קטנה של נקודה.
+  lesson: "3.1"
+- id: increment
+  term:
+    en: increment
+    he: שינוי סביב נקודת העבודה
+  definition:
+    en: The instantaneous value minus its value at the bias point.
+    he: הערך הרגעי פחות הערך בנקודת העבודה.
+  lesson: "3.1"
+- id: second-harmonic
+  term:
+    en: second harmonic
+    he: הרמוניה שנייה
+  definition:
+    en: A sinusoidal component at twice the fundamental frequency.
+    he: רכיב סינוסי בתדר כפול מתדר היסוד.
+  lesson: "3.1"

@@ -9,7 +9,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { hydrated, overflow } from './helpers';
 
 /** Every written module: its practice, test, summary and workbook pages. */
-const MODULES = [1, 2, 17];
+const MODULES = [1, 2, 3, 17];
 const PAGES = [
   '',
   'me/',
@@ -52,8 +52,8 @@ for (const lang of ['en', 'he'] as const) {
     await page.goto(`/${lang}/`);
     await expect(page.locator('.track')).toHaveCount(2);
     await expect(page.locator('[data-lesson-id]')).toHaveCount(28);
-    for (const id of ['1.1', '2.1', '17.1']) await expect(page.locator(`[data-lesson-id="${id}"].written a`).first()).toBeVisible();
-    await expect(page.locator('[data-lesson-id="3.1"].planned')).toBeVisible();
+    for (const id of ['1.1', '2.1', '3.1', '17.1']) await expect(page.locator(`[data-lesson-id="${id}"].written a`).first()).toBeVisible();
+    await expect(page.locator('[data-lesson-id="4.1"].planned')).toBeVisible();
   });
 
   test(`the module 2 test runs and reports, in ${lang}`, async ({ page }) => {
