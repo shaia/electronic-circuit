@@ -1,0 +1,65 @@
+lang: he
+chapter: 1
+questions:
+  - id: Q-1-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: אבחון ענף נסתר
+    prompt: מקור אידאלי של 18 וולט מזין את A דרך 3 קילו־אוהם. מצומת A יש מסלול לאדמה דרך 6 קילו־אוהם ומסלול נוסף
+      דרך מפסק ונגד לא ידוע X. ההדק השלילי מוארק. בסגירת המפסק מתח A הוא 9 וולט.
+    parts:
+      - type: open
+        label: א
+        points: 6
+        objectives:
+          - OBJ-1.1-1
+          - OBJ-1.1-2
+        prompt: כשהמפסק פתוח, זהו את הלולאה המוליכה וחשבו את מתח A.
+        solution:
+          - kind: law
+            text: רק המקור ושני הנגדים הידועים יוצרים לולאה מוליכה.
+          - kind: substitution
+            text: $I=18/(3+6)=2$ מיליאמפר.
+          - kind: result
+            text: $V_A=2(6)=12$ וולט.
+        rubric:
+          - text: הוצאתי את X מהלולאה
+          - text: חישבתי זרם ומתח
+      - type: open
+        label: ב
+        points: 9
+        objectives:
+          - OBJ-1.1-2
+          - OBJ-1.1-3
+        prompt: מצאו את X מהקריאה במצב הסגור. הציגו את חלוקת הזרם.
+        solution:
+          - kind: law
+            text: $I_X=I_1-I_2$
+          - kind: substitution
+            text: $I_X=(18-9)/3-9/6=1.5$ מיליאמפר.
+          - kind: result
+            text: $X=9/1.5=6$ קילו־אוהם.
+        rubric:
+          - text: השתמשתי במפל על הנגד הטורי
+          - text: חיסרתי את הזרם הידוע
+          - text: מצאתי התנגדות עם יחידות
+      - type: open
+        label: ג
+        points: 10
+        objectives:
+          - OBJ-1.1-3
+          - OBJ-1.1-4
+        prompt: בדקו מאזן הספקים עם סימנים במצב הסגור. כמה הספק יספק המקור כש־X ישאף לאפס?
+        solution:
+          - kind: law
+            text: השתמשו ב־$p=vi$ עם זרם לתוך הפלוס.
+          - kind: substitution
+            text: במיליוואט $-18(3)+9(3)+9(1.5)+9(1.5)=0$.
+          - kind: limit
+            text: קצר מאפס את מתח A. הנגד הטורי לבדו מגביל את הזרם ל־$18/3=6$ מיליאמפר.
+          - kind: result
+            text: ההספק המסופק עולה מ־54 ל־108 מיליוואט.
+        rubric:
+          - text: נתתי להספק המקור סימן שלילי
+          - text: איזנתי את שלושת ההפסדים
+          - text: חישבתי את גבול הקצר

@@ -1,0 +1,48 @@
+- id: MC-k-split
+  title:
+    en: Equal split
+    he: חלוקה שווה
+  belief:
+    en: Two branches always take equal currents.
+    he: שני ענפים תמיד מקבלים זרמים שווים.
+  truth:
+    en: The voltage is shared. The lower resistance draws more current.
+    he: המתח משותף. בנגד בעל ההתנגדות הקטנה יותר זורם זרם גדול יותר.
+  remedy:
+    lesson: "1.1"
+    anchor: split
+    label:
+      en: Equal split
+      he: חלוקה שווה
+- id: MC-k-gap
+  title:
+    en: Voltage across a gap
+    he: מתח על נתק
+  belief:
+    en: Zero current implies zero voltage everywhere.
+    he: אם הזרם אפס גם המתח אפס בכל מקום.
+  truth:
+    en: An open switch can support the full source voltage.
+    he: על מפסק פתוח יכול להופיע מלוא מתח המקור.
+  remedy:
+    lesson: "1.1"
+    anchor: gap
+    label:
+      en: Voltage across a gap
+      he: מתח על נתק
+- id: MC-k-power
+  title:
+    en: Sign of power
+    he: סימן ההספק
+  belief:
+    en: Every voltage source delivers energy.
+    he: כל מקור מתח מספק אנרגיה.
+  truth:
+    en: A positive current entering the positive terminal transfers energy into the source.
+    he: זרם חיובי הנכנס להדק החיובי מעביר אנרגיה אל המקור.
+  remedy:
+    lesson: "1.1"
+    anchor: power
+    label:
+      en: Sign of power
+      he: סימן ההספק

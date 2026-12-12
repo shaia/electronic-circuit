@@ -1,0 +1,57 @@
+- id: lumped
+  term:
+    en: lumped model
+    he: מודל מרוכז
+  definition:
+    en: A model that assigns electrical properties to individual elements and neglects travel time along
+      connections.
+    he: מודל המייחס את התכונות החשמליות לרכיבים נפרדים ומזניח את זמן ההתפשטות לאורך החיבורים.
+  lesson: "1.1"
+- id: node
+  term:
+    en: node
+    he: צומת
+  definition:
+    en: All points joined by ideal wire, at one potential.
+    he: כל הנקודות המחוברות בתיל אידאלי ונמצאות באותו פוטנציאל.
+  lesson: "1.1"
+- id: branch
+  term:
+    en: branch
+    he: ענף
+  definition:
+    en: A path between two nodes without an intermediate split.
+    he: מסלול בין שני צמתים ללא התפצלות בדרך.
+  lesson: "1.1"
+- id: loop
+  term:
+    en: loop
+    he: לולאה
+  definition:
+    en: A closed path through the circuit.
+    he: מסלול סגור במעגל.
+  lesson: "1.1"
+- id: kcl
+  term:
+    en: Kirchhoff’s current law
+    he: חוק הזרמים של קירכהוף
+  definition:
+    en: Total current entering a node equals total current leaving it.
+    he: סכום הזרמים הנכנסים לצומת שווה לסכום הזרמים היוצאים ממנו.
+  lesson: "1.1"
+- id: kvl
+  term:
+    en: Kirchhoff’s voltage law
+    he: חוק המתחים של קירכהוף
+  definition:
+    en: Signed voltage changes around a closed loop sum to zero in the circuit model.
+    he: במודל המעגל סכום שינויי המתח עם סימניהם לאורך לולאה סגורה הוא אפס.
+  lesson: "1.1"
+- id: passive-sign
+  term:
+    en: passive sign convention
+    he: מוסכמת הסימנים הפסיבית
+  definition:
+    en: With current referenced into the positive terminal, positive power means absorption.
+    he: כאשר חץ הזרם פונה אל ההדק החיובי, הספק חיובי מציין קליטת אנרגיה.
+  lesson: "1.1"

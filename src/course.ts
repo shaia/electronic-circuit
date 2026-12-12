@@ -107,7 +107,53 @@ const planned = (n: number, part: Part, en: string, he: string): Chapter => ({
 
 export const chapters: Chapter[] = [
   /* ------------------------------------------------------------ Part A: academic */
-  planned(1, 'circuitsI', 'Lumped circuits, elements and Kirchhoff’s laws', 'מעגלים מרוכזים, רכיבים וחוקי קירכהוף'),
+  {
+    n: 1,
+    part: 'circuitsI',
+    title: {
+      en: 'Lumped circuits, elements and Kirchhoff’s laws',
+      he: 'מעגלים מרוכזים, רכיבים וחוקי קירכהוף'
+    },
+    lessons: [
+      {
+        id: '1.1',
+        title: {
+          en: 'Lumped circuits, elements and Kirchhoff’s laws',
+          he: 'מעגלים מרוכזים, רכיבים וחוקי קירכהוף'
+        },
+        objectives: [
+          {
+            id: 'OBJ-1.1-1',
+            text: {
+              en: 'Identify nodes, branches and loops, choose reference directions and state when a lumped model applies.',
+              he: 'לזהות צמתים, ענפים ולולאות, לבחור כיווני ייחוס ולהסביר מתי מתאים מודל מרוכז.'
+            }
+          },
+          {
+            id: 'OBJ-1.1-2',
+            text: {
+              en: 'Use element laws and Kirchhoff’s current and voltage laws to find signed currents and voltages.',
+              he: 'לחשב זרמים ומתחים על סימניהם בעזרת חוקי הרכיבים וחוקי הזרמים והמתחים של קירכהוף.'
+            }
+          },
+          {
+            id: 'OBJ-1.1-3',
+            text: {
+              en: 'Reduce series and parallel resistors and predict the effect of opening or closing a branch.',
+              he: 'לחשב התנגדות שקולה של נגדים בטור ובמקביל ולחזות מה ישתנה בפתיחה או בסגירה של ענף.'
+            }
+          },
+          {
+            id: 'OBJ-1.1-4',
+            text: {
+              en: 'Use the passive sign convention to check power balance and calculate energy.',
+              he: 'להשתמש במוסכמת הסימנים הפסיבית כדי לבדוק מאזן הספקים ולחשב אנרגיה.'
+            }
+          }
+        ]
+      }
+    ]
+  },
   {
     n: 2,
     part: 'circuitsI',

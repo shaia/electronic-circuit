@@ -1,0 +1,190 @@
+lang: he
+lesson: "1.1"
+practice:
+  - id: W-1.1-01
+    objectives:
+      - OBJ-1.1-1
+    prompt: בכל צלע של לולאה משולשת יש נגד אחד. כמה צמתים יש? האם כיפוף תיל מוסיף צומת?
+    answer: שלושה צמתים בשתי הצורות.
+    solution:
+      - kind: law
+        text: עקבו אחר כל תיל רציף.
+      - kind: reasoning
+        text: כל פינה מחברת שני הדקים של נגדים. כיפוף שומר על החיבור.
+      - kind: result
+        text: שלושה צמתים בשתי הצורות.
+    level: basic
+    qualitative: true
+  - id: W-1.1-02
+    objectives:
+      - OBJ-1.1-1
+    prompt: האם בתיל אידאלי ששני קצותיו במתח 3 וולט יכול לזרום זרם? הסבירו.
+    answer: כן. שאר המעגל קובע את הזרם.
+    solution:
+      - kind: law
+        text: התיל מחייב מפל אפס.
+      - kind: reasoning
+        text: בהתנגדות אפס $v=0i$ מתקיים לכל זרם סופי.
+      - kind: result
+        text: כן. שאר המעגל קובע את הזרם.
+    level: basic
+    qualitative: true
+  - id: W-1.1-03
+    objectives:
+      - OBJ-1.1-2
+    prompt: דרך חתך עוברים בקצב קבוע 12 מיליקולון בארבע שניות. הזרם מתפצל למיליאמפר אחד ולזרם לא ידוע. מצאו אותו.
+    answer: 2 מיליאמפר
+    solution:
+      - kind: law
+        text: $I=Q/t$
+      - kind: reasoning
+        text: נכנסים $12/4=3$ מיליאמפר ולכן מחסרים מיליאמפר אחד.
+      - kind: result
+        text: 2 מיליאמפר
+    level: basic
+    qualitative: false
+  - id: W-1.1-04
+    objectives:
+      - OBJ-1.1-3
+    prompt: איזה נגד במקביל ל־12 קילו־אוהם ייתן 4 קילו־אוהם?
+    answer: 6 קילו־אוהם
+    solution:
+      - kind: law
+        text: $1/R_p=1/R_1+1/R_2$
+      - kind: reasoning
+        text: $1/R_2=1/4-1/12=1/6$ ביחידות של אחד חלקי קילו־אוהם.
+      - kind: result
+        text: 6 קילו־אוהם
+    level: mid
+    qualitative: false
+  - id: W-1.1-05
+    objectives:
+      - OBJ-1.1-3
+    prompt: האם הוספת ענף במקביל למקור מתח אידאלי משנה את הזרם בנגד המקורי? הסבירו.
+    answer: הזרם המקורי קבוע וזרם המקור גדל עבור מתח חיובי ונגד חיובי סופי.
+    solution:
+      - kind: law
+        text: $I=V/R$
+      - kind: reasoning
+        text: שני הגדלים קבועים. לפי חוק הזרמים הזרם הנוסף מצטרף בכניסה.
+      - kind: result
+        text: הזרם המקורי קבוע וזרם המקור גדל עבור מתח חיובי ונגד חיובי סופי.
+    level: mid
+    qualitative: true
+  - id: W-1.1-06
+    objectives:
+      - OBJ-1.1-2
+    prompt: מקור של 4 מיליאמפר מזין בטור נגדים של 1 ושל 5 קילו־אוהם. מה מתח המקור הדרוש?
+    answer: 24 וולט
+    solution:
+      - kind: law
+        text: $V=IR_1+IR_2$
+      - kind: reasoning
+        text: המפלים הם 4 ו־20 וולט.
+      - kind: result
+        text: 24 וולט
+    level: mid
+    qualitative: false
+  - id: W-1.1-07
+    objectives:
+      - OBJ-1.1-4
+    prompt: רכיב במתח 3 וולט קולט 12 מיליג׳ול בשתי שניות בזרם קבוע. מה הזרם הנכנס לפלוס?
+    answer: 2 מיליאמפר
+    solution:
+      - kind: law
+        text: $E=VIt$
+      - kind: reasoning
+        text: $I=12/(3⋅2)$ מיליאמפר.
+      - kind: result
+        text: 2 מיליאמפר
+    level: mid
+    qualitative: false
+  - id: W-1.1-08
+    objectives:
+      - OBJ-1.1-3
+    prompt: מקור של 20 וולט מזין 2 קילו־אוהם בטור לשני ענפים מקבילים של 4 קילו־אוהם כל אחד. מה הזרם בענף אחד
+      לפני ניתוק השני ואחריו?
+    answer: 2.5 מיליאמפר ואחר כך כ־3.33 מיליאמפר
+    solution:
+      - kind: law
+        text: החליפו את הזוג בנגד שקול וחלקו שווה בשווה.
+      - kind: reasoning
+        text: בתחילה $20/(2+2)=5$ מיליאמפר מתחלקים. אחר כך $20/(2+4)$ מיליאמפר זורמים במסלול אחד.
+      - kind: result
+        text: 2.5 מיליאמפר ואחר כך כ־3.33 מיליאמפר
+    level: bagrut
+    qualitative: false
+  - id: W-1.1-09
+    objectives:
+      - OBJ-1.1-2
+    prompt: צומת במתח 5 וולט מחובר ל־11 וולט דרך 2 קילו־אוהם ולאדמה דרך 1 קילו־אוהם. איזה זרם צריך ענף שלישי
+      להזרים פנימה?
+    answer: 2 מיליאמפר פנימה
+    solution:
+      - kind: law
+        text: $I_x=I_{out}-I_{in}$
+      - kind: reasoning
+        text: ההזנה מספקת $(11-5)/2=3$ מיליאמפר. במסלול החזרה עוברים 5 מיליאמפר.
+      - kind: result
+        text: 2 מיליאמפר פנימה
+    level: bagrut
+    qualitative: false
+  - id: W-1.1-10
+    objectives:
+      - OBJ-1.1-4
+    prompt: מקור של 12 וולט דוחף זרם דרך 1 קילו־אוהם להדק החיובי של מקור נגדי של 8 וולט. מה האנרגיה שקולט כל
+      עומס בדקה?
+    answer: הנגד 0.96 ג׳ול והמקור 1.92 ג׳ול.
+    solution:
+      - kind: law
+        text: $I=(12-8)/1000$ אמפר, $E=VIt$.
+      - kind: reasoning
+        text: בזרם של 4 מיליאמפר הנגד קולט 16 מיליוואט והמקור הקטן 32 מיליוואט. נכפיל ב־60 שניות.
+      - kind: result
+        text: הנגד 0.96 ג׳ול והמקור 1.92 ג׳ול.
+    level: bagrut
+    qualitative: false
+challenge:
+  - id: W-1.1-c1
+    objectives:
+      - OBJ-1.1-3
+    prompt: מקור של 24 וולט מזין בכבל משותף שני עומסים מקבילים של 12 אוהם. כל עומס מקבל 18 וולט. מצאו את התנגדות
+      הכבל הכוללת ואת מתח העומס הנותר אם אחד מתנתק.
+    answer: 2 אוהם וכ־20.57 וולט
+    solution:
+      - kind: law
+        text: חוק הזרמים מחבר את זרמי העומסים וחוק המתחים נותן את המפל בכבל.
+      - kind: reasoning
+        text: כל עומס צורך 1.5 אמפר. בכבל נופלים 6 וולט בזרם 3 אמפר. עם עומס יחיד מחשבים $24(12)/(12+2)$.
+      - kind: result
+        text: 2 אוהם וכ־20.57 וולט
+    stars: 1
+    source:
+      name: OpenStax, College Physics (CC BY 4.0)
+      year: 2012
+      problem: סעיף 21.1 דוגמה 3 בהרחבה לבעיה הפוכה
+      url: https://pressbooks.bccampus.ca/collegephysics/chapter/resistors-in-series-and-parallel/
+      verified: 2026-12-12
+      adapted: true
+  - id: W-1.1-c2
+    objectives:
+      - OBJ-1.1-4
+    prompt: מפסק בעל התנגדות משתנה x בטור ל־100 אוהם מחובר למקור של 10 וולט. הסבירו מדוע החימום במפסק קטן בשני
+      הקצוות ומצאו את ההספק המרבי בו ללא נגזרות.
+    answer: 0.25 ואט ב־100 אוהם ואפס בשני הגבולות.
+    solution:
+      - kind: law
+        text: $P=I^2x=100x/(100+x)^2$
+      - kind: reasoning
+        text: בהתנגדות אפס אין מפל. בהתנגדות גדולה ההספק מתקרב ל־$100/x$. מאחר ש־$(x-100)^2\ge0$ מתקיים
+          $(100+x)^2\ge400x$ עם שוויון ב־100 אוהם.
+      - kind: result
+        text: 0.25 ואט ב־100 אוהם ואפס בשני הגבולות.
+    stars: 2
+    source:
+      name: OpenStax, College Physics (CC BY 4.0)
+      year: 2012
+      problem: סעיף 21.1 שאלות הבנה 3–4 בהרחבה למגע משתנה
+      url: https://pressbooks.bccampus.ca/collegephysics/chapter/resistors-in-series-and-parallel/
+      verified: 2026-12-12
+      adapted: true

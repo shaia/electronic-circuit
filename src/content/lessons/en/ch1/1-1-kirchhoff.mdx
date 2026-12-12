@@ -1,0 +1,220 @@
+---
+lang: en
+id: "1.1"
+chapter: 1
+order: 1
+title: Lumped circuits, elements and Kirchhoff’s laws
+subtitle: Why can closing a switch raise the supply current while reducing the
+  current in an existing branch?
+minutes: 60
+objectives:
+  - id: OBJ-1.1-1
+    text: Identify nodes, branches and loops, choose reference directions and state
+      when a lumped model applies.
+  - id: OBJ-1.1-2
+    text: Use element laws and Kirchhoff’s current and voltage laws to find signed
+      currents and voltages.
+  - id: OBJ-1.1-3
+    text: Reduce series and parallel resistors and predict the effect of opening or
+      closing a branch.
+  - id: OBJ-1.1-4
+    text: Use the passive sign convention to check power balance and calculate
+      energy.
+prerequisites: []
+figures:
+  - fig-1-1a
+---
+
+import Junction from '~/sims/Junction.astro';
+
+<Spread fig="fig-1-1a" n="1.1a" figure={Junction} figureProps={{}} caption="Follow the current through the feed resistor and the two return paths. All resistances are in kilohms.">
+
+<Hook title="One switch, two apparently contradictory meters">
+
+A $12\,\mathrm V$ supply feeds a $4\,\mathrm{k\Omega}$ resistor through a shared $2\,\mathrm{k\Omega}$ resistor. A meter at the supply reads $2\,\mathrm{mA}$. A second meter in the return path of the $4\,\mathrm{k\Omega}$ resistor agrees.
+
+Close a switch to add a second return path. The first reading rises. The second falls. Could both meters be right? Before touching the controls, draw where the extra charge per second could go.
+
+</Hook>
+
+<Predict id="pred-1-1" title="Choose a reading" prompt="The second path also has 4 kΩ. What does the original branch meter read after closing the switch?"
+choices={[
+  '1 mA',
+  '1.5 mA',
+  '2 mA',
+  '3 mA',
+]} answer={1}>
+
+Decide which quantity the ideal supply holds fixed.
+
+</Predict>
+
+<Explore title="Follow the junction voltage">
+
+<Step fig="fig-1-1a" set={{ closed: false, R: 4 }} id="gap">
+
+**Open.** Trace the wire from A to the open contact. No current flows through $R_3$, so it drops zero volts. Its upper end is at ground potential. The gap itself supports the full $8\,\mathrm V$ at A.
+
+</Step>
+
+<Step fig="fig-1-1a" set={{ closed: true, R: 4 }} id="equal">
+
+**Closed.** The source now supplies $3\,\mathrm{mA}$. The shared resistor drops $6\,\mathrm V$, leaving $6\,\mathrm V$ across each return path. Each takes $1.5\,\mathrm{mA}$. Trace both routes back to the negative terminal.
+
+</Step>
+
+<Step fig="fig-1-1a" set={{ closed: true, R: 2 }} id="split">
+
+**Unequal paths.** Halve $R_3$. Both paths see $4.8\,\mathrm V$. The currents are $1.2$ and $2.4\,\mathrm{mA}$. Add them and compare with the supply. Now raise $R_3$ slowly. Which reading tends toward its open-switch value?
+
+</Step>
+
+</Explore>
+
+<Explain title="From a physical circuit to three equations">
+
+### What the wires mean
+
+In a <Term id="lumped">lumped model</Term> we collect resistance, capacitance and inductance into elements. This works when propagation delay across the wiring is much shorter than the fastest change we care about. A signal taking $5\,\mathrm{ns}$ to traverse a cable is negligible on a millisecond scale, yet a $1\,\mathrm{ns}$ edge can reach one end before the other responds. Then we need a distributed model. Here we compare settled DC readings and leave out switching transients.
+
+Colour every uninterrupted ideal wire with one colour. Each colour marks a <Term id="node">node</Term>. With the switch closed there are three colours, one for the source positive terminal, one for A and one for the return. We call the return zero volts. A <Term id="branch">branch</Term> connects nodes. A <Term id="loop">loop</Term> brings you back to your starting point. Start at the return, cross the source, cross $R_1$ and come back through $R_2$. Repeat through $R_3$.
+
+### Choose signs before calculating
+
+Current $i=dq/dt$ counts signed charge crossing a section per second. One ampere is one coulomb per second. Draw an arrow for positive conventional current. A negative answer means flow opposite the arrow. Voltage $v_{ab}=v_a-v_b$ measures energy per charge, in joules per coulomb. Exchanging the meter leads reverses its sign.
+
+An ideal voltage source sets its voltage and the circuit determines its current. An ideal current source sets its current and the circuit determines its voltage. A resistor relates the two by Ohm’s law $v=Ri$ when the arrow enters the terminal marked plus. A short fixes $v=0$. An open fixes $i=0$. Neither condition by itself fixes the other quantity.
+
+### Charge and energy constrain the paths
+
+A junction stores no charge in this model. In any time interval the charge arriving equals the charge leaving. Divide by time to obtain <Term id="kcl">Kirchhoff’s current law</Term> (KCL). Take $I_1$ into A and $I_2,I_3$ out.
+
+<Formula tex="\sum_{\rm in} I=\sum_{\rm out} I,\qquad I_1=I_2+I_3" label="Current balance at A" />
+
+Around a loop the potential differences cancel because every node occurs once with each sign. This is <Term id="kvl">Kirchhoff’s voltage law</Term> (KVL). Count a rise from minus to plus as positive. With the switch closed, the two walks give
+
+<Formula tex="V_s-I_1R_1-I_2R_2=0,\qquad V_s-I_1R_1-I_3R_3=0" label="Voltage balance in the two loops" />
+
+Subtract the equations. The common terms vanish, so $I_2R_2=I_3R_3=V_A$. Both resistors touch the same two nodes. This defines parallel connection. Substitute into KCL to find their equivalent resistance.
+
+<Formula tex="I_1=V_A\left(\frac1{R_2}+\frac1{R_3}\right),\qquad R_p=\frac{R_2R_3}{R_2+R_3}" label="Two resistors in parallel" />
+
+Replace the pair by $R_p$. No other path leaves the junction between $R_1$ and $R_p$, so they carry the same current. In series the drops add. KVL now gives the voltage divider.
+
+<Formula tex="I_1=\frac{V_s}{R_1+R_p},\qquad V_A=V_s\frac{R_p}{R_1+R_p}" label="Series current and voltage division" />
+
+Opening the switch sends $R_3$ toward infinity, so $R_p$ tends to $R_2$. As $R_3$ approaches zero, A approaches ground while $R_1$ limits the supply current to $6\,\mathrm{mA}$.
+
+### Where the energy goes
+
+Under the <Term id="passive-sign">passive sign convention</Term>, current enters the marked positive terminal. Multiply energy per charge by charge per second to get absorbed power $p=vi$. A resistor absorbs $i^2R$. Current leaves the positive terminal of our supply, so its absorbed power is negative.
+
+<Formula tex="p=vi,\qquad p_R=i^2R=\frac{v^2}{R},\qquad E=Pt" label="Absorbed power and energy at constant power" />
+
+<Note id="power">
+
+For the equal closed branches, in milliwatts, $-12(3)+6(3)+6(1.5)+6(1.5)=0$. Multiply the constant $36\,\mathrm{mW}$ delivered by the source by $10\,\mathrm s$ to obtain $0.36\,\mathrm J$. Charge returns to the source while energy is transferred to the resistors.
+
+</Note>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-1-1-1" title="Reversed leads">
+
+A is at 7 V and B at 2 V. What does a meter with its red lead on B read?
+
+<Solution>
+
+The red lead defines the first subscript. $v_{BA}=v_B-v_A=2-7=-5$ V. Reversing both leads gives $+5$ V.
+
+**Limit check:** When both leads touch one ideal wire, their difference vanishes.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-1-1-2" title="A negative branch current">
+
+A source injects 3 mA into A. One branch draws 5 mA. Choose an outward arrow for the remaining branch. Find its current.
+
+<Solution>
+
+KCL gives $3=5+i$ in mA. Thus $i=-2$ mA. The remaining branch actually supplies 2 mA to A.
+
+**Limit check:** If the known outgoing current falls to 3 mA the third branch carries zero.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-1-1-3" title="Opposing sources">
+
+Two sources share a negative terminal. A 2 kΩ resistor joins their 9 V and 5 V terminals. Find the current toward the 5 V terminal.
+
+<Solution>
+
+Walk up through the first source and down through the second. KVL gives $9-2000i-5=0$, so $i=0.002$ A. Current enters the smaller source at its positive terminal.
+
+**Limit check:** Equal voltages leave no drop across the resistor.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-1-1-4" title="A current divider">
+
+An ideal 6 mA source feeds 3 kΩ and 6 kΩ in parallel. Find both currents.
+
+<Solution>
+
+The parallel equivalent is $3(6)/(3+6)=2$ kΩ. The common voltage is $6(2)=12$ V since mA times kΩ gives volts. Dividing by each resistance gives 4 mA and 2 mA. Their sum is 6 mA.
+
+**Limit check:** Open the larger resistor and the smaller one carries all 6 mA.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-1-1-5" title="Choose a feed resistor">
+
+A 10 V supply must put 4 V across two parallel 8 kΩ resistors. Find the series feed resistance.
+
+<Solution>
+
+Each path takes $4/8=0.5$ mA. The feed must carry 1 mA and drop $10-4=6$ V. It needs $R=6/0.001=6000$ Ω.
+
+**Limit check:** As the target approaches 10 V the required feed resistance tends to zero.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-1-1-6" title="Audit the two sources">
+
+In the opposing-source circuit above, how much energy reaches each element in 5 s?
+
+<Solution>
+
+The 9 V source delivers $9(2)=18$ mW. The 5 V source absorbs $5(2)=10$ mW and the resistor absorbs $4(2)=8$ mW. Multiply by 5 s. Signed energies are $-90,+50,+40$ mJ, summing to zero.
+
+**Limit check:** As the interval shrinks to zero, all three energies vanish even with finite power.
+
+</Solution>
+
+</Example>
+
+<Check title="Check your understanding" ids={['Q-1.1-01', 'Q-1.1-05', 'Q-1.1-08', 'Q-1.1-11']} />
+
+<Summary title="Back to the meters">
+
+Closing the switch lowers the equivalent resistance, so the source current rises. The larger drop across the shared resistor lowers the junction from 8 V to 6 V. The original current therefore falls from 2 mA to 1.5 mA. Both meters are right. In the next module we will solve for that junction voltage directly using KCL.
+
+<Revisit id="pred-1-1" />
+
+</Summary>
+
+</Page>

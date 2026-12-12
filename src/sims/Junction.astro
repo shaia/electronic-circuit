@@ -1,0 +1,9 @@
+---
+import Junction from './Junction';
+interface Props {
+  id: string;
+  lang: 'en' | 'he';
+}
+---
+
+<Junction client:visible {...Astro.props} />

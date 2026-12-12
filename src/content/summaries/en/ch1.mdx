@@ -1,0 +1,39 @@
+---
+lang: en
+chapter: 1
+title: From connections to currents
+---
+
+## The big idea
+
+A wire fixes a common potential. At a junction, charge conservation constrains currents. On a closed walk, potential changes cancel. Element laws connect these two descriptions.
+
+## What to remember
+
+<Formula tex="i=dq/dt,\quad v_{ab}=v_a-v_b" label="Reference directions" />
+
+<Formula tex="\sum i_{\rm in}=\sum i_{\rm out},\quad \sum_{\rm loop}\Delta v=0" label="Kirchhoff’s laws" />
+
+<Formula tex="v=Ri,\quad R_s=R_1+R_2,\quad R_p=\frac{R_1R_2}{R_1+R_2}" label="Ohm’s law and two resistors" />
+
+<Formula tex="p=vi,\quad p_R=i^2R,\quad E=Pt" label="Absorbed power and energy at constant power" />
+
+## Common mistakes
+
+- <LessonLink id="1.1" anchor="gap">An open switch</LessonLink> carries zero current but can sustain voltage.
+- <LessonLink id="1.1" anchor="split">Parallel paths</LessonLink> share voltage. Currents divide inversely with resistance.
+- <LessonLink id="1.1" anchor="power">Source power</LessonLink> is negative for delivery under the passive convention.
+
+## How to solve
+
+1. Colour nodes, pick zero, mark polarities and arrows.
+2. Reduce pairs sharing two nodes first. Add series resistances only at unbranched connections.
+3. Solve the reduced loop, then restore each branch using the voltage across its equivalent.
+
+For 12 V feeding two parallel 4 kΩ paths through 2 kΩ, the pair becomes 2 kΩ. The 3 mA supply current splits into 1.5 mA per path. Each path drops 6 V.
+
+## Checklist before an exam
+
+- Is the propagation delay negligible on the time scale of interest?
+- Is the parallel equivalent smaller than either positive resistance?
+- Do the currents balance at every node and signed powers sum to zero?

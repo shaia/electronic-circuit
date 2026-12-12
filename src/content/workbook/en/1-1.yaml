@@ -1,0 +1,195 @@
+lang: en
+lesson: "1.1"
+practice:
+  - id: W-1.1-01
+    objectives:
+      - OBJ-1.1-1
+    prompt: A triangular loop contains one resistor on each side. How many nodes are there? Does bending a wire
+      add a node?
+    answer: Three nodes in either shape.
+    solution:
+      - kind: law
+        text: Trace each continuous wire.
+      - kind: reasoning
+        text: Each corner joins two resistor terminals. A bend leaves them connected.
+      - kind: result
+        text: Three nodes in either shape.
+    level: basic
+    qualitative: true
+  - id: W-1.1-02
+    objectives:
+      - OBJ-1.1-1
+    prompt: Can an ideal wire carry current even if both ends read 3 V? Explain.
+    answer: Yes. The rest of the circuit fixes the current.
+    solution:
+      - kind: law
+        text: The wire enforces zero drop.
+      - kind: reasoning
+        text: For zero resistance, $v=0i$ holds for any finite current.
+      - kind: result
+        text: Yes. The rest of the circuit fixes the current.
+    level: basic
+    qualitative: true
+  - id: W-1.1-03
+    objectives:
+      - OBJ-1.1-2
+    prompt: 12 mC crosses a section uniformly in 4 s. A junction splits this current into 1 mA and an unknown
+      current. Find it.
+    answer: 2 mA
+    solution:
+      - kind: law
+        text: $I=Q/t$
+      - kind: reasoning
+        text: $12/4=3$ mA enters, so subtract 1 mA.
+      - kind: result
+        text: 2 mA
+    level: basic
+    qualitative: false
+  - id: W-1.1-04
+    objectives:
+      - OBJ-1.1-3
+    prompt: Find a resistor to place in parallel with 12 kΩ to make 4 kΩ.
+    answer: 6 kΩ
+    solution:
+      - kind: law
+        text: $1/R_p=1/R_1+1/R_2$
+      - kind: reasoning
+        text: $1/R_2=1/4-1/12=1/6$ in inverse kΩ.
+      - kind: result
+        text: 6 kΩ
+    level: mid
+    qualitative: false
+  - id: W-1.1-05
+    objectives:
+      - OBJ-1.1-3
+    prompt: Does an extra parallel branch across an ideal voltage source change the original resistor current?
+      Explain.
+    answer: Original current unchanged, source current increases for a positive supply and finite positive
+      resistor.
+    solution:
+      - kind: law
+        text: $I=V/R$
+      - kind: reasoning
+        text: Neither factor changes. KCL adds the new current at the source.
+      - kind: result
+        text: Original current unchanged, source current increases for a positive supply and finite positive
+          resistor.
+    level: mid
+    qualitative: true
+  - id: W-1.1-06
+    objectives:
+      - OBJ-1.1-2
+    prompt: A 4 mA source drives 1 and 5 kΩ in series. Find the required source voltage.
+    answer: 24 V
+    solution:
+      - kind: law
+        text: $V=IR_1+IR_2$
+      - kind: reasoning
+        text: The drops are 4 and 20 V.
+      - kind: result
+        text: 24 V
+    level: mid
+    qualitative: false
+  - id: W-1.1-07
+    objectives:
+      - OBJ-1.1-4
+    prompt: A 3 V element absorbs 12 mJ in 2 s at constant current. Find current into plus.
+    answer: 2 mA
+    solution:
+      - kind: law
+        text: $E=VIt$
+      - kind: reasoning
+        text: $I=12/(3⋅2)$ mA.
+      - kind: result
+        text: 2 mA
+    level: mid
+    qualitative: false
+  - id: W-1.1-08
+    objectives:
+      - OBJ-1.1-3
+    prompt: A 20 V supply drives 2 kΩ in series with two parallel 4 kΩ paths. Find the current in one path
+      before and after the other opens.
+    answer: 2.5 mA then about 3.33 mA
+    solution:
+      - kind: law
+        text: Reduce the parallel pair and split equally.
+      - kind: reasoning
+        text: At first $20/(2+2)=5$ mA splits. Then $20/(2+4)$ mA flows in one path.
+      - kind: result
+        text: 2.5 mA then about 3.33 mA
+    level: bagrut
+    qualitative: false
+  - id: W-1.1-09
+    objectives:
+      - OBJ-1.1-2
+    prompt: A node at 5 V connects to 11 V through 2 kΩ and to ground through 1 kΩ. What current must a third
+      branch inject?
+    answer: 2 mA inward
+    solution:
+      - kind: law
+        text: $I_x=I_{out}-I_{in}$
+      - kind: reasoning
+        text: The feed supplies $(11-5)/2=3$ mA. The return draws 5 mA.
+      - kind: result
+        text: 2 mA inward
+    level: bagrut
+    qualitative: false
+  - id: W-1.1-10
+    objectives:
+      - OBJ-1.1-4
+    prompt: A 12 V source drives current through 1 kΩ into the positive terminal of an opposing 8 V source. Find
+      the energy absorbed by each load in one minute.
+    answer: Resistor 0.96 J, source 1.92 J.
+    solution:
+      - kind: law
+        text: $I=(12-8)/1000$ A, $E=VIt$.
+      - kind: reasoning
+        text: At 4 mA the resistor absorbs 16 mW and the smaller source 32 mW. Multiply by 60 s.
+      - kind: result
+        text: Resistor 0.96 J, source 1.92 J.
+    level: bagrut
+    qualitative: false
+challenge:
+  - id: W-1.1-c1
+    objectives:
+      - OBJ-1.1-3
+    prompt: A 24 V supply feeds two parallel 12 Ω loads through a shared cable. Each load gets 18 V. Infer total
+      cable resistance and predict the surviving load voltage if one opens.
+    answer: 2 Ω and about 20.57 V
+    solution:
+      - kind: law
+        text: KCL adds load currents. KVL gives the cable drop.
+      - kind: reasoning
+        text: Each draws 1.5 A. The cable drops 6 V at 3 A. With one load use $24(12)/(12+2)$.
+      - kind: result
+        text: 2 Ω and about 20.57 V
+    stars: 1
+    source:
+      name: OpenStax, College Physics (CC BY 4.0)
+      year: 2012
+      problem: §21.1 Example 3, extended to an inverse problem
+      url: https://pressbooks.bccampus.ca/collegephysics/chapter/resistors-in-series-and-parallel/
+      verified: 2026-12-12
+      adapted: true
+  - id: W-1.1-c2
+    objectives:
+      - OBJ-1.1-4
+    prompt: A switch of variable resistance x is in series with 100 Ω across 10 V. Show why it heats little at
+      both extremes. Find its largest possible dissipation without calculus.
+    answer: 0.25 W at 100 Ω, zero in both limits.
+    solution:
+      - kind: law
+        text: $P=I^2x=100x/(100+x)^2$
+      - kind: reasoning
+        text: At zero resistance the drop vanishes. At large x power tends to $100/x$. Since $(x-100)^2\ge0$, we
+          have $(100+x)^2\ge400x$ with equality at 100 Ω.
+      - kind: result
+        text: 0.25 W at 100 Ω, zero in both limits.
+    stars: 2
+    source:
+      name: OpenStax, College Physics (CC BY 4.0)
+      year: 2012
+      problem: §21.1 conceptual questions 3–4, extended to a variable contact
+      url: https://pressbooks.bccampus.ca/collegephysics/chapter/resistors-in-series-and-parallel/
+      verified: 2026-12-12
+      adapted: true

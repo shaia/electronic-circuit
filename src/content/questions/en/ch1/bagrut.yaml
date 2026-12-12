@@ -1,0 +1,66 @@
+lang: en
+chapter: 1
+questions:
+  - id: Q-1-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: Diagnose a hidden branch
+    prompt: An ideal 18 V source feeds A through 3 kΩ. A returns to ground through 6 kΩ and through a switched
+      unknown resistor X. The negative source terminal is grounded. Closing the switch brings A to 9 V.
+    parts:
+      - type: open
+        label: a
+        points: 6
+        objectives:
+          - OBJ-1.1-1
+          - OBJ-1.1-2
+        prompt: With the switch open, identify the conducting loop and find the voltage at A.
+        solution:
+          - kind: law
+            text: Only the source and the two known resistors form a conducting loop.
+          - kind: substitution
+            text: $I=18/(3+6)=2$ mA.
+          - kind: result
+            text: $V_A=2(6)=12$ V.
+        rubric:
+          - text: Excluded X from the loop
+          - text: Computed current and voltage
+      - type: open
+        label: b
+        points: 9
+        objectives:
+          - OBJ-1.1-2
+          - OBJ-1.1-3
+        prompt: Infer X from the closed reading. Show the current split.
+        solution:
+          - kind: law
+            text: $I_X=I_1-I_2$
+          - kind: substitution
+            text: $I_X=(18-9)/3-9/6=1.5$ mA.
+          - kind: result
+            text: $X=9/1.5=6$ kΩ.
+        rubric:
+          - text: Used the feed drop
+          - text: Subtracted the known current
+          - text: Found resistance with units
+      - type: open
+        label: c
+        points: 10
+        objectives:
+          - OBJ-1.1-3
+          - OBJ-1.1-4
+        prompt: Check signed power balance with the switch closed. How much power would the source deliver if X
+          approached zero?
+        solution:
+          - kind: law
+            text: Use $p=vi$ with current into plus.
+          - kind: substitution
+            text: In mW, $-18(3)+9(3)+9(1.5)+9(1.5)=0$.
+          - kind: limit
+            text: A short grounds A. Only the feed limits current to $18/3=6$ mA.
+          - kind: result
+            text: Delivery rises from 54 to 108 mW.
+        rubric:
+          - text: Assigned negative source power
+          - text: Balanced all three losses
+          - text: Computed the short limit

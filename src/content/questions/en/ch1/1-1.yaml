@@ -1,0 +1,165 @@
+lang: en
+chapter: 1
+questions:
+  - id: Q-1.1-01
+    objectives:
+      - OBJ-1.1-1
+    level: basic
+    prompt: What makes two points part of one node?
+    type: mc
+    qualitative: true
+    choices:
+      - text: An uninterrupted ideal wire
+        correct: true
+        feedback: The potential is constant along it.
+      - text: Equal meter readings alone
+        feedback: Separate nodes can happen to have equal potential.
+      - text: A resistor between them alone
+        feedback: A resistor can sustain a voltage difference.
+  - id: Q-1.1-02
+    objectives:
+      - OBJ-1.1-1
+    level: basic
+    prompt: What challenges the lumped approximation?
+    type: mc
+    qualitative: true
+    choices:
+      - text: Delay comparable to rise time
+        correct: true
+        feedback: The ends can respond at different times.
+      - text: A large DC resistance
+        feedback: Resistance alone says nothing about travel time.
+      - text: A different ground choice
+        feedback: A reference shift leaves differences unchanged.
+  - id: Q-1.1-03
+    objectives:
+      - OBJ-1.1-1
+    level: mid
+    prompt: A is at −3 V and B at 4 V. Find $v_{AB}$.
+    type: numeric
+    answer: -7
+    unit: V
+    hints:
+      - Subtract B from A.
+    correctFeedback: $-3-4=-7$ V.
+    wrongFeedback: Subtract B from A. $-3-4=-7$ V.
+  - id: Q-1.1-04
+    objectives:
+      - OBJ-1.1-2
+    level: basic
+    prompt: A switch in a single loop with a nonzero DC source and resistor opens. What vanishes?
+    type: mc
+    qualitative: true
+    choices:
+      - text: Loop current
+        correct: true
+        feedback: There is no closed path.
+      - text: Switch voltage
+        feedback: KVL places the source voltage across the gap.
+        misconception: MC-k-gap
+      - text: Source voltage
+        feedback: The source maintains its voltage.
+  - id: Q-1.1-05
+    objectives:
+      - OBJ-1.1-2
+    level: mid
+    prompt: 8 mA enters a node. Two known paths draw 4 and 7 mA. Find the third outward current.
+    type: numeric
+    answer: -3
+    unit: mA
+    hints:
+      - Keep the outward arrow.
+    correctFeedback: $8-4-7=-3$ mA.
+    wrongFeedback: Keep the outward arrow. $8-4-7=-3$ mA.
+  - id: Q-1.1-06
+    objectives:
+      - OBJ-1.1-2
+    level: bagrut
+    prompt: A loop has a 14 V rise, a 5 V drop and a 3 kΩ resistor. Find current in the direction of the rise.
+    type: numeric
+    answer: 3
+    unit: mA
+    hints:
+      - Find the remaining drop.
+    correctFeedback: $(14-5)/3=3$ mA.
+    wrongFeedback: Find the remaining drop. $(14-5)/3=3$ mA.
+  - id: Q-1.1-07
+    objectives:
+      - OBJ-1.1-3
+    level: basic
+    prompt: Which of two unequal parallel resistors across 6 V carries more current?
+    type: mc
+    qualitative: true
+    choices:
+      - text: The smaller resistance
+        correct: true
+        feedback: Both see 6 V and $i=6/R$.
+      - text: They split equally
+        feedback: Equal currents would require equal resistance.
+        misconception: MC-k-split
+      - text: The larger resistance
+        feedback: Increasing resistance reduces current at fixed voltage.
+  - id: Q-1.1-08
+    objectives:
+      - OBJ-1.1-3
+    level: mid
+    prompt: A 1 kΩ feed is in series with a parallel pair of 3 and 6 kΩ. Find total resistance.
+    type: numeric
+    answer: 3
+    unit: kΩ
+    hints:
+      - Reduce the pair first.
+    correctFeedback: $1+18/9=3$ kΩ.
+    wrongFeedback: Reduce the pair first. $1+18/9=3$ kΩ.
+  - id: Q-1.1-09
+    objectives:
+      - OBJ-1.1-3
+    level: bagrut
+    prompt: A 15 V source and 3 kΩ feed drive a parallel pair of 6 and 3 kΩ. Find voltage across the pair.
+    type: numeric
+    answer: 6
+    unit: V
+    hints:
+      - Use the equivalent as the lower divider resistor.
+    correctFeedback: $15(2)/(3+2)=6$ V.
+    wrongFeedback: Use the equivalent as the lower divider resistor. $15(2)/(3+2)=6$ V.
+  - id: Q-1.1-10
+    objectives:
+      - OBJ-1.1-4
+    level: basic
+    prompt: Current enters the positive terminal of a 5 V source. What does it do?
+    type: mc
+    qualitative: true
+    choices:
+      - text: Absorbs energy
+        correct: true
+        feedback: Both factors in absorbed power are positive.
+      - text: Delivers energy
+        feedback: Delivery requires current leaving the positive terminal.
+        misconception: MC-k-power
+      - text: Exchanges no energy
+        feedback: Both voltage and current are nonzero.
+  - id: Q-1.1-11
+    objectives:
+      - OBJ-1.1-4
+    level: mid
+    prompt: 4 mA leaves the positive terminal of a 9 V source. Find its signed absorbed power.
+    type: numeric
+    answer: -36
+    unit: mW
+    hints:
+      - Reference current inward.
+    correctFeedback: $9(-4)=-36$ mW.
+    wrongFeedback: Reference current inward. $9(-4)=-36$ mW.
+  - id: Q-1.1-12
+    objectives:
+      - OBJ-1.1-4
+    level: bagrut
+    prompt: A 2 kΩ resistor has 6 V across it for 30 s. Find the heat energy in millijoules.
+    type: numeric
+    answer: 540
+    unit: mJ
+    hints:
+      - Use $E=V^2t/R$.
+    correctFeedback: $18$ mW for 30 s gives 540 mJ.
+    wrongFeedback: Use $E=V^2t/R$. $18$ mW for 30 s gives 540 mJ.

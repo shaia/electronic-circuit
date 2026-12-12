@@ -1,0 +1,165 @@
+lang: he
+chapter: 1
+questions:
+  - id: Q-1.1-01
+    objectives:
+      - OBJ-1.1-1
+    level: basic
+    prompt: מתי שתי נקודות שייכות לאותו צומת?
+    type: mc
+    qualitative: true
+    choices:
+      - text: תיל אידאלי רציף
+        correct: true
+        feedback: הפוטנציאל קבוע לאורכו.
+      - text: קריאות זהות בלבד
+        feedback: גם לצמתים נפרדים ייתכן אותו פוטנציאל.
+      - text: נגד בלבד ביניהן
+        feedback: על נגד עשוי להיות הפרש פוטנציאלים.
+  - id: Q-1.1-02
+    objectives:
+      - OBJ-1.1-1
+    level: basic
+    prompt: מה מקשה על השימוש בקירוב המרוכז?
+    type: mc
+    qualitative: true
+    choices:
+      - text: השהיה בסדר הגודל של זמן העלייה
+        correct: true
+        feedback: הקצוות עשויים להגיב בזמנים שונים.
+      - text: התנגדות גדולה בזרם ישר
+        feedback: ההתנגדות לבדה אינה קובעת את זמן ההתפשטות.
+      - text: בחירת אדמה אחרת
+        feedback: שינוי הייחוס שומר על ההפרשים.
+  - id: Q-1.1-03
+    objectives:
+      - OBJ-1.1-1
+    level: mid
+    prompt: מתח A הוא מינוס 3 וולט ומתח B הוא 4 וולט. חשבו את $v_{AB}$.
+    type: numeric
+    answer: -7
+    unit: V
+    hints:
+      - חסרו את B מ־A.
+    correctFeedback: $-3-4=-7$ וולט.
+    wrongFeedback: חסרו את B מ־A. $-3-4=-7$ וולט.
+  - id: Q-1.1-04
+    objectives:
+      - OBJ-1.1-2
+    level: basic
+    prompt: מפסק נפתח בלולאה יחידה עם מקור מתח ישר שונה מאפס ונגד. מה מתאפס?
+    type: mc
+    qualitative: true
+    choices:
+      - text: זרם הלולאה
+        correct: true
+        feedback: אין מסלול סגור.
+      - text: המתח על המפסק
+        feedback: לפי חוק המתחים מתח המקור מופיע על הנתק.
+        misconception: MC-k-gap
+      - text: מתח המקור
+        feedback: המקור שומר על המתח.
+  - id: Q-1.1-05
+    objectives:
+      - OBJ-1.1-2
+    level: mid
+    prompt: לצומת נכנסים 8 מיליאמפר. שני ענפים מוציאים 4 ו־7 מיליאמפר. חשבו את הזרם השלישי בכיוון החוצה.
+    type: numeric
+    answer: -3
+    unit: mA
+    hints:
+      - שמרו על החץ החוצה.
+    correctFeedback: $8-4-7=-3$ מיליאמפר.
+    wrongFeedback: שמרו על החץ החוצה. $8-4-7=-3$ מיליאמפר.
+  - id: Q-1.1-06
+    objectives:
+      - OBJ-1.1-2
+    level: bagrut
+    prompt: בלולאה עלייה של 14 וולט, ירידה של 5 וולט ונגד של 3 קילו־אוהם. מה הזרם בכיוון העלייה?
+    type: numeric
+    answer: 3
+    unit: mA
+    hints:
+      - חשבו את המפל שנותר.
+    correctFeedback: $(14-5)/3=3$ מיליאמפר.
+    wrongFeedback: חשבו את המפל שנותר. $(14-5)/3=3$ מיליאמפר.
+  - id: Q-1.1-07
+    objectives:
+      - OBJ-1.1-3
+    level: basic
+    prompt: באיזה משני נגדים שונים במקביל למקור של 6 וולט זורם זרם גדול יותר?
+    type: mc
+    qualitative: true
+    choices:
+      - text: בעל ההתנגדות הקטנה
+        correct: true
+        feedback: על שניהם 6 וולט ו־$i=6/R$.
+      - text: הזרם מתחלק שווה בשווה
+        feedback: זרמים שווים דורשים התנגדויות שוות.
+        misconception: MC-k-split
+      - text: בעל ההתנגדות הגדולה
+        feedback: הגדלת ההתנגדות במתח קבוע מקטינה זרם.
+  - id: Q-1.1-08
+    objectives:
+      - OBJ-1.1-3
+    level: mid
+    prompt: נגד של 1 קילו־אוהם בטור לזוג נגדים של 3 ושל 6 קילו־אוהם במקביל. חשבו התנגדות כוללת.
+    type: numeric
+    answer: 3
+    unit: kΩ
+    hints:
+      - החליפו תחילה את הזוג בנגד שקול.
+    correctFeedback: $1+18/9=3$ קילו־אוהם.
+    wrongFeedback: החליפו תחילה את הזוג בנגד שקול. $1+18/9=3$ קילו־אוהם.
+  - id: Q-1.1-09
+    objectives:
+      - OBJ-1.1-3
+    level: bagrut
+    prompt: מקור של 15 וולט מזין דרך 3 קילו־אוהם זוג נגדים של 6 ושל 3 קילו־אוהם במקביל. מה המתח על הזוג?
+    type: numeric
+    answer: 6
+    unit: V
+    hints:
+      - השתמשו בנגד השקול כנגד התחתון במחלק.
+    correctFeedback: $15(2)/(3+2)=6$ וולט.
+    wrongFeedback: השתמשו בנגד השקול כנגד התחתון במחלק. $15(2)/(3+2)=6$ וולט.
+  - id: Q-1.1-10
+    objectives:
+      - OBJ-1.1-4
+    level: basic
+    prompt: זרם נכנס להדק החיובי של מקור של 5 וולט. מה עושה המקור?
+    type: mc
+    qualitative: true
+    choices:
+      - text: קולט אנרגיה
+        correct: true
+        feedback: שני הגורמים בהספק הנקלט חיוביים.
+      - text: מספק אנרגיה
+        feedback: באספקת אנרגיה הזרם יוצא מההדק החיובי.
+        misconception: MC-k-power
+      - text: אין מעבר אנרגיה
+        feedback: גם המתח וגם הזרם שונים מאפס.
+  - id: Q-1.1-11
+    objectives:
+      - OBJ-1.1-4
+    level: mid
+    prompt: מההדק החיובי של מקור של 9 וולט יוצאים 4 מיליאמפר. חשבו את ההספק הנקלט עם סימנו.
+    type: numeric
+    answer: -36
+    unit: mW
+    hints:
+      - הגדירו זרם חיובי פנימה.
+    correctFeedback: $9(-4)=-36$ מיליוואט.
+    wrongFeedback: הגדירו זרם חיובי פנימה. $9(-4)=-36$ מיליוואט.
+  - id: Q-1.1-12
+    objectives:
+      - OBJ-1.1-4
+    level: bagrut
+    prompt: על נגד של 2 קילו־אוהם מופיע מתח של 6 וולט במשך 30 שניות. חשבו את החום במיליג׳ול.
+    type: numeric
+    answer: 540
+    unit: mJ
+    hints:
+      - השתמשו ב־$E=V^2t/R$.
+    correctFeedback: 18 מיליוואט במשך 30 שניות נותנים 540 מיליג׳ול.
+    wrongFeedback: השתמשו ב־$E=V^2t/R$. 18 מיליוואט במשך 30 שניות נותנים 540 מיליג׳ול.
